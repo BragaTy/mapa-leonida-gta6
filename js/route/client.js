@@ -4,6 +4,17 @@ import { db, keyOf } from '../data.js';
 
 export const STOP_OVERHEAD = { road: 20, air: 35 }; // segundos por parada (parar, pegar, voltar)
 export const QUALITY_MS = { fast: 600, normal: 2500, max: 9000 };
+export const MAX_ROUTE = 5000; // itens por rota (a platina passa de 2 mil)
+
+/** Tempo de otimização: cresce com o tamanho da rota (até 4×), no máximo 30 s. */
+export function qualityMs(quality, n) {
+  const base = QUALITY_MS[quality] ?? QUALITY_MS.normal;
+  return Math.min(30000, Math.round(base * Math.min(4, Math.max(1, n / 1000))));
+}
+/** Estimativa total em segundos (medir as estradas leva ~1,6 ms por item). */
+export function estimateSeconds(quality, n, mode) {
+  return qualityMs(quality, n) / 1000 + (mode === 'air' ? n * n * 2e-8 : n * 0.0016);
+}
 
 let worker = null;
 let seq = 0;
@@ -70,7 +81,7 @@ export async function planRoute(items, opts, onProgress) {
     start: opts.start ? { x: opts.start.x, y: opts.start.y } : null,
     roundTrip: !!opts.roundTrip,
     mode: opts.mode,
-    timeMs: QUALITY_MS[opts.quality] ?? QUALITY_MS.normal,
+    timeMs: qualityMs(opts.quality, groups.length),
   }, onProgress);
   const ids = res.order.map((i) => points[i].id);
   return {

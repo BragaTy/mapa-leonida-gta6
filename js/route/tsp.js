@@ -31,7 +31,7 @@ export function mulberry32(seed) {
 /**
  * @param {object} p
  * @param {number} p.m                 número de pontos na matriz
- * @param {Float64Array} p.cost        matriz m×m (custo i→j em cost[i*m+j])
+ * @param {Float32Array|Float64Array} p.cost  matriz m×m (custo i→j em cost[i*m+j])
  * @param {number[][]} p.groups        grupos de índices de pontos (visitar 1 de cada)
  * @param {number} [p.start=-1]        índice do ponto inicial (fora dos grupos) ou -1
  * @param {boolean} [p.roundTrip=false]
@@ -65,7 +65,7 @@ export function solveRoute(p) {
   const N = G + (hasStart ? 1 : 0) + (hasDummy ? 1 : 0);
 
   const pointOf = (i) => (i < G ? choice[i] : i === S ? start : -1);
-  const d = new Float64Array(N * N);
+  const d = new Float32Array(N * N); // Float32: rotas de até 5 mil itens sem estourar a memória
   function fillMatrix() {
     for (let i = 0; i < N; i++) {
       const pi = pointOf(i);

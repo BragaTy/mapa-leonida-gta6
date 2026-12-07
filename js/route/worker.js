@@ -20,7 +20,8 @@ function post(msg, transfer) { self.postMessage(msg, transfer || []); }
 
 async function buildMatrix(id, pts, mode, basemapUrl) {
   const m = pts.length;
-  const cost = new Float64Array(m * m);
+  // Float32: metade da memória (5 mil pontos = ~100 MB); a precisão sobra para segundos
+  const cost = new Float32Array(m * m);
   if (mode === 'air') {
     for (let i = 0; i < m; i++) for (let j = 0; j < m; j++) cost[i * m + j] = euclid(pts[i], pts[j]) / AIR_SPEED;
     return { cost, graph: null };

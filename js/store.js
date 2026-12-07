@@ -20,6 +20,7 @@ const DEFAULTS = {
   fauna: [],                // espécies de animais mostradas no mapa
   picks: [],                // minha lista: chaves dos itens escolhidos à mão para a rota
   counters: {},             // lista do 100%: id da meta -> número marcado à mão
+  platSkip: [],             // platina enxuta: chaves que ficam de fora (só o necessário)
   route: null,
 };
 

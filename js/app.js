@@ -6,7 +6,8 @@ import { db, loadData, loadLazy, loadFauna, keyOf, displayName, search, norm } f
 import { loadBasemap, addBasemap, applyBasemap } from './basemap.js';
 import { categoryIcon, blipIcon, loadImage, checkIcon, pickIcon, numberBadge, labelImage, arrowIcon, toImageData, PR } from './icons.js';
 import { CEM } from './cem.js';
-import { planRoute, computeLegs, cancelRoute, STOP_OVERHEAD } from './route/client.js';
+import { planPlatinum, CARD_SETS_NEEDED } from './platina.js';
+import { planRoute, computeLegs, cancelRoute, STOP_OVERHEAD, MAX_ROUTE, estimateSeconds } from './route/client.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -32,6 +33,8 @@ const listMode = () => state.routeOpts.source === 'list';
 // utilidades de estado
 // ---------------------------------------------------------------------------
 const isCollected = (it) => !!state.collected[keyOf(it)];
+// platina enxuta: itens que sobram (ex.: os 25 flamingos além dos 100 pedidos)
+let platSkip = new Set(state.platSkip || []);
 
 function visibleSet() {
   if (!state.visibleCats) return new Set(groupCats('collectible_cards'));
@@ -43,8 +46,10 @@ function visibleSet() {
   }
   return out;
 }
-function setVisible(set) {
+function setVisible(set, { keepPlat = false } = {}) {
   const wasStale = routeStale;
+  // mexeu nos filtros: sai da platina enxuta e volta a mostrar tudo das categorias
+  if (!keepPlat && platSkip.size) { platSkip = new Set(); update({ platSkip: [] }); refreshItemSource(); }
   update({ visibleCats: [...set] });
   applyFilters();
   renderCategories();
@@ -224,7 +229,7 @@ async function init() {
   setupTrophies();
   receiveFromHash(); // link do QR code: #p=…
   // os pontos dos veículos chegam depois, sem travar a abertura do mapa
-  loadLazy('./').then((loaded) => {
+  lazyReady = loadLazy('./').then((loaded) => {
     if (!loaded) return;
     features = makeFeatures();
     refreshItemSource();
@@ -400,7 +405,7 @@ function addItemLayers() {
 function makeFeatures() {
   return db.items.map((it, i) => ({
     type: 'Feature', id: i,
-    properties: { id: it.id, cat: it.c, icon: it.i ? `ic:${it.c}:${it.i}` : `cat:${it.c}`, col: isCollected(it) ? 1 : 0, pk: picks.has(keyOf(it)) ? 1 : 0 },
+    properties: { id: it.id, cat: it.c, icon: it.i ? `ic:${it.c}:${it.i}` : `cat:${it.c}`, col: isCollected(it) ? 1 : 0, pk: picks.has(keyOf(it)) ? 1 : 0, ps: platSkip.has(keyOf(it)) ? 1 : 0 },
     geometry: { type: 'Point', coordinates: toLngLat(it.x, it.y) },
   }));
 }
@@ -414,7 +419,8 @@ const emptyFC = () => ({ type: 'FeatureCollection', features: [] });
 
 function applyFilters() {
   const vis = [...visibleSet()];
-  const byCat = ['in', ['get', 'cat'], ['literal', vis]];
+  let byCat = ['in', ['get', 'cat'], ['literal', vis]];
+  if (platSkip.size) byCat = ['all', byCat, ['!=', ['get', 'ps'], 1]];
   const list = listMode();
   // no modo "minha lista", os itens escolhidos aparecem mesmo com a categoria escondida
   const f = ['all', list ? ['any', byCat, ['==', ['get', 'pk'], 1]] : byCat];
@@ -432,6 +438,7 @@ function refreshItemSource() {
     const it = db.itemById.get(f.properties.id);
     f.properties.col = isCollected(it) ? 1 : 0;
     f.properties.pk = picks.has(keyOf(it)) ? 1 : 0;
+    f.properties.ps = platSkip.has(keyOf(it)) ? 1 : 0;
   }
   map.getSource('items').setData({ type: 'FeatureCollection', features });
 }
@@ -961,7 +968,7 @@ function renderSearchResults() {
 function routeCandidates() {
   if (listMode()) return db.items.filter((it) => picks.has(keyOf(it)) && !isCollected(it));
   const vis = visibleSet();
-  return db.items.filter((it) => vis.has(it.c) && !isCollected(it));
+  return db.items.filter((it) => vis.has(it.c) && !isCollected(it) && !platSkip.has(keyOf(it)));
 }
 
 // compara a rota salva com o que os filtros mostram agora (itens pendentes)
@@ -987,6 +994,11 @@ function updateRouteTarget() {
     : `${nItens(keys.size)} em ${cats.size} ${cats.size === 1 ? 'categoria' : 'categorias'}`;
   $('#route-target-link').hidden = list;
   $('#route-calc').disabled = keys.size === 0;
+  // tempo estimado de cada qualidade, para o tamanho desta rota
+  for (const b of $$('#opt-quality button')) {
+    const s = estimateSeconds(b.dataset.v, Math.max(1, keys.size), state.routeOpts.mode);
+    b.querySelector('small').textContent = s < 60 ? `~${Math.max(1, Math.round(s))} s` : `~${Math.round(s / 60)} min`;
+  }
   $('#route-lead').innerHTML = list
     ? 'A rota passa só pelos itens da <b>sua lista</b> que você <b>ainda não coletou</b>, de qualquer categoria, na ordem mais rápida.'
     : 'A rota passa por todos os itens <b>visíveis no mapa</b> que você <b>ainda não coletou</b>, na ordem mais rápida. Dá para <b>misturar</b>: ligue, por exemplo, cartas e escaneamentos WAiNK nos filtros.';
@@ -1148,11 +1160,12 @@ async function calculateRoute() {
   const items = routeCandidates();
   if (!items.length) { toast('Nenhum item pendente nas categorias visíveis.'); return; }
   const keys = new Set(items.map(keyOf));
-  if (keys.size > 1500) {
-    toast(`São ${nf(keys.size)} itens. Para não travar, escolha no máximo 1.500 (use os filtros).`, { timeout: 6000 });
+  if (keys.size > MAX_ROUTE) {
+    toast(`São ${nf(keys.size)} itens. Para não travar, escolha no máximo ${nf(MAX_ROUTE)} (use os filtros).`, { timeout: 6000 });
     return;
   }
   const opts = state.routeOpts;
+  if (keys.size > 1500) toast(`Rota grande (${nItens(keys.size)}): o cálculo leva ~${Math.ceil(estimateSeconds(opts.quality, keys.size, opts.mode))} s. Pode continuar usando o mapa.`, { timeout: 6000 });
   let start = null;
   if (opts.start === 'player') {
     if (state.player) start = state.player;
@@ -1634,6 +1647,7 @@ function setupUI() {
       const b = ev.target.closest('button[data-v]');
       if (!b) return;
       setOpt(name, b.dataset.v);
+      if (name === 'mode') updateRouteTarget();
       if (name === 'start' && b.dataset.v === 'player' && !state.player) startPicking();
     });
   }
@@ -1947,18 +1961,74 @@ function openFromUrl() {
 // ---------------------------------------------------------------------------
 // platina: categorias ligadas aos troféus (sem os milhares de pontos de veículos)
 // ---------------------------------------------------------------------------
+// A platina pede o A Long Road (100%), que exige 15 das 18 coleções de cartas
+// (o "Don't Touch My Deck" pede só 3, então as 15 já cobrem). As 3 que sobram
+// ficam de fora: as que ainda dão mais trabalho (mais cartas faltando e mais espalhadas).
+function tourEstimate(pts) {
+  // vizinho mais próximo em linha reta: basta para comparar as coleções entre si
+  if (pts.length < 2) return 0;
+  const left = pts.slice(1);
+  let cur = pts[0], len = 0;
+  while (left.length) {
+    let bi = 0, bd = Infinity;
+    for (let i = 0; i < left.length; i++) { const d = Math.hypot(left[i].x - cur.x, left[i].y - cur.y); if (d < bd) { bd = d; bi = i; } }
+    len += bd; cur = left[bi]; left[bi] = left[left.length - 1]; left.pop();
+  }
+  return len;
+}
+function cardSetsToSkip() {
+  const sets = groupCats('collectible_cards');
+  const scored = sets.map((c) => {
+    const seen = new Set(), pts = [];
+    for (const it of db.itemsByCat.get(c) || []) {
+      const k = keyOf(it);
+      if (seen.has(k) || state.collected[k]) continue;
+      seen.add(k); pts.push(it);
+    }
+    // cada carta custa uma parada (~20 s); o resto é o deslocamento entre elas
+    return { c, left: pts.length, cost: pts.length * 400 + tourEstimate(pts) };
+  });
+  scored.sort((a, b) => b.cost - a.cost);
+  return scored.slice(0, Math.max(0, sets.length - CARD_SETS_NEEDED)).filter((s) => s.left > 0).map((s) => s.c);
+}
 function platinumCats() {
   const set = new Set();
   for (const t of db.trophies?.lista || []) {
     for (const c of t.cats || []) if (db.catById.has(c)) set.add(c);
     for (const g of t.grupos || []) if (g !== 'vehicle_types') for (const c of groupCats(g)) set.add(c);
   }
-  return set;
+  const skip = cardSetsToSkip();
+  for (const c of skip) set.delete(c);
+  return { set, skip };
 }
-function showPlatinum() {
-  const set = platinumCats();
-  setVisible(set);
-  toast(`🏆 Mostrando só o que conta para os troféus: ${nf(set.size)} categorias.`, { timeout: 5000 });
+let platReport = null;
+let lazyReady = Promise.resolve();
+async function showPlatinum() {
+  // os aviões (troféu do VCIA) chegam com os veículos: espera eles para cortar certo
+  if (!db.lazyLoaded) { toast('Carregando os veículos…', { timeout: 2000 }); await lazyReady.catch(() => {}); }
+  const { set, skip } = platinumCats();
+  const plan = planPlatinum({ db, keyOf, collected: state.collected, cats: set });
+  platSkip = plan.skip;
+  update({ platSkip: [...platSkip] });
+  refreshItemSource();
+  setVisible(set, { keepPlat: true });
+  platReport = { sets: skip, report: plan.report };
+  const n = routeCandidates().length ? new Set(routeCandidates().map(keyOf)).size : 0;
+  toast(`🏆 Platina enxuta: <b>${nItens(n)}</b> que faltam, só o necessário. ${nf(platSkip.size)} que sobram ficaram de fora.`, {
+    timeout: 9000, action: { label: 'Ver o que saiu', fn: showPlatReport },
+  });
+}
+function showPlatReport() {
+  if (!platReport) return;
+  const { sets, report } = platReport;
+  const li = [];
+  if (sets.length) li.push(`<li><b>Cartas</b>: ${CARD_SETS_NEEDED} das 18 coleções (o 100% pede ${CARD_SETS_NEEDED}). Ficaram de fora: ${sets.map((c) => esc(db.catById.get(c).name)).join(', ')}.</li>`);
+  for (const r of report) {
+    if (!r.cut && r.keep + r.done >= r.total) continue;
+    li.push(`<li><b>${esc(r.nome)}</b>: ${r.need >= r.total ? 'todos' : `${nf(r.need)} de ${nf(r.total)}`}${r.done ? ` (você já tem ${nf(r.done)})` : ''}. Na rota: ${nf(r.keep)}. <small>${esc(r.por)}</small></li>`);
+  }
+  $('#plat-list').innerHTML = li.join('') || '<li>Nada saiu: você já cortou o que dava.</li>';
+  $('#plat').showModal();
 }
 
 // ---------------------------------------------------------------------------

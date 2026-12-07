@@ -340,6 +340,10 @@ body.choosing #map, body.choosing .maplibregl-canvas-container.maplibregl-intera
 .group-progress { display: flex; flex-direction: column; gap: 10px; }
 .gp-row .gp-head { display: flex; justify-content: space-between; margin-bottom: 5px; }
 .gp-row .gp-name { font-weight: 600; }
+/* platina enxuta */
+.plat-list { margin: 8px 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; line-height: 1.35; }
+.plat-list small { display: block; color: var(--muted); }
+
 /* QR para o celular */
 .qr-open { width: 100%; margin: 4px 0 10px; }
 .qr-body { text-align: center; }

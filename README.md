@@ -14,7 +14,7 @@ A função principal é a **rota de coleta otimizada**: o app calcula a melhor o
 - Mapa do jogo em alta resolução (até o zoom 17, cerca de 19 cm por pixel) ou mapa vetorial leve, nos temas escuro e claro.
 - Ícones do próprio jogo (blips), num círculo com a cor da categoria, e nomes dos bairros.
 - Popup de cada item com **foto do local** (toque para ampliar), dica em português de onde ele está (até em cima de qual móvel), profundidade dos itens debaixo d'água, código de cofre ou porta, e o crédito do guia quando houver.
-- **Platina:** um botão mostra só as categorias ligadas aos troféus. **Colecionáveis** mostra tudo o que conta no progresso.
+- **Platina enxuta:** um botão mostra só o que a platina pede, na quantidade exata. Onde o jogo pede só uma parte, ficam só os itens que menos desviam do caminho: 15 das 18 coleções de cartas, 100 de 125 flamingos, 300 de 397 acrobacias, 90 cestas, 100 locais WAiNK, 50 lojas para assaltar, e 1 só onde basta um (pesca, golfe, fliperama, academia, bar em Ocean Beach, avião no VCIA…). O que você já coletou conta. Em *Ver o que saiu* aparece o que ficou de fora e por quê. Os veículos para escanear, as armas e os animais não entram, porque aparecem pelo mapa todo. **Colecionáveis** mostra tudo o que conta no progresso.
 - **Animais:** escolha uma ou mais espécies para ver onde aparecem.
 - **Troféus:** os 55, com passo a passo em português, quando liberam e quanto tempo levam. Três ordens: **Rota** da platina por etapas, **Mais rápidos primeiro** e a lista do jogo. Também tem marcação de conquistado, filtro "só os que faltam", troféus ocultos escondidos até você pedir e "Ver no mapa" para cada um.
 - Funciona no celular: painel em gaveta, toque longo abre o menu e o mapa é instalável como app (PWA). Tiles já vistos ficam salvos para uso offline.
@@ -32,7 +32,7 @@ A função principal é a **rota de coleta otimizada**: o app calcula a melhor o
 - Filtros por grupo e por coleção, "Só cartas", "Mostrar tudo", "Esconder tudo" e **esconder itens já coletados**.
 
 **Rota otimizada** (aba *Rota*)
-- Passa por todos os itens **visíveis** e **não coletados** (até 1.500 de uma vez).
+- Passa por todos os itens **visíveis** e **não coletados** (até 5.000 de uma vez: a platina inteira cabe numa rota só; rotas grandes levam de 10 a 30 s).
 - **Misture categorias à vontade:** ligue, por exemplo, as cartas e os escaneamentos WAiNK nos filtros, e tudo entra numa rota só, intercalado pela posição no mapa. As 479 cartas pendentes mais os 108 pontos WAiNK dão 587 paradas e ~252 km de carro, só ~24 km a mais que a rota só de cartas.
 - **Minha lista (itens avulsos):** em *O que entra na rota?*, escolha **Minha lista** e toque em **☆ Escolher no mapa**. Cada ícone que você tocar entra na lista (ganha uma estrela rosa), de qualquer categoria: duas cartas, um cofre e um easter egg, por exemplo. Também dá para usar o botão ☆ do popup, o clique direito ou **＋ Os visíveis** (põe de uma vez tudo o que está visível). A rota passa só pelos itens da lista, e a lista fica salva e entra no backup.
 - **Mudou a seleção depois de calcular?** A rota não muda sozinha. Vale para os filtros e para a sua lista. O app avisa com uma bolinha na aba *Rota*, uma mensagem e o botão **Recalcular com os filtros atuais**.
@@ -144,6 +144,7 @@ css/style.css         visual (temas escuro e claro, celular)
 js/app.js             interface e mapa
 js/store.js           progresso salvo, backup
 js/cem.js             metas da lista do 100% (A Long Road)
+js/platina.js         platina enxuta (quanto cada troféu pede e quais itens ficam)
 js/data.js            leitura dos dados e busca
 js/basemap.js         mapa do jogo e mapa vetorial
 js/icons.js           marcadores (blips do jogo) e selos desenhados no canvas
