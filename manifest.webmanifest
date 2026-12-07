@@ -1,0 +1,17 @@
+{
+  "name": "Mapa de Colecionáveis GTA VI — BragaTy",
+  "short_name": "GTA VI Mapa",
+  "description": "Cartas e colecionáveis de GTA VI com progresso e rota otimizada de coleta.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0e0b16",
+  "theme_color": "#120e1c",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

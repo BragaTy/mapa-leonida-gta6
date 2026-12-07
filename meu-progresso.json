@@ -1,0 +1,3546 @@
+{
+ "app": "gta6-mapa-bragaty",
+ "version": 1,
+ "exportedAt": "2026-12-07T03:19:38.554Z",
+ "collected": {
+  "card_penetrators_noah_marcus_gold": 1796610718710,
+  "waink_riquezas_keys_radome": 1796610719981,
+  "card_top_hooker_beverly_gold": 1796610723574,
+  "waink_goose_key_carcass": 1796610724982,
+  "card_nine1nine_jesenia_silver": 1796610726581,
+  "card_jack_of_hearts_pricilla_pace_silver": 1796610728445,
+  "waink_beach_party_site": 1796610729645,
+  "waink_fingerpost": 1796610732477,
+  "card_pounders_maximus_goldbart_silver": 1796610733965,
+  "waink_derelict_spy_vessel": 1796610735549,
+  "card_americas_hero_immigrantasma_red": 1796610736973,
+  "card_flamingos_angel_cienfuegos_pink": 1796610738997,
+  "waink_thicc_herbie": 1796610740485,
+  "waink_abismo_key_carcass": 1796610759757,
+  "card_ed_comics_femi_nemesis_bronze": 1796610762301,
+  "waink_fatal_incursion_plaque": 1796610765317,
+  "card_jack_of_hearts_monali_a_gold": 1796610768085
+ },
+ "picks": [],
+ "trophies": {
+  "just-like-paradise": 1796611945022,
+  "paradise-lost": 1796611948358,
+  "drug-money": 1796611950462,
+  "vice-city-baby": 1796611951790,
+  "top-of-the-world": 1796611953270,
+  "know-when-to-get-off": 1796611954630,
+  "trust": 1796611957862,
+  "break-the-bank": 1796611960270,
+  "family-matters": 1796611964366,
+  "dwnfall": 1796611965622,
+  "hi-jacked": 1796611968534,
+  "snow-storm": 1796611970278,
+  "the-shootist": 1796611991597,
+  "baited-my-tackle": 1796612000957,
+  "road-to-rehabilitation": 1796612013189,
+  "the-lone-rider": 1796612029837,
+  "supply-demand": 1796612040581,
+  "spin-on-this": 1796612044213,
+  "fair-game": 1796612059317,
+  "hot-together": 1796612074692,
+  "retail-therapy": 1796612076884,
+  "whip-it-good": 1796612079684,
+  "sneakthief": 1796612102196,
+  "maximum-withdrawal": 1796612105460,
+  "classic-blitz-play": 1796612121324,
+  "pest-control": 1796612126132,
+  "in-the-beginning": 1796612135404,
+  "capital-offense": 1796612140227,
+  "personal-best": 1796612196131,
+  "bad-luck": 1796612232066,
+  "little-boxes": 1796612281714,
+  "on-the-spot": 1796612283514,
+  "dime-on-the-dollar": 1796612437352
+ },
+ "player": {
+  "x": -3394.2,
+  "y": -6847
+ },
+ "settings": {
+  "visibleCats": [
+   "native_cards_jack_of_hearts",
+   "native_cards_corkers",
+   "native_cards_panic",
+   "native_cards_narcos",
+   "native_cards_manatees",
+   "native_cards_wrath",
+   "native_cards_pounders",
+   "native_cards_nine1nine",
+   "native_cards_delights",
+   "native_cards_flamingos",
+   "native_cards_swingers",
+   "native_cards_penetrators",
+   "native_cards_clubfutbol",
+   "native_cards_bywrestling",
+   "native_cards_hooker",
+   "native_cards_ratface",
+   "native_cards_amhero",
+   "native_cards_eduni",
+   "native_waink_landmarks",
+   "native_waink_curiosities",
+   "native_waink_sculptures",
+   "native_waink_peewees_billboards",
+   "native_waink_no_flusher_tags"
+  ],
+  "hideCollected": false,
+  "theme": "dark",
+  "basemap": "vector",
+  "labels": true,
+  "iconScale": 0.7,
+  "followCollect": true,
+  "routeOpts": {
+   "mode": "road",
+   "start": "player",
+   "roundTrip": false,
+   "quality": "max",
+   "source": "filters"
+  }
+ },
+ "route": {
+  "ids": [
+   "waink_the_wonder_whale",
+   "card_ratface_wokester_blue",
+   "card_penetrators_remy_herbert_bright_orange",
+   "waink_plunge_masters_deep_sea_chalet",
+   "card_wrath_dartanyon_pearson_standard",
+   "waink_christmas_house",
+   "card_flamingos_jude_flores_standard",
+   "card_nine1nine_georgia_purple",
+   "card_delights_thelma_standard",
+   "waink_badger_r_d_tower",
+   "card_ratface_death_of_swallow_blue",
+   "card_top_hooker_drake_silver",
+   "card_manatees_georgie_macklerath_silver",
+   "card_narcos_carl_kasey_standard",
+   "card_panic_marquise_bernard_standard",
+   "card_americas_hero_the_educated_woman_white",
+   "card_panic_santiago_lopez_standard",
+   "card_futbol_lupin_juarez_standard",
+   "card_nine1nine_aimie_pink",
+   "card_ed_comics_right_wing_bronze",
+   "card_pounders_lionel_taber_standard",
+   "waink_triangler_sculpture",
+   "card_ratface_captain_kreuks_maroon",
+   "card_manatees_georgie_macklerath_bronze",
+   "card_wrath_robbie_stine_bronze",
+   "waink_courtland_park_stadium",
+   "card_americas_hero_flamer_blue",
+   "waink_mermaid_display",
+   "card_manatees_dominic_brizzolato_gold",
+   "waink_aqua_stadium",
+   "card_wrestling_judas_sterling_standard",
+   "card_ratface_diddler_blue",
+   "card_wrath_armando_ibarra_jr_standard",
+   "card_futbol_anne_florence_silver",
+   "waink_big_entrance",
+   "card_futbol_gerry_northgate_standard",
+   "card_delights_lance_standard",
+   "card_manatees_maleek_rivers_gold",
+   "waink_no_flusher_tag_ocean_beach_10",
+   "waink_large_lure",
+   "waink_no_flusher_tag_ocean_beach_8",
+   "card_ratface_silver_age_betrayal_blue",
+   "card_top_hooker_kalvyn_standard",
+   "card_pounders_laki_maivia_silver",
+   "waink_no_flusher_tag_ocean_beach_9",
+   "card_wrath_james_bowery_silver",
+   "card_manatees_dominic_brizzolato_bronze",
+   "card_jack_of_hearts_christel_purple",
+   "card_futbol_emma_croydon_dusty_pink",
+   "waink_no_flusher_tag_ocean_beach_6",
+   "card_ed_comics_ratface_gold",
+   "card_penetrators_alexander_avain_bright_orange",
+   "waink_no_flusher_tag_ocean_beach_5",
+   "card_pounders_rider_butler_gold",
+   "card_panic_damarion_carter_purple",
+   "card_flamingos_elias_delgado_pink",
+   "card_wrath_christian_yee_navy_blue",
+   "card_nine1nine_julia_gold",
+   "card_top_hooker_bambi_standard",
+   "card_corkers_carlos_larios_bronze",
+   "card_swingers_seo_jun_kim_standard",
+   "card_narcos_nicky_mcvee_gold",
+   "waink_no_flusher_tag_ocean_beach_1",
+   "card_futbol_ian_harris_dusty_pink",
+   "waink_no_flusher_tag_ocean_beach_2",
+   "card_penetrators_demario_richardson_silver",
+   "waink_no_flusher_tag_ocean_beach_3",
+   "card_jack_of_hearts_jemila_purple",
+   "waink_no_flusher_tag_ocean_beach_4",
+   "card_swingers_steven_kendricks_standard",
+   "waink_no_flusher_tag_ocean_beach_7",
+   "card_swingers_lalo_velasco_silver",
+   "card_pounders_dravy_mease_yellow",
+   "waink_promotional_sand_vehicles",
+   "card_futbol_ian_harris_silver",
+   "card_narcos_bryson_powers_standard",
+   "waink_no_flusher_tag_washington_beach_5",
+   "waink_princess_robot_bubblegum_statue",
+   "waink_vice_museum_of_art_sculpture",
+   "card_narcos_dylan_ezequiel_mack_jr_gold",
+   "waink_no_flusher_tag_washington_beach_3",
+   "waink_no_flusher_tag_washington_beach_2",
+   "card_wrath_anthony_poke_ii_silver",
+   "card_corkers_si_woo_choo_standard",
+   "waink_neptune_rises",
+   "card_pounders_dravy_mease_silver",
+   "waink_no_flusher_tag_washington_beach_1",
+   "card_panic_damarion_carter_silver",
+   "card_top_hooker_boris_bronze",
+   "card_futbol_ian_harris_gold",
+   "card_penetrators_lev_volkov_gold",
+   "card_futbol_leon_correo_dusty_pink",
+   "card_penetrators_rion_yapa_navy_blue",
+   "card_narcos_otis_adams_orange",
+   "waink_no_flusher_tag_washington_beach_4",
+   "card_americas_hero_great_uncle_sam_red",
+   "card_swingers_mario_rugama_deep_red",
+   "card_wrath_anthony_poke_ii_deep_red",
+   "card_futbol_oskar_wolff_silver",
+   "card_manatees_john_morgan_dusty_pink",
+   "card_manatees_john_morgan_green",
+   "card_pounders_laki_maivia_gold",
+   "card_penetrators_noah_marcus_bronze",
+   "waink_blanco_memorial",
+   "card_swingers_ichiro_yamada_bronze",
+   "card_manatees_anthony_ross_dusty_pink",
+   "card_nine1nine_jesenia_gold",
+   "card_top_hooker_angel_gold",
+   "card_jack_of_hearts_vanessa_gold",
+   "card_narcos_kyle_lewicki_teal",
+   "waink_catalan_blvd_garden",
+   "card_americas_hero_the_educated_woman_red",
+   "card_ed_comics_dr_placebo_pink",
+   "waink_gimme_all_your_oil",
+   "card_ed_comics_mri_pink",
+   "card_ratface_illuminaughty_maroon",
+   "card_panic_terrance_ericks_silver",
+   "card_futbol_renata_vasquez_dusty_pink",
+   "card_ed_comics_capsule_orange",
+   "card_swingers_mario_rugama_navy_blue",
+   "card_futbol_oskar_wolff_teal",
+   "card_wrath_james_bowery_navy_blue",
+   "card_futbol_emma_croydon_silver",
+   "card_swingers_ichiro_yamada_gold",
+   "card_manatees_john_morgan_silver",
+   "card_panic_nikkander_orlov_purple",
+   "card_americas_hero_burning_desire_white",
+   "card_narcos_andre_stevenson_standard",
+   "card_ratface_todd_lang_maroon",
+   "card_panic_damarion_carter_yellow",
+   "card_corkers_franklin_turner_silver",
+   "card_penetrators_dangelou_miles_standard",
+   "card_pounders_maximus_goldbart_yellow",
+   "card_flamingos_harold_toye_pink",
+   "card_nine1nine_meghan_silver",
+   "card_penetrators_rion_yapa_bright_orange",
+   "card_panic_chibuike_bello_gold",
+   "card_pounders_zander_paton_standard",
+   "card_ratface_todd_lang_purple",
+   "waink_unidentified_building",
+   "card_jack_of_hearts_zaria_ri_ri_luckett_gold",
+   "waink_st_lucia_lighthouse",
+   "card_pounders_rider_butler_silver",
+   "card_nine1nine_georgia_deep_red",
+   "waink_mother_rushwood",
+   "card_corkers_terrence_jackson_silver",
+   "card_ratface_the_ratster_maroon",
+   "waink_intriguing_substance",
+   "card_ed_comics_side_effect_pink",
+   "card_manatees_tusi_taufua_silver",
+   "card_panic_jakob_markic_yellow",
+   "card_swingers_blake_balls_bronze",
+   "card_ratface_ratface_purple",
+   "card_americas_hero_president_quinn_blue",
+   "card_corkers_miguel_ayala_standard",
+   "card_panic_quinton_allen_bronze",
+   "waink_junkyard_t_rex",
+   "card_jack_of_hearts_pricilla_pace_bronze",
+   "waink_tallaloko_amphitheater",
+   "card_jack_of_hearts_malena_pink",
+   "card_americas_hero_right_wing_white",
+   "card_delights_cleo_standard",
+   "card_top_hooker_kalisha_bronze",
+   "card_nine1nine_serena_bronze",
+   "card_futbol_badge_gold",
+   "card_americas_hero_right_vs_left_white",
+   "card_nine1nine_braelynn_purple",
+   "card_swingers_mario_rugama_silver",
+   "card_nine1nine_lavinia_pink",
+   "card_top_hooker_boris_silver",
+   "card_pounders_tyson_brooks_standard",
+   "waink_peewees_billboard_leonard_county",
+   "card_jack_of_hearts_lexi_campbell_bronze",
+   "card_jack_of_hearts_vanessa_bronze",
+   "card_americas_hero_great_uncle_sam_blue",
+   "card_wrestling_chrissy_deangelo_standard",
+   "card_futbol_badge_silver",
+   "waink_kalaga_lookout",
+   "waink_grayson_cairns",
+   "waink_imperial_spanish_ruins",
+   "card_americas_hero_president_quinn_white",
+   "waink_lovers_lookout",
+   "waink_peewees_billboard_lummox_county",
+   "card_wrath_robbie_stine_silver",
+   "waink_chariot_to_valhalla",
+   "waink_fossilized_prints",
+   "waink_lawton_co_paper_mill",
+   "card_nine1nine_lavinia_purple",
+   "card_top_hooker_sapphire_silver",
+   "card_nine1nine_chrissie_deep_red",
+   "waink_c0_b8_engine",
+   "card_top_hooker_drake_gold",
+   "waink_outlaws_cabin",
+   "card_jack_of_hearts_brianna_blue_pink",
+   "card_delights_nevaeh_standard",
+   "waink_bonanza_giant",
+   "card_top_hooker_kalisha_silver",
+   "card_jack_of_hearts_monali_a_silver",
+   "waink_wreck_of_the_meerwunder",
+   "waink_c0_b8_fairing",
+   "waink_c0_b8_debris",
+   "card_manatees_tusi_taufua_green",
+   "card_wrath_thien_trinh_bronze",
+   "waink_grayson_assembly",
+   "card_americas_hero_flamer_red",
+   "card_pounders_sione_apa_yellow",
+   "card_flamingos_harold_toye_silver",
+   "card_nine1nine_serena_silver",
+   "waink_pet_cemetery",
+   "waink_fairy_lane",
+   "card_wrestling_luke_x_standard",
+   "waink_monument_of_leonidan_supremacy",
+   "card_pounders_randolph_topolski_silver",
+   "waink_farmer_scrumpys_apple_orchard",
+   "card_nine1nine_lavinia_deep_red",
+   "card_futbol_ayokunumi_kasimu_standard",
+   "waink_wild_hog_point_radar_base",
+   "card_wrestling_shovel_standard",
+   "card_nine1nine_julia_bronze",
+   "card_jack_of_hearts_jada_watts_bronze",
+   "card_flamingos_julian_cruz_bronze",
+   "card_pounders_bingo_johnson_standard",
+   "card_ratface_swallow_purple",
+   "card_ed_comics_side_effect_light_blue",
+   "card_nine1nine_chrissie_pink",
+   "card_jack_of_hearts_lexi_campbell_gold",
+   "card_americas_hero_red_white_boom_white",
+   "card_narcos_kyle_lewicki_silver",
+   "card_jack_of_hearts_kelly_deep_red",
+   "card_ed_comics_funny_bones_orange",
+   "card_americas_hero_president_blunt_blue",
+   "card_swingers_christian_freeman_silver",
+   "waink_monument_of_leonida",
+   "card_jack_of_hearts_kadisha_purple",
+   "card_americas_hero_president_blunt_red",
+   "card_narcos_beck_r_heffer_orange",
+   "card_delights_harley_standard",
+   "card_delights_officer_xxx_standard",
+   "card_flamingos_sammy_woodsworth_standard",
+   "card_jack_of_hearts_zaria_ri_ri_luckett_silver",
+   "waink_gellhorn_fun_fair",
+   "card_americas_hero_right_vs_left_red",
+   "card_penetrators_demario_richardson_gold",
+   "card_ed_comics_general_surgeon_pink",
+   "card_ed_comics_fornicator_pink",
+   "card_ratface_disastrous_duo_maroon",
+   "card_nine1nine_braelynn_pink",
+   "card_americas_hero_right_wing_blue",
+   "card_ed_comics_fornicator_orange",
+   "card_nine1nine_meghan_gold",
+   "card_ed_comics_mri_light_blue",
+   "waink_buckskin_swamp_totem",
+   "card_nine1nine_aimie_deep_red",
+   "card_ed_comics_fornicator_light_blue",
+   "card_flamingos_angel_cienfuegos_light_blue",
+   "card_jack_of_hearts_lexi_campbell_silver",
+   "waink_peewees_billboard_vice_dale_county",
+   "card_flamingos_julian_hall_standard",
+   "card_swingers_ricardo_zamudio_standard",
+   "card_ratface_ifred_purple",
+   "card_americas_hero_they_red",
+   "card_pounders_rider_butler_bronze",
+   "card_futbol_badge_dusty_pink",
+   "card_ed_comics_funny_bones_light_blue",
+   "card_nine1nine_louise_gold",
+   "card_ratface_swallow_maroon",
+   "card_jack_of_hearts_christel_pink",
+   "card_americas_hero_red_white_boom_blue",
+   "card_corkers_carlos_larios_silver",
+   "card_jack_of_hearts_zaria_ri_ri_luckett_bronze",
+   "card_wrestling_katie_k_standard",
+   "waink_fleeca_field",
+   "card_manatees_jacob_schneeman_standard",
+   "card_manatees_reggie_pierce_standard",
+   "card_ed_comics_femi_nemesis_gold",
+   "card_jack_of_hearts_jemila_deep_red",
+   "card_ed_comics_side_effect_orange",
+   "card_wrath_bryan_barnett_gold",
+   "card_panic_oluwa_mohammed_standard",
+   "card_corkers_carlos_larios_gold",
+   "card_penetrators_rion_yapa_silver",
+   "card_pounders_sione_apa_silver",
+   "card_nine1nine_lenora_pink",
+   "card_narcos_branko_roncevic_standard",
+   "card_panic_terrance_ericks_bronze",
+   "card_ed_comics_dr_placebo_light_blue",
+   "card_ed_comics_ratface_bronze",
+   "card_nine1nine_georgia_pink",
+   "card_flamingos_mateo_caballero_silver",
+   "card_ratface_captain_kreuks_purple",
+   "card_wrath_alvin_orlowski_standard",
+   "card_ratface_captain_kreuks_blue",
+   "card_nine1nine_jesenia_bronze",
+   "card_delights_amber_standard",
+   "card_delights_perla_standard",
+   "card_jack_of_hearts_malena_purple",
+   "card_ratface_the_ratster_purple",
+   "waink_camp_moonflower",
+   "waink_deserted_home",
+   "card_panic_quinton_allen_gold",
+   "card_americas_hero_red_white_boom_red",
+   "waink_tuckers_citrus_farms_water_tower",
+   "waink_sky_ride",
+   "card_flamingos_elias_delgado_light_blue",
+   "waink_selkie_hole",
+   "card_wrath_thien_trinh_silver",
+   "card_jack_of_hearts_jada_watts_gold",
+   "waink_howe_dairy_farms_big_udder",
+   "waink_dino_golf",
+   "card_flamingos_mateo_caballero_bronze",
+   "waink_thrillbilly_mascot",
+   "card_corkers_anthony_herndon_bronze",
+   "card_wrestling_blood_smith_standard",
+   "card_nine1nine_chrissie_purple",
+   "card_top_hooker_drake_bronze",
+   "card_nine1nine_braelynn_deep_red",
+   "waink_hoffman_observatory",
+   "card_top_hooker_crystal_standard",
+   "card_americas_hero_right_wings_truck_red",
+   "card_top_hooker_sapphire_bronze",
+   "waink_old_goliath",
+   "card_corkers_victor_maravilla_standard",
+   "card_flamingos_ulysses_whitlock_gold",
+   "card_futbol_ellie_burke_silver",
+   "card_swingers_blake_balls_gold",
+   "waink_spaceship_house",
+   "card_ratface_disastrous_duo_blue",
+   "card_swingers_lalo_velasco_bronze",
+   "waink_anti_sugar_residence",
+   "card_manatees_georgie_macklerath_gold",
+   "card_ed_comics_capsule_pink",
+   "card_panic_chibuike_bello_bronze",
+   "card_wrestling_axel_hughes_standard",
+   "card_americas_hero_immigrantasma_blue",
+   "card_panic_carl_camp_standard",
+   "card_americas_hero_right_wings_truck_blue",
+   "card_pounders_benjamin_quintana_standard",
+   "card_panic_quinton_allen_silver",
+   "card_manatees_maleek_rivers_silver",
+   "card_americas_hero_great_uncle_sam_white",
+   "card_manatees_maleek_rivers_bronze",
+   "card_swingers_duke_king_deep_red",
+   "card_americas_hero_burning_desire_blue",
+   "card_nine1nine_louise_silver",
+   "card_manatees_delord_nathan_alford_standard",
+   "card_top_hooker_beverly_bronze",
+   "card_futbol_ellie_burke_dusty_pink",
+   "card_wrath_atonga_alaalatoa_standard",
+   "card_corkers_franklin_turner_bronze",
+   "card_jack_of_hearts_malena_deep_red",
+   "card_ratface_illuminaughty_purple",
+   "card_penetrators_dimitri_petrov_standard",
+   "card_flamingos_angel_cienfuegos_silver",
+   "card_flamingos_thunder_lee_standard",
+   "card_narcos_leroy_rook_gold",
+   "waink_belville_topiary",
+   "card_corkers_terrence_jackson_deep_red",
+   "card_jack_of_hearts_kelly_pink",
+   "card_delights_daisy_standard",
+   "card_ed_comics_diagnosis_light_blue",
+   "card_wrath_robbie_stine_gold",
+   "card_delights_lucky_standard",
+   "card_ratface_wokester_purple",
+   "card_futbol_badge_teal",
+   "card_americas_hero_immigrantasma_white",
+   "card_manatees_ali_zeidan_standard",
+   "card_jack_of_hearts_christel_deep_red",
+   "card_penetrators_lev_volkov_bronze",
+   "card_penetrators_alexander_avain_silver",
+   "card_wrath_bryan_barnett_bronze",
+   "card_manatees_anthony_ross_silver",
+   "card_nine1nine_meghan_bronze",
+   "card_ratface_diddler_purple",
+   "waink_flam_gummies",
+   "card_narcos_christoph_schulz_standard",
+   "card_narcos_dylan_ezequiel_mack_jr_bronze",
+   "waink_sahara_arena",
+   "card_futbol_emma_croydon_gold",
+   "card_narcos_beck_r_heffer_teal",
+   "card_ed_comics_mri_orange",
+   "card_ratface_death_of_swallow_purple",
+   "card_americas_hero_the_educated_woman_blue",
+   "card_panic_chibuike_bello_silver",
+   "card_panic_jakob_markic_silver",
+   "card_penetrators_lamont_berry_standard",
+   "card_panic_jackson_belton_standard",
+   "card_americas_hero_they_blue",
+   "card_penetrators_remy_herbert_silver",
+   "card_flamingos_julian_cruz_gold",
+   "card_flamingos_charlie_spears_standard",
+   "card_delights_kandi_standard",
+   "card_futbol_ellie_burke_teal",
+   "card_nine1nine_clarissa_bronze",
+   "card_narcos_otis_adams_silver",
+   "card_swingers_christian_freeman_deep_red",
+   "card_swingers_juan_carlos_garcia_standard",
+   "card_delights_crystal_standard",
+   "waink_iaas_friends_of_freedom",
+   "card_futbol_anne_florence_dusty_pink",
+   "card_ratface_ifred_blue",
+   "waink_dock_ring",
+   "card_swingers_ichiro_yamada_silver",
+   "card_wrath_bruce_goosen_standard",
+   "waink_leonida_snow",
+   "waink_downtown_periscope",
+   "card_futbol_anne_florence_teal",
+   "card_top_hooker_diego_standard",
+   "card_corkers_samuel_buono_deep_red",
+   "waink_pixel_fountain",
+   "card_pounders_randolph_topolski_gold",
+   "card_panic_lloyd_robinson_standard",
+   "card_futbol_badge_bronze",
+   "card_penetrators_noah_marcus_silver",
+   "card_nine1nine_lenora_deep_red",
+   "card_flamingos_ulysses_whitlock_silver",
+   "card_panic_jakob_markic_purple",
+   "card_manatees_tusi_taufua_dusty_pink",
+   "card_penetrators_asher_rodriguez_standard",
+   "card_pounders_sione_apa_deep_red",
+   "card_corkers_anthony_herndon_gold",
+   "card_nine1nine_lenora_purple",
+   "card_ed_comics_capsule_light_blue",
+   "card_top_hooker_skyla_standard",
+   "card_jack_of_hearts_kelly_purple",
+   "card_ratface_todd_lang_blue",
+   "card_narcos_antoine_bello_standard",
+   "card_nine1nine_louise_bronze",
+   "card_top_hooker_chastity_standard",
+   "card_panic_terrance_ericks_gold",
+   "card_delights_tracy_standard",
+   "card_narcos_otis_adams_teal",
+   "card_corkers_anthony_herndon_silver",
+   "card_ed_comics_right_wing_gold",
+   "card_delights_cyrus_standard",
+   "card_jack_of_hearts_kadisha_pink",
+   "card_ed_comics_femi_nemesis_silver",
+   "card_wrath_tayson_briggs_standard",
+   "card_penetrators_demario_richardson_bronze",
+   "card_corkers_jonah_clemmons_deep_red",
+   "card_pounders_maximus_goldbart_deep_red",
+   "card_jack_of_hearts_vanessa_silver",
+   "card_ratface_swallow_blue",
+   "card_corkers_aoi_watanabe_standard",
+   "card_nine1nine_julia_silver",
+   "card_ed_comics_right_wing_silver",
+   "card_narcos_nicky_mcvee_bronze",
+   "card_flamingos_harold_toye_light_blue",
+   "waink_colossus",
+   "card_nine1nine_serena_gold",
+   "card_wrath_anthony_poke_ii_navy_blue",
+   "card_futbol_leon_correo_silver",
+   "card_jack_of_hearts_jemila_pink",
+   "card_americas_hero_they_white",
+   "card_wrath_james_bowery_deep_red",
+   "card_panic_nikkander_orlov_yellow",
+   "card_futbol_sue_prettyman_standard",
+   "card_ratface_death_of_swallow_maroon",
+   "card_delights_mario_standard",
+   "card_flamingos_bill_norton_standard",
+   "card_delights_vicki_standard",
+   "card_penetrators_taylor_blanc_standard",
+   "card_corkers_jonah_clemmons_navy_blue",
+   "card_narcos_leroy_rook_silver",
+   "card_ed_comics_diagnosis_pink",
+   "card_futbol_renata_vasquez_silver",
+   "card_pounders_randolph_topolski_bronze",
+   "card_americas_hero_right_wings_truck_white",
+   "card_top_hooker_beverly_silver",
+   "waink_vice_city_sign",
+   "card_manatees_manniken_stills_standard",
+   "card_ed_comics_dr_placebo_orange",
+   "card_ed_comics_general_surgeon_light_blue",
+   "card_jack_of_hearts_monali_a_bronze",
+   "card_ratface_disastrous_duo_purple",
+   "card_ratface_diddler_maroon",
+   "card_manatees_dominic_brizzolato_silver",
+   "card_swingers_duke_king_silver",
+   "card_nine1nine_clarissa_gold",
+   "waink_peewees_billboard_mariana_county",
+   "card_top_hooker_angel_silver",
+   "card_corkers_terrence_jackson_navy_blue",
+   "card_jack_of_hearts_kadisha_deep_red",
+   "card_wrestling_cherry_o_glade_standard",
+   "card_top_hooker_boris_gold",
+   "card_americas_hero_right_wing_red",
+   "card_corkers_samuel_buono_silver",
+   "waink_pelican_valley_observation_tower",
+   "card_ratface_ratface_blue",
+   "card_ed_comics_general_surgeon_orange",
+   "card_corkers_xavier_gomez_standard",
+   "card_americas_hero_president_quinn_red",
+   "card_ed_comics_funny_bones_pink",
+   "card_wrestling_chico_bonez_standard",
+   "card_ratface_illuminaughty_blue",
+   "card_delights_nicole_standard",
+   "card_penetrators_alexander_avain_navy_blue",
+   "card_corkers_jesus_de_fuente_standard",
+   "card_swingers_duke_king_navy_blue",
+   "card_wrath_christian_yee_deep_red",
+   "card_ed_comics_vaccerine_light_blue",
+   "card_narcos_beck_r_heffer_silver",
+   "card_ed_comics_ratface_silver",
+   "card_wrestling_jd_wild_standard",
+   "card_pounders_dravy_mease_deep_red",
+   "card_swingers_christian_delgado_standard",
+   "card_ed_comics_diagnosis_orange",
+   "waink_grassrivers_visitor_center_statue",
+   "waink_vibrant_pond",
+   "waink_desert_island_piano",
+   "card_pounders_laki_maivia_bronze",
+   "waink_dead_sharks",
+   "waink_wetman_bay_carcass",
+   "waink_noflusher_homestead",
+   "card_manatees_anthony_ross_green",
+   "card_jack_of_hearts_brianna_blue_deep_red",
+   "card_panic_nikkander_orlov_silver",
+   "card_americas_hero_flamer_white",
+   "card_wrestling_danny_mclean_standard",
+   "card_ratface_silver_age_betrayal_purple",
+   "card_corkers_samuel_buono_navy_blue",
+   "card_narcos_nicky_mcvee_silver",
+   "card_narcos_leroy_rook_bronze",
+   "card_corkers_jonah_clemmons_silver",
+   "card_swingers_garth_buxton_standard",
+   "card_flamingos_julian_cruz_silver",
+   "card_ratface_wokester_maroon",
+   "card_flamingos_mateo_caballero_gold",
+   "card_americas_hero_right_vs_left_blue",
+   "card_penetrators_wenyen_deng_standard",
+   "card_wrath_thien_trinh_gold",
+   "card_swingers_christian_freeman_navy_blue",
+   "card_flamingos_elias_delgado_silver",
+   "card_delights_chip_standard",
+   "waink_unidentified_animal_pen_uap",
+   "card_ratface_ifred_maroon",
+   "card_pounders_granian_beach_standard",
+   "card_top_hooker_sapphire_gold",
+   "card_wrestling_lheavy_standard",
+   "card_jack_of_hearts_jada_watts_silver",
+   "waink_bobcat_key_experimental_home",
+   "card_wrath_bryan_barnett_silver",
+   "card_ratface_silver_age_betrayal_maroon",
+   "card_ed_comics_vaccerine_pink",
+   "card_futbol_renata_vasquez_teal",
+   "card_wrath_christian_yee_silver",
+   "card_top_hooker_kalisha_gold",
+   "card_manatees_gouwan_marcus_standard",
+   "card_jack_of_hearts_brianna_blue_purple",
+   "card_futbol_leon_correo_gold",
+   "card_swingers_lalo_velasco_gold",
+   "card_narcos_dylan_ezequiel_mack_jr_silver",
+   "waink_halloween_house",
+   "card_ed_comics_vaccerine_orange",
+   "card_narcos_kyle_lewicki_orange",
+   "card_flamingos_ulysses_whitlock_bronze",
+   "waink_the_grand_turkey_of_capri",
+   "card_jack_of_hearts_pricilla_pace_gold",
+   "card_futbol_oskar_wolff_dusty_pink",
+   "card_americas_hero_burning_desire_red",
+   "card_ratface_the_ratster_blue",
+   "card_americas_hero_president_blunt_white",
+   "card_penetrators_remy_herbert_navy_blue",
+   "card_swingers_blake_balls_silver",
+   "card_nine1nine_aimie_purple",
+   "card_nine1nine_clarissa_silver",
+   "card_penetrators_lev_volkov_silver",
+   "card_corkers_franklin_turner_gold",
+   "card_ratface_ratface_maroon",
+   "waink_belpoint_lighthouse",
+   "waink_hovercraft_crash",
+   "card_top_hooker_angel_bronze"
+  ],
+  "mode": "road",
+  "roundTrip": false,
+  "start": {
+   "x": -3394.2,
+   "y": -6847
+  },
+  "createdAt": 1796612748490,
+  "legs": [
+   {
+    "m": 680,
+    "s": 29,
+    "d": 0
+   },
+   {
+    "m": 34,
+    "s": 5,
+    "d": 1
+   },
+   {
+    "m": 214,
+    "s": 14,
+    "d": 0
+   },
+   {
+    "m": 212,
+    "s": 14,
+    "d": 0
+   },
+   {
+    "m": 171,
+    "s": 13,
+    "d": 0
+   },
+   {
+    "m": 129,
+    "s": 11,
+    "d": 0
+   },
+   {
+    "m": 328,
+    "s": 20,
+    "d": 0
+   },
+   {
+    "m": 232,
+    "s": 15,
+    "d": 0
+   },
+   {
+    "m": 220,
+    "s": 12,
+    "d": 0
+   },
+   {
+    "m": 4,
+    "s": 1,
+    "d": 1
+   },
+   {
+    "m": 389,
+    "s": 21,
+    "d": 0
+   },
+   {
+    "m": 352,
+    "s": 54,
+    "d": 1
+   },
+   {
+    "m": 432,
+    "s": 66,
+    "d": 1
+   },
+   {
+    "m": 70,
+    "s": 11,
+    "d": 1
+   },
+   {
+    "m": 670,
+    "s": 29,
+    "d": 0
+   },
+   {
+    "m": 421,
+    "s": 23,
+    "d": 0
+   },
+   {
+    "m": 81,
+    "s": 12,
+    "d": 1
+   },
+   {
+    "m": 441,
+    "s": 28,
+    "d": 0
+   },
+   {
+    "m": 102,
+    "s": 8,
+    "d": 0
+   },
+   {
+    "m": 320,
+    "s": 16,
+    "d": 0
+   },
+   {
+    "m": 257,
+    "s": 14,
+    "d": 0
+   },
+   {
+    "m": 849,
+    "s": 48,
+    "d": 0
+   },
+   {
+    "m": 902,
+    "s": 49,
+    "d": 0
+   },
+   {
+    "m": 1641,
+    "s": 135,
+    "d": 0
+   },
+   {
+    "m": 768,
+    "s": 118,
+    "d": 1
+   },
+   {
+    "m": 949,
+    "s": 45,
+    "d": 0
+   },
+   {
+    "m": 879,
+    "s": 48,
+    "d": 0
+   },
+   {
+    "m": 271,
+    "s": 42,
+    "d": 1
+   },
+   {
+    "m": 150,
+    "s": 23,
+    "d": 1
+   },
+   {
+    "m": 1085,
+    "s": 47,
+    "d": 0
+   },
+   {
+    "m": 45,
+    "s": 7,
+    "d": 1
+   },
+   {
+    "m": 32,
+    "s": 5,
+    "d": 1
+   },
+   {
+    "m": 420,
+    "s": 25,
+    "d": 0
+   },
+   {
+    "m": 1079,
+    "s": 52,
+    "d": 0
+   },
+   {
+    "m": 694,
+    "s": 107,
+    "d": 1
+   },
+   {
+    "m": 711,
+    "s": 109,
+    "d": 1
+   },
+   {
+    "m": 289,
+    "s": 21,
+    "d": 0
+   },
+   {
+    "m": 284,
+    "s": 20,
+    "d": 0
+   },
+   {
+    "m": 517,
+    "s": 23,
+    "d": 0
+   },
+   {
+    "m": 504,
+    "s": 27,
+    "d": 0
+   },
+   {
+    "m": 634,
+    "s": 31,
+    "d": 0
+   },
+   {
+    "m": 218,
+    "s": 9,
+    "d": 0
+   },
+   {
+    "m": 287,
+    "s": 14,
+    "d": 0
+   },
+   {
+    "m": 112,
+    "s": 7,
+    "d": 0
+   },
+   {
+    "m": 268,
+    "s": 13,
+    "d": 0
+   },
+   {
+    "m": 157,
+    "s": 9,
+    "d": 0
+   },
+   {
+    "m": 248,
+    "s": 14,
+    "d": 0
+   },
+   {
+    "m": 386,
+    "s": 19,
+    "d": 0
+   },
+   {
+    "m": 68,
+    "s": 10,
+    "d": 1
+   },
+   {
+    "m": 214,
+    "s": 11,
+    "d": 0
+   },
+   {
+    "m": 275,
+    "s": 11,
+    "d": 0
+   },
+   {
+    "m": 217,
+    "s": 11,
+    "d": 0
+   },
+   {
+    "m": 318,
+    "s": 15,
+    "d": 0
+   },
+   {
+    "m": 315,
+    "s": 17,
+    "d": 0
+   },
+   {
+    "m": 130,
+    "s": 10,
+    "d": 0
+   },
+   {
+    "m": 35,
+    "s": 5,
+    "d": 1
+   },
+   {
+    "m": 106,
+    "s": 8,
+    "d": 0
+   },
+   {
+    "m": 29,
+    "s": 4,
+    "d": 1
+   },
+   {
+    "m": 263,
+    "s": 15,
+    "d": 0
+   },
+   {
+    "m": 497,
+    "s": 28,
+    "d": 0
+   },
+   {
+    "m": 64,
+    "s": 10,
+    "d": 1
+   },
+   {
+    "m": 252,
+    "s": 14,
+    "d": 0
+   },
+   {
+    "m": 468,
+    "s": 20,
+    "d": 0
+   },
+   {
+    "m": 381,
+    "s": 18,
+    "d": 0
+   },
+   {
+    "m": 148,
+    "s": 11,
+    "d": 0
+   },
+   {
+    "m": 173,
+    "s": 12,
+    "d": 0
+   },
+   {
+    "m": 251,
+    "s": 16,
+    "d": 0
+   },
+   {
+    "m": 171,
+    "s": 11,
+    "d": 0
+   },
+   {
+    "m": 516,
+    "s": 22,
+    "d": 0
+   },
+   {
+    "m": 246,
+    "s": 15,
+    "d": 0
+   },
+   {
+    "m": 190,
+    "s": 13,
+    "d": 0
+   },
+   {
+    "m": 132,
+    "s": 11,
+    "d": 0
+   },
+   {
+    "m": 89,
+    "s": 14,
+    "d": 1
+   },
+   {
+    "m": 77,
+    "s": 12,
+    "d": 1
+   },
+   {
+    "m": 493,
+    "s": 33,
+    "d": 0
+   },
+   {
+    "m": 645,
+    "s": 42,
+    "d": 0
+   },
+   {
+    "m": 288,
+    "s": 44,
+    "d": 1
+   },
+   {
+    "m": 145,
+    "s": 10,
+    "d": 0
+   },
+   {
+    "m": 259,
+    "s": 16,
+    "d": 0
+   },
+   {
+    "m": 417,
+    "s": 21,
+    "d": 0
+   },
+   {
+    "m": 227,
+    "s": 13,
+    "d": 0
+   },
+   {
+    "m": 712,
+    "s": 27,
+    "d": 0
+   },
+   {
+    "m": 479,
+    "s": 25,
+    "d": 0
+   },
+   {
+    "m": 491,
+    "s": 29,
+    "d": 0
+   },
+   {
+    "m": 656,
+    "s": 33,
+    "d": 0
+   },
+   {
+    "m": 310,
+    "s": 14,
+    "d": 0
+   },
+   {
+    "m": 191,
+    "s": 12,
+    "d": 0
+   },
+   {
+    "m": 136,
+    "s": 7,
+    "d": 0
+   },
+   {
+    "m": 636,
+    "s": 23,
+    "d": 0
+   },
+   {
+    "m": 1090,
+    "s": 52,
+    "d": 0
+   },
+   {
+    "m": 922,
+    "s": 48,
+    "d": 0
+   },
+   {
+    "m": 656,
+    "s": 37,
+    "d": 0
+   },
+   {
+    "m": 132,
+    "s": 20,
+    "d": 1
+   },
+   {
+    "m": 864,
+    "s": 38,
+    "d": 0
+   },
+   {
+    "m": 313,
+    "s": 15,
+    "d": 0
+   },
+   {
+    "m": 111,
+    "s": 6,
+    "d": 0
+   },
+   {
+    "m": 296,
+    "s": 15,
+    "d": 0
+   },
+   {
+    "m": 82,
+    "s": 13,
+    "d": 1
+   },
+   {
+    "m": 246,
+    "s": 14,
+    "d": 0
+   },
+   {
+    "m": 783,
+    "s": 31,
+    "d": 0
+   },
+   {
+    "m": 1,
+    "s": 0,
+    "d": 1
+   },
+   {
+    "m": 196,
+    "s": 18,
+    "d": 0
+   },
+   {
+    "m": 407,
+    "s": 23,
+    "d": 0
+   },
+   {
+    "m": 398,
+    "s": 43,
+    "d": 0
+   },
+   {
+    "m": 272,
+    "s": 42,
+    "d": 1
+   },
+   {
+    "m": 163,
+    "s": 15,
+    "d": 0
+   },
+   {
+    "m": 319,
+    "s": 25,
+    "d": 0
+   },
+   {
+    "m": 545,
+    "s": 33,
+    "d": 0
+   },
+   {
+    "m": 1018,
+    "s": 48,
+    "d": 0
+   },
+   {
+    "m": 296,
+    "s": 17,
+    "d": 0
+   },
+   {
+    "m": 337,
+    "s": 25,
+    "d": 0
+   },
+   {
+    "m": 193,
+    "s": 18,
+    "d": 0
+   },
+   {
+    "m": 284,
+    "s": 12,
+    "d": 0
+   },
+   {
+    "m": 248,
+    "s": 12,
+    "d": 0
+   },
+   {
+    "m": 35,
+    "s": 5,
+    "d": 1
+   },
+   {
+    "m": 402,
+    "s": 16,
+    "d": 0
+   },
+   {
+    "m": 508,
+    "s": 21,
+    "d": 0
+   },
+   {
+    "m": 153,
+    "s": 12,
+    "d": 0
+   },
+   {
+    "m": 914,
+    "s": 44,
+    "d": 0
+   },
+   {
+    "m": 705,
+    "s": 35,
+    "d": 0
+   },
+   {
+    "m": 209,
+    "s": 15,
+    "d": 0
+   },
+   {
+    "m": 101,
+    "s": 16,
+    "d": 1
+   },
+   {
+    "m": 330,
+    "s": 25,
+    "d": 0
+   },
+   {
+    "m": 154,
+    "s": 13,
+    "d": 0
+   },
+   {
+    "m": 208,
+    "s": 14,
+    "d": 0
+   },
+   {
+    "m": 320,
+    "s": 20,
+    "d": 0
+   },
+   {
+    "m": 93,
+    "s": 9,
+    "d": 0
+   },
+   {
+    "m": 562,
+    "s": 33,
+    "d": 0
+   },
+   {
+    "m": 806,
+    "s": 43,
+    "d": 0
+   },
+   {
+    "m": 878,
+    "s": 37,
+    "d": 0
+   },
+   {
+    "m": 225,
+    "s": 15,
+    "d": 0
+   },
+   {
+    "m": 159,
+    "s": 13,
+    "d": 0
+   },
+   {
+    "m": 753,
+    "s": 37,
+    "d": 0
+   },
+   {
+    "m": 444,
+    "s": 31,
+    "d": 0
+   },
+   {
+    "m": 212,
+    "s": 33,
+    "d": 1
+   },
+   {
+    "m": 293,
+    "s": 38,
+    "d": 0
+   },
+   {
+    "m": 1856,
+    "s": 90,
+    "d": 0
+   },
+   {
+    "m": 393,
+    "s": 22,
+    "d": 0
+   },
+   {
+    "m": 612,
+    "s": 32,
+    "d": 0
+   },
+   {
+    "m": 252,
+    "s": 39,
+    "d": 1
+   },
+   {
+    "m": 374,
+    "s": 58,
+    "d": 1
+   },
+   {
+    "m": 924,
+    "s": 57,
+    "d": 0
+   },
+   {
+    "m": 1418,
+    "s": 218,
+    "d": 1
+   },
+   {
+    "m": 282,
+    "s": 18,
+    "d": 0
+   },
+   {
+    "m": 819,
+    "s": 36,
+    "d": 0
+   },
+   {
+    "m": 419,
+    "s": 25,
+    "d": 0
+   },
+   {
+    "m": 213,
+    "s": 14,
+    "d": 0
+   },
+   {
+    "m": 21,
+    "s": 3,
+    "d": 1
+   },
+   {
+    "m": 195,
+    "s": 11,
+    "d": 0
+   },
+   {
+    "m": 697,
+    "s": 43,
+    "d": 0
+   },
+   {
+    "m": 643,
+    "s": 43,
+    "d": 0
+   },
+   {
+    "m": 21,
+    "s": 3,
+    "d": 1
+   },
+   {
+    "m": 56,
+    "s": 6,
+    "d": 0
+   },
+   {
+    "m": 830,
+    "s": 35,
+    "d": 0
+   },
+   {
+    "m": 1159,
+    "s": 48,
+    "d": 0
+   },
+   {
+    "m": 666,
+    "s": 38,
+    "d": 0
+   },
+   {
+    "m": 1044,
+    "s": 63,
+    "d": 0
+   },
+   {
+    "m": 320,
+    "s": 18,
+    "d": 0
+   },
+   {
+    "m": 630,
+    "s": 36,
+    "d": 0
+   },
+   {
+    "m": 992,
+    "s": 57,
+    "d": 0
+   },
+   {
+    "m": 229,
+    "s": 18,
+    "d": 0
+   },
+   {
+    "m": 585,
+    "s": 38,
+    "d": 0
+   },
+   {
+    "m": 203,
+    "s": 31,
+    "d": 1
+   },
+   {
+    "m": 249,
+    "s": 38,
+    "d": 1
+   },
+   {
+    "m": 1185,
+    "s": 71,
+    "d": 0
+   },
+   {
+    "m": 1074,
+    "s": 63,
+    "d": 0
+   },
+   {
+    "m": 414,
+    "s": 23,
+    "d": 0
+   },
+   {
+    "m": 305,
+    "s": 15,
+    "d": 0
+   },
+   {
+    "m": 222,
+    "s": 15,
+    "d": 0
+   },
+   {
+    "m": 394,
+    "s": 23,
+    "d": 0
+   },
+   {
+    "m": 359,
+    "s": 23,
+    "d": 0
+   },
+   {
+    "m": 768,
+    "s": 118,
+    "d": 1
+   },
+   {
+    "m": 886,
+    "s": 136,
+    "d": 1
+   },
+   {
+    "m": 349,
+    "s": 28,
+    "d": 0
+   },
+   {
+    "m": 291,
+    "s": 16,
+    "d": 0
+   },
+   {
+    "m": 1023,
+    "s": 53,
+    "d": 0
+   },
+   {
+    "m": 947,
+    "s": 49,
+    "d": 0
+   },
+   {
+    "m": 1240,
+    "s": 66,
+    "d": 0
+   },
+   {
+    "m": 291,
+    "s": 26,
+    "d": 0
+   },
+   {
+    "m": 626,
+    "s": 44,
+    "d": 0
+   },
+   {
+    "m": 672,
+    "s": 39,
+    "d": 0
+   },
+   {
+    "m": 238,
+    "s": 37,
+    "d": 1
+   },
+   {
+    "m": 1527,
+    "s": 68,
+    "d": 0
+   },
+   {
+    "m": 1695,
+    "s": 70,
+    "d": 0
+   },
+   {
+    "m": 1294,
+    "s": 65,
+    "d": 0
+   },
+   {
+    "m": 554,
+    "s": 85,
+    "d": 1
+   },
+   {
+    "m": 310,
+    "s": 48,
+    "d": 1
+   },
+   {
+    "m": 279,
+    "s": 43,
+    "d": 1
+   },
+   {
+    "m": 244,
+    "s": 38,
+    "d": 1
+   },
+   {
+    "m": 34,
+    "s": 5,
+    "d": 1
+   },
+   {
+    "m": 810,
+    "s": 48,
+    "d": 0
+   },
+   {
+    "m": 542,
+    "s": 37,
+    "d": 0
+   },
+   {
+    "m": 454,
+    "s": 28,
+    "d": 0
+   },
+   {
+    "m": 26,
+    "s": 4,
+    "d": 1
+   },
+   {
+    "m": 912,
+    "s": 59,
+    "d": 0
+   },
+   {
+    "m": 291,
+    "s": 45,
+    "d": 1
+   },
+   {
+    "m": 456,
+    "s": 40,
+    "d": 0
+   },
+   {
+    "m": 774,
+    "s": 119,
+    "d": 1
+   },
+   {
+    "m": 131,
+    "s": 20,
+    "d": 1
+   },
+   {
+    "m": 199,
+    "s": 31,
+    "d": 1
+   },
+   {
+    "m": 562,
+    "s": 87,
+    "d": 1
+   },
+   {
+    "m": 881,
+    "s": 135,
+    "d": 1
+   },
+   {
+    "m": 176,
+    "s": 14,
+    "d": 0
+   },
+   {
+    "m": 16,
+    "s": 2,
+    "d": 1
+   },
+   {
+    "m": 213,
+    "s": 15,
+    "d": 0
+   },
+   {
+    "m": 102,
+    "s": 9,
+    "d": 0
+   },
+   {
+    "m": 78,
+    "s": 12,
+    "d": 1
+   },
+   {
+    "m": 353,
+    "s": 29,
+    "d": 0
+   },
+   {
+    "m": 267,
+    "s": 41,
+    "d": 1
+   },
+   {
+    "m": 178,
+    "s": 27,
+    "d": 1
+   },
+   {
+    "m": 496,
+    "s": 29,
+    "d": 0
+   },
+   {
+    "m": 972,
+    "s": 53,
+    "d": 0
+   },
+   {
+    "m": 478,
+    "s": 31,
+    "d": 0
+   },
+   {
+    "m": 36,
+    "s": 5,
+    "d": 1
+   },
+   {
+    "m": 2712,
+    "s": 118,
+    "d": 0
+   },
+   {
+    "m": 2877,
+    "s": 119,
+    "d": 0
+   },
+   {
+    "m": 896,
+    "s": 48,
+    "d": 0
+   },
+   {
+    "m": 240,
+    "s": 37,
+    "d": 1
+   },
+   {
+    "m": 584,
+    "s": 31,
+    "d": 0
+   },
+   {
+    "m": 590,
+    "s": 33,
+    "d": 0
+   },
+   {
+    "m": 236,
+    "s": 14,
+    "d": 0
+   },
+   {
+    "m": 127,
+    "s": 7,
+    "d": 0
+   },
+   {
+    "m": 104,
+    "s": 9,
+    "d": 0
+   },
+   {
+    "m": 248,
+    "s": 38,
+    "d": 1
+   },
+   {
+    "m": 96,
+    "s": 9,
+    "d": 0
+   },
+   {
+    "m": 110,
+    "s": 17,
+    "d": 1
+   },
+   {
+    "m": 393,
+    "s": 19,
+    "d": 0
+   },
+   {
+    "m": 45,
+    "s": 7,
+    "d": 1
+   },
+   {
+    "m": 279,
+    "s": 17,
+    "d": 0
+   },
+   {
+    "m": 208,
+    "s": 13,
+    "d": 0
+   },
+   {
+    "m": 275,
+    "s": 16,
+    "d": 0
+   },
+   {
+    "m": 942,
+    "s": 39,
+    "d": 0
+   },
+   {
+    "m": 889,
+    "s": 49,
+    "d": 0
+   },
+   {
+    "m": 701,
+    "s": 41,
+    "d": 0
+   },
+   {
+    "m": 925,
+    "s": 48,
+    "d": 0
+   },
+   {
+    "m": 270,
+    "s": 18,
+    "d": 0
+   },
+   {
+    "m": 345,
+    "s": 18,
+    "d": 0
+   },
+   {
+    "m": 18,
+    "s": 3,
+    "d": 1
+   },
+   {
+    "m": 147,
+    "s": 8,
+    "d": 0
+   },
+   {
+    "m": 151,
+    "s": 23,
+    "d": 1
+   },
+   {
+    "m": 286,
+    "s": 27,
+    "d": 0
+   },
+   {
+    "m": 26,
+    "s": 4,
+    "d": 1
+   },
+   {
+    "m": 199,
+    "s": 31,
+    "d": 1
+   },
+   {
+    "m": 552,
+    "s": 24,
+    "d": 0
+   },
+   {
+    "m": 1574,
+    "s": 83,
+    "d": 0
+   },
+   {
+    "m": 1465,
+    "s": 88,
+    "d": 0
+   },
+   {
+    "m": 1567,
+    "s": 94,
+    "d": 0
+   },
+   {
+    "m": 1340,
+    "s": 76,
+    "d": 0
+   },
+   {
+    "m": 1134,
+    "s": 53,
+    "d": 0
+   },
+   {
+    "m": 203,
+    "s": 10,
+    "d": 0
+   },
+   {
+    "m": 1448,
+    "s": 65,
+    "d": 0
+   },
+   {
+    "m": 157,
+    "s": 24,
+    "d": 1
+   },
+   {
+    "m": 111,
+    "s": 17,
+    "d": 1
+   },
+   {
+    "m": 924,
+    "s": 50,
+    "d": 0
+   },
+   {
+    "m": 398,
+    "s": 18,
+    "d": 0
+   },
+   {
+    "m": 307,
+    "s": 14,
+    "d": 0
+   },
+   {
+    "m": 823,
+    "s": 35,
+    "d": 0
+   },
+   {
+    "m": 85,
+    "s": 13,
+    "d": 1
+   },
+   {
+    "m": 270,
+    "s": 15,
+    "d": 0
+   },
+   {
+    "m": 155,
+    "s": 24,
+    "d": 1
+   },
+   {
+    "m": 194,
+    "s": 30,
+    "d": 1
+   },
+   {
+    "m": 116,
+    "s": 18,
+    "d": 1
+   },
+   {
+    "m": 73,
+    "s": 11,
+    "d": 1
+   },
+   {
+    "m": 114,
+    "s": 7,
+    "d": 0
+   },
+   {
+    "m": 411,
+    "s": 19,
+    "d": 0
+   },
+   {
+    "m": 395,
+    "s": 20,
+    "d": 0
+   },
+   {
+    "m": 314,
+    "s": 14,
+    "d": 0
+   },
+   {
+    "m": 554,
+    "s": 30,
+    "d": 0
+   },
+   {
+    "m": 473,
+    "s": 27,
+    "d": 0
+   },
+   {
+    "m": 525,
+    "s": 22,
+    "d": 0
+   },
+   {
+    "m": 841,
+    "s": 35,
+    "d": 0
+   },
+   {
+    "m": 136,
+    "s": 21,
+    "d": 1
+   },
+   {
+    "m": 74,
+    "s": 8,
+    "d": 0
+   },
+   {
+    "m": 291,
+    "s": 14,
+    "d": 0
+   },
+   {
+    "m": 287,
+    "s": 12,
+    "d": 0
+   },
+   {
+    "m": 254,
+    "s": 14,
+    "d": 0
+   },
+   {
+    "m": 54,
+    "s": 5,
+    "d": 0
+   },
+   {
+    "m": 168,
+    "s": 9,
+    "d": 0
+   },
+   {
+    "m": 133,
+    "s": 9,
+    "d": 0
+   },
+   {
+    "m": 240,
+    "s": 15,
+    "d": 0
+   },
+   {
+    "m": 357,
+    "s": 20,
+    "d": 0
+   },
+   {
+    "m": 306,
+    "s": 14,
+    "d": 0
+   },
+   {
+    "m": 23,
+    "s": 4,
+    "d": 1
+   },
+   {
+    "m": 337,
+    "s": 18,
+    "d": 0
+   },
+   {
+    "m": 210,
+    "s": 15,
+    "d": 0
+   },
+   {
+    "m": 334,
+    "s": 19,
+    "d": 0
+   },
+   {
+    "m": 30,
+    "s": 5,
+    "d": 1
+   },
+   {
+    "m": 144,
+    "s": 9,
+    "d": 0
+   },
+   {
+    "m": 69,
+    "s": 5,
+    "d": 0
+   },
+   {
+    "m": 55,
+    "s": 8,
+    "d": 1
+   },
+   {
+    "m": 308,
+    "s": 20,
+    "d": 0
+   },
+   {
+    "m": 153,
+    "s": 9,
+    "d": 0
+   },
+   {
+    "m": 645,
+    "s": 33,
+    "d": 0
+   },
+   {
+    "m": 367,
+    "s": 56,
+    "d": 1
+   },
+   {
+    "m": 557,
+    "s": 28,
+    "d": 0
+   },
+   {
+    "m": 1436,
+    "s": 68,
+    "d": 0
+   },
+   {
+    "m": 951,
+    "s": 67,
+    "d": 0
+   },
+   {
+    "m": 368,
+    "s": 57,
+    "d": 1
+   },
+   {
+    "m": 161,
+    "s": 25,
+    "d": 1
+   },
+   {
+    "m": 4,
+    "s": 1,
+    "d": 1
+   },
+   {
+    "m": 133,
+    "s": 8,
+    "d": 0
+   },
+   {
+    "m": 1130,
+    "s": 50,
+    "d": 0
+   },
+   {
+    "m": 432,
+    "s": 67,
+    "d": 1
+   },
+   {
+    "m": 254,
+    "s": 39,
+    "d": 1
+   },
+   {
+    "m": 286,
+    "s": 23,
+    "d": 0
+   },
+   {
+    "m": 717,
+    "s": 40,
+    "d": 0
+   },
+   {
+    "m": 899,
+    "s": 47,
+    "d": 0
+   },
+   {
+    "m": 368,
+    "s": 57,
+    "d": 1
+   },
+   {
+    "m": 906,
+    "s": 37,
+    "d": 0
+   },
+   {
+    "m": 144,
+    "s": 13,
+    "d": 0
+   },
+   {
+    "m": 701,
+    "s": 43,
+    "d": 0
+   },
+   {
+    "m": 477,
+    "s": 26,
+    "d": 0
+   },
+   {
+    "m": 1164,
+    "s": 60,
+    "d": 0
+   },
+   {
+    "m": 523,
+    "s": 80,
+    "d": 1
+   },
+   {
+    "m": 482,
+    "s": 74,
+    "d": 1
+   },
+   {
+    "m": 751,
+    "s": 42,
+    "d": 0
+   },
+   {
+    "m": 2,
+    "s": 0,
+    "d": 1
+   },
+   {
+    "m": 1040,
+    "s": 56,
+    "d": 0
+   },
+   {
+    "m": 1580,
+    "s": 83,
+    "d": 0
+   },
+   {
+    "m": 1368,
+    "s": 73,
+    "d": 0
+   },
+   {
+    "m": 471,
+    "s": 26,
+    "d": 0
+   },
+   {
+    "m": 151,
+    "s": 10,
+    "d": 0
+   },
+   {
+    "m": 124,
+    "s": 19,
+    "d": 1
+   },
+   {
+    "m": 180,
+    "s": 14,
+    "d": 0
+   },
+   {
+    "m": 16,
+    "s": 2,
+    "d": 1
+   },
+   {
+    "m": 68,
+    "s": 11,
+    "d": 1
+   },
+   {
+    "m": 1,
+    "s": 0,
+    "d": 1
+   },
+   {
+    "m": 59,
+    "s": 9,
+    "d": 1
+   },
+   {
+    "m": 389,
+    "s": 24,
+    "d": 0
+   },
+   {
+    "m": 12,
+    "s": 2,
+    "d": 1
+   },
+   {
+    "m": 386,
+    "s": 25,
+    "d": 0
+   },
+   {
+    "m": 53,
+    "s": 8,
+    "d": 1
+   },
+   {
+    "m": 207,
+    "s": 14,
+    "d": 0
+   },
+   {
+    "m": 345,
+    "s": 23,
+    "d": 0
+   },
+   {
+    "m": 235,
+    "s": 17,
+    "d": 0
+   },
+   {
+    "m": 469,
+    "s": 26,
+    "d": 0
+   },
+   {
+    "m": 377,
+    "s": 21,
+    "d": 0
+   },
+   {
+    "m": 200,
+    "s": 11,
+    "d": 0
+   },
+   {
+    "m": 218,
+    "s": 12,
+    "d": 0
+   },
+   {
+    "m": 526,
+    "s": 30,
+    "d": 0
+   },
+   {
+    "m": 117,
+    "s": 18,
+    "d": 1
+   },
+   {
+    "m": 88,
+    "s": 14,
+    "d": 1
+   },
+   {
+    "m": 39,
+    "s": 6,
+    "d": 1
+   },
+   {
+    "m": 1576,
+    "s": 63,
+    "d": 0
+   },
+   {
+    "m": 779,
+    "s": 31,
+    "d": 0
+   },
+   {
+    "m": 699,
+    "s": 41,
+    "d": 0
+   },
+   {
+    "m": 593,
+    "s": 38,
+    "d": 0
+   },
+   {
+    "m": 462,
+    "s": 22,
+    "d": 0
+   },
+   {
+    "m": 275,
+    "s": 15,
+    "d": 0
+   },
+   {
+    "m": 170,
+    "s": 13,
+    "d": 0
+   },
+   {
+    "m": 169,
+    "s": 12,
+    "d": 0
+   },
+   {
+    "m": 418,
+    "s": 25,
+    "d": 0
+   },
+   {
+    "m": 413,
+    "s": 25,
+    "d": 0
+   },
+   {
+    "m": 296,
+    "s": 18,
+    "d": 0
+   },
+   {
+    "m": 126,
+    "s": 10,
+    "d": 0
+   },
+   {
+    "m": 73,
+    "s": 11,
+    "d": 1
+   },
+   {
+    "m": 649,
+    "s": 39,
+    "d": 0
+   },
+   {
+    "m": 1046,
+    "s": 58,
+    "d": 0
+   },
+   {
+    "m": 1303,
+    "s": 46,
+    "d": 0
+   },
+   {
+    "m": 413,
+    "s": 14,
+    "d": 0
+   },
+   {
+    "m": 55,
+    "s": 3,
+    "d": 0
+   },
+   {
+    "m": 76,
+    "s": 12,
+    "d": 1
+   },
+   {
+    "m": 260,
+    "s": 16,
+    "d": 0
+   },
+   {
+    "m": 186,
+    "s": 13,
+    "d": 0
+   },
+   {
+    "m": 16,
+    "s": 2,
+    "d": 1
+   },
+   {
+    "m": 54,
+    "s": 8,
+    "d": 1
+   },
+   {
+    "m": 155,
+    "s": 14,
+    "d": 0
+   },
+   {
+    "m": 9,
+    "s": 1,
+    "d": 1
+   },
+   {
+    "m": 233,
+    "s": 17,
+    "d": 0
+   },
+   {
+    "m": 325,
+    "s": 21,
+    "d": 0
+   },
+   {
+    "m": 261,
+    "s": 18,
+    "d": 0
+   },
+   {
+    "m": 54,
+    "s": 8,
+    "d": 1
+   },
+   {
+    "m": 478,
+    "s": 20,
+    "d": 0
+   },
+   {
+    "m": 747,
+    "s": 41,
+    "d": 0
+   },
+   {
+    "m": 678,
+    "s": 42,
+    "d": 0
+   },
+   {
+    "m": 28,
+    "s": 4,
+    "d": 1
+   },
+   {
+    "m": 151,
+    "s": 23,
+    "d": 1
+   },
+   {
+    "m": 446,
+    "s": 31,
+    "d": 0
+   },
+   {
+    "m": 134,
+    "s": 21,
+    "d": 1
+   },
+   {
+    "m": 114,
+    "s": 18,
+    "d": 1
+   },
+   {
+    "m": 202,
+    "s": 19,
+    "d": 0
+   },
+   {
+    "m": 130,
+    "s": 20,
+    "d": 1
+   },
+   {
+    "m": 745,
+    "s": 28,
+    "d": 0
+   },
+   {
+    "m": 153,
+    "s": 24,
+    "d": 1
+   },
+   {
+    "m": 256,
+    "s": 16,
+    "d": 0
+   },
+   {
+    "m": 362,
+    "s": 19,
+    "d": 0
+   },
+   {
+    "m": 180,
+    "s": 9,
+    "d": 0
+   },
+   {
+    "m": 182,
+    "s": 9,
+    "d": 0
+   },
+   {
+    "m": 241,
+    "s": 13,
+    "d": 0
+   },
+   {
+    "m": 54,
+    "s": 8,
+    "d": 1
+   },
+   {
+    "m": 78,
+    "s": 12,
+    "d": 1
+   },
+   {
+    "m": 197,
+    "s": 10,
+    "d": 0
+   },
+   {
+    "m": 37,
+    "s": 6,
+    "d": 1
+   },
+   {
+    "m": 281,
+    "s": 43,
+    "d": 1
+   },
+   {
+    "m": 165,
+    "s": 25,
+    "d": 1
+   },
+   {
+    "m": 270,
+    "s": 41,
+    "d": 1
+   },
+   {
+    "m": 190,
+    "s": 29,
+    "d": 1
+   },
+   {
+    "m": 138,
+    "s": 21,
+    "d": 1
+   },
+   {
+    "m": 181,
+    "s": 28,
+    "d": 1
+   },
+   {
+    "m": 217,
+    "s": 33,
+    "d": 1
+   },
+   {
+    "m": 58,
+    "s": 9,
+    "d": 1
+   },
+   {
+    "m": 501,
+    "s": 77,
+    "d": 1
+   },
+   {
+    "m": 724,
+    "s": 33,
+    "d": 0
+   },
+   {
+    "m": 1181,
+    "s": 42,
+    "d": 0
+   },
+   {
+    "m": 77,
+    "s": 12,
+    "d": 1
+   },
+   {
+    "m": 823,
+    "s": 41,
+    "d": 0
+   },
+   {
+    "m": 530,
+    "s": 25,
+    "d": 0
+   },
+   {
+    "m": 85,
+    "s": 13,
+    "d": 1
+   },
+   {
+    "m": 104,
+    "s": 16,
+    "d": 1
+   },
+   {
+    "m": 441,
+    "s": 19,
+    "d": 0
+   },
+   {
+    "m": 585,
+    "s": 22,
+    "d": 0
+   },
+   {
+    "m": 65,
+    "s": 10,
+    "d": 1
+   },
+   {
+    "m": 319,
+    "s": 49,
+    "d": 1
+   },
+   {
+    "m": 403,
+    "s": 20,
+    "d": 0
+   },
+   {
+    "m": 1021,
+    "s": 36,
+    "d": 0
+   },
+   {
+    "m": 426,
+    "s": 16,
+    "d": 0
+   },
+   {
+    "m": 261,
+    "s": 13,
+    "d": 0
+   },
+   {
+    "m": 246,
+    "s": 16,
+    "d": 0
+   },
+   {
+    "m": 225,
+    "s": 17,
+    "d": 0
+   },
+   {
+    "m": 143,
+    "s": 13,
+    "d": 0
+   },
+   {
+    "m": 242,
+    "s": 15,
+    "d": 0
+   },
+   {
+    "m": 297,
+    "s": 17,
+    "d": 0
+   },
+   {
+    "m": 19,
+    "s": 3,
+    "d": 1
+   },
+   {
+    "m": 44,
+    "s": 7,
+    "d": 1
+   },
+   {
+    "m": 104,
+    "s": 16,
+    "d": 1
+   },
+   {
+    "m": 105,
+    "s": 16,
+    "d": 1
+   },
+   {
+    "m": 136,
+    "s": 21,
+    "d": 1
+   },
+   {
+    "m": 70,
+    "s": 11,
+    "d": 1
+   },
+   {
+    "m": 370,
+    "s": 20,
+    "d": 0
+   },
+   {
+    "m": 252,
+    "s": 15,
+    "d": 0
+   },
+   {
+    "m": 1308,
+    "s": 55,
+    "d": 0
+   },
+   {
+    "m": 57,
+    "s": 9,
+    "d": 1
+   },
+   {
+    "m": 1191,
+    "s": 51,
+    "d": 0
+   },
+   {
+    "m": 30,
+    "s": 5,
+    "d": 1
+   },
+   {
+    "m": 298,
+    "s": 15,
+    "d": 0
+   },
+   {
+    "m": 20,
+    "s": 3,
+    "d": 1
+   },
+   {
+    "m": 235,
+    "s": 13,
+    "d": 0
+   },
+   {
+    "m": 304,
+    "s": 17,
+    "d": 0
+   },
+   {
+    "m": 251,
+    "s": 15,
+    "d": 0
+   },
+   {
+    "m": 297,
+    "s": 17,
+    "d": 0
+   },
+   {
+    "m": 66,
+    "s": 10,
+    "d": 1
+   },
+   {
+    "m": 190,
+    "s": 13,
+    "d": 0
+   },
+   {
+    "m": 525,
+    "s": 28,
+    "d": 0
+   },
+   {
+    "m": 95,
+    "s": 15,
+    "d": 1
+   },
+   {
+    "m": 83,
+    "s": 8,
+    "d": 0
+   },
+   {
+    "m": 229,
+    "s": 13,
+    "d": 0
+   },
+   {
+    "m": 109,
+    "s": 9,
+    "d": 0
+   },
+   {
+    "m": 76,
+    "s": 12,
+    "d": 1
+   },
+   {
+    "m": 1026,
+    "s": 45,
+    "d": 0
+   },
+   {
+    "m": 893,
+    "s": 43,
+    "d": 0
+   },
+   {
+    "m": 119,
+    "s": 15,
+    "d": 0
+   },
+   {
+    "m": 351,
+    "s": 20,
+    "d": 0
+   },
+   {
+    "m": 76,
+    "s": 12,
+    "d": 1
+   },
+   {
+    "m": 157,
+    "s": 24,
+    "d": 1
+   },
+   {
+    "m": 135,
+    "s": 21,
+    "d": 1
+   },
+   {
+    "m": 241,
+    "s": 16,
+    "d": 0
+   },
+   {
+    "m": 255,
+    "s": 15,
+    "d": 0
+   },
+   {
+    "m": 369,
+    "s": 20,
+    "d": 0
+   },
+   {
+    "m": 410,
+    "s": 19,
+    "d": 0
+   },
+   {
+    "m": 287,
+    "s": 19,
+    "d": 0
+   },
+   {
+    "m": 393,
+    "s": 22,
+    "d": 0
+   },
+   {
+    "m": 750,
+    "s": 30,
+    "d": 0
+   },
+   {
+    "m": 662,
+    "s": 34,
+    "d": 0
+   },
+   {
+    "m": 345,
+    "s": 19,
+    "d": 0
+   },
+   {
+    "m": 602,
+    "s": 23,
+    "d": 0
+   },
+   {
+    "m": 732,
+    "s": 38,
+    "d": 0
+   },
+   {
+    "m": 1133,
+    "s": 57,
+    "d": 0
+   },
+   {
+    "m": 417,
+    "s": 22,
+    "d": 0
+   },
+   {
+    "m": 1654,
+    "s": 71,
+    "d": 0
+   },
+   {
+    "m": 917,
+    "s": 46,
+    "d": 0
+   },
+   {
+    "m": 251,
+    "s": 39,
+    "d": 1
+   },
+   {
+    "m": 543,
+    "s": 28,
+    "d": 0
+   },
+   {
+    "m": 1204,
+    "s": 59,
+    "d": 0
+   },
+   {
+    "m": 266,
+    "s": 41,
+    "d": 1
+   },
+   {
+    "m": 514,
+    "s": 38,
+    "d": 0
+   },
+   {
+    "m": 1653,
+    "s": 91,
+    "d": 0
+   },
+   {
+    "m": 1695,
+    "s": 81,
+    "d": 0
+   },
+   {
+    "m": 2085,
+    "s": 109,
+    "d": 0
+   },
+   {
+    "m": 268,
+    "s": 41,
+    "d": 1
+   },
+   {
+    "m": 207,
+    "s": 32,
+    "d": 1
+   },
+   {
+    "m": 420,
+    "s": 65,
+    "d": 1
+   },
+   {
+    "m": 343,
+    "s": 53,
+    "d": 1
+   },
+   {
+    "m": 460,
+    "s": 71,
+    "d": 1
+   },
+   {
+    "m": 799,
+    "s": 50,
+    "d": 0
+   },
+   {
+    "m": 1047,
+    "s": 55,
+    "d": 0
+   },
+   {
+    "m": 226,
+    "s": 12,
+    "d": 0
+   },
+   {
+    "m": 520,
+    "s": 28,
+    "d": 0
+   },
+   {
+    "m": 388,
+    "s": 28,
+    "d": 0
+   },
+   {
+    "m": 293,
+    "s": 45,
+    "d": 1
+   },
+   {
+    "m": 477,
+    "s": 26,
+    "d": 0
+   },
+   {
+    "m": 227,
+    "s": 14,
+    "d": 0
+   },
+   {
+    "m": 421,
+    "s": 23,
+    "d": 0
+   },
+   {
+    "m": 163,
+    "s": 12,
+    "d": 0
+   },
+   {
+    "m": 231,
+    "s": 18,
+    "d": 0
+   },
+   {
+    "m": 52,
+    "s": 8,
+    "d": 1
+   },
+   {
+    "m": 360,
+    "s": 22,
+    "d": 0
+   },
+   {
+    "m": 368,
+    "s": 21,
+    "d": 0
+   },
+   {
+    "m": 434,
+    "s": 23,
+    "d": 0
+   },
+   {
+    "m": 221,
+    "s": 13,
+    "d": 0
+   },
+   {
+    "m": 452,
+    "s": 17,
+    "d": 0
+   },
+   {
+    "m": 289,
+    "s": 11,
+    "d": 0
+   },
+   {
+    "m": 118,
+    "s": 6,
+    "d": 0
+   },
+   {
+    "m": 881,
+    "s": 45,
+    "d": 0
+   },
+   {
+    "m": 491,
+    "s": 27,
+    "d": 0
+   },
+   {
+    "m": 1165,
+    "s": 55,
+    "d": 0
+   },
+   {
+    "m": 298,
+    "s": 25,
+    "d": 0
+   },
+   {
+    "m": 71,
+    "s": 9,
+    "d": 0
+   },
+   {
+    "m": 923,
+    "s": 48,
+    "d": 0
+   },
+   {
+    "m": 828,
+    "s": 84,
+    "d": 0
+   },
+   {
+    "m": 597,
+    "s": 76,
+    "d": 0
+   },
+   {
+    "m": 300,
+    "s": 46,
+    "d": 1
+   },
+   {
+    "m": 489,
+    "s": 75,
+    "d": 1
+   },
+   {
+    "m": 452,
+    "s": 70,
+    "d": 1
+   },
+   {
+    "m": 434,
+    "s": 67,
+    "d": 1
+   },
+   {
+    "m": 413,
+    "s": 64,
+    "d": 1
+   },
+   {
+    "m": 1309,
+    "s": 94,
+    "d": 0
+   },
+   {
+    "m": 342,
+    "s": 19,
+    "d": 0
+   },
+   {
+    "m": 436,
+    "s": 27,
+    "d": 0
+   },
+   {
+    "m": 165,
+    "s": 13,
+    "d": 0
+   },
+   {
+    "m": 460,
+    "s": 28,
+    "d": 0
+   },
+   {
+    "m": 115,
+    "s": 11,
+    "d": 0
+   },
+   {
+    "m": 224,
+    "s": 16,
+    "d": 0
+   },
+   {
+    "m": 79,
+    "s": 12,
+    "d": 1
+   },
+   {
+    "m": 365,
+    "s": 27,
+    "d": 0
+   },
+   {
+    "m": 201,
+    "s": 12,
+    "d": 0
+   },
+   {
+    "m": 53,
+    "s": 8,
+    "d": 1
+   },
+   {
+    "m": 248,
+    "s": 17,
+    "d": 0
+   },
+   {
+    "m": 87,
+    "s": 13,
+    "d": 1
+   },
+   {
+    "m": 376,
+    "s": 34,
+    "d": 0
+   },
+   {
+    "m": 197,
+    "s": 30,
+    "d": 1
+   },
+   {
+    "m": 238,
+    "s": 20,
+    "d": 0
+   },
+   {
+    "m": 293,
+    "s": 18,
+    "d": 0
+   },
+   {
+    "m": 115,
+    "s": 18,
+    "d": 1
+   },
+   {
+    "m": 176,
+    "s": 15,
+    "d": 0
+   },
+   {
+    "m": 11,
+    "s": 2,
+    "d": 1
+   },
+   {
+    "m": 60,
+    "s": 9,
+    "d": 1
+   },
+   {
+    "m": 965,
+    "s": 51,
+    "d": 0
+   },
+   {
+    "m": 1308,
+    "s": 66,
+    "d": 0
+   },
+   {
+    "m": 509,
+    "s": 30,
+    "d": 0
+   },
+   {
+    "m": 1256,
+    "s": 93,
+    "d": 0
+   },
+   {
+    "m": 1860,
+    "s": 121,
+    "d": 0
+   },
+   {
+    "m": 332,
+    "s": 20,
+    "d": 0
+   },
+   {
+    "m": 886,
+    "s": 49,
+    "d": 0
+   },
+   {
+    "m": 116,
+    "s": 18,
+    "d": 1
+   },
+   {
+    "m": 454,
+    "s": 70,
+    "d": 1
+   },
+   {
+    "m": 168,
+    "s": 26,
+    "d": 1
+   },
+   {
+    "m": 93,
+    "s": 14,
+    "d": 1
+   },
+   {
+    "m": 358,
+    "s": 16,
+    "d": 0
+   },
+   {
+    "m": 120,
+    "s": 18,
+    "d": 1
+   },
+   {
+    "m": 221,
+    "s": 19,
+    "d": 0
+   },
+   {
+    "m": 551,
+    "s": 26,
+    "d": 0
+   },
+   {
+    "m": 242,
+    "s": 16,
+    "d": 0
+   },
+   {
+    "m": 226,
+    "s": 13,
+    "d": 0
+   },
+   {
+    "m": 86,
+    "s": 6,
+    "d": 0
+   },
+   {
+    "m": 188,
+    "s": 13,
+    "d": 0
+   },
+   {
+    "m": 413,
+    "s": 20,
+    "d": 0
+   },
+   {
+    "m": 264,
+    "s": 41,
+    "d": 1
+   },
+   {
+    "m": 282,
+    "s": 43,
+    "d": 1
+   },
+   {
+    "m": 113,
+    "s": 17,
+    "d": 1
+   },
+   {
+    "m": 299,
+    "s": 16,
+    "d": 0
+   },
+   {
+    "m": 120,
+    "s": 7,
+    "d": 0
+   },
+   {
+    "m": 381,
+    "s": 21,
+    "d": 0
+   },
+   {
+    "m": 98,
+    "s": 10,
+    "d": 0
+   },
+   {
+    "m": 168,
+    "s": 26,
+    "d": 1
+   },
+   {
+    "m": 166,
+    "s": 25,
+    "d": 1
+   },
+   {
+    "m": 246,
+    "s": 16,
+    "d": 0
+   },
+   {
+    "m": 353,
+    "s": 20,
+    "d": 0
+   },
+   {
+    "m": 228,
+    "s": 21,
+    "d": 0
+   },
+   {
+    "m": 986,
+    "s": 152,
+    "d": 1
+   },
+   {
+    "m": 2905,
+    "s": 287,
+    "d": 0
+   },
+   {
+    "m": 2128,
+    "s": 327,
+    "d": 1
+   }
+  ],
+  "index": 0,
+  "skipped": [],
+  "following": false
+ }
+}

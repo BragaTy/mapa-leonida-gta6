@@ -1,0 +1,79 @@
+{
+ "minzoom": 8,
+ "maxzoom": 17,
+ "format": "webp",
+ "background": "#549cb4",
+ "levels": [
+  {
+   "z": 8,
+   "minX": 127,
+   "maxX": 127,
+   "minY": 127,
+   "maxY": 127
+  },
+  {
+   "z": 9,
+   "minX": 254,
+   "maxX": 255,
+   "minY": 254,
+   "maxY": 255
+  },
+  {
+   "z": 10,
+   "minX": 508,
+   "maxX": 511,
+   "minY": 508,
+   "maxY": 511
+  },
+  {
+   "z": 11,
+   "minX": 1017,
+   "maxX": 1022,
+   "minY": 1016,
+   "maxY": 1023
+  },
+  {
+   "z": 12,
+   "minX": 2035,
+   "maxX": 2045,
+   "minY": 2033,
+   "maxY": 2046
+  },
+  {
+   "z": 13,
+   "minX": 4070,
+   "maxX": 4090,
+   "minY": 4067,
+   "maxY": 4092
+  },
+  {
+   "z": 14,
+   "minX": 8141,
+   "maxX": 8181,
+   "minY": 8135,
+   "maxY": 8185
+  },
+  {
+   "z": 15,
+   "minX": 16283,
+   "maxX": 16363,
+   "minY": 16270,
+   "maxY": 16371
+  },
+  {
+   "z": 16,
+   "minX": 32566,
+   "maxX": 32726,
+   "minY": 32540,
+   "maxY": 32743
+  },
+  {
+   "z": 17,
+   "minX": 65132,
+   "maxX": 65453,
+   "minY": 65081,
+   "maxY": 65487
+  }
+ ],
+ "attribution": "Imagem do mapa © Rockstar Games, via GTAVIMap (jeanropke)"
+}

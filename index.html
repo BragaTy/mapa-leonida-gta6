@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mapa de Colecionáveis GTA VI com rota otimizada | BragaTy</title>
+  <meta name="description" content="Mapa interativo de GTA VI com as 480 cartas e outros colecionáveis, progresso salvo e cálculo da melhor rota de coleta. Feito por Matheus Braga (BragaTy).">
+  <meta name="author" content="Matheus Braga (BragaTy)">
+  <meta name="theme-color" content="#120e1c">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mapa de Colecionáveis GTA VI | BragaTy">
+  <meta property="og:description" content="480 cartas e outros colecionáveis de Leonida, com progresso e a melhor rota de coleta calculada no navegador.">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="fonts/BarlowCondensed-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="vendor/maplibre-gl/maplibre-gl.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="map" role="application" aria-label="Mapa de Leonida"></div>
+
+  <aside id="panel" class="panel" aria-label="Painel do mapa">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <header class="brand">
+      <img class="brand-mark" src="icons/icon.svg" alt="" width="44" height="44">
+      <div class="brand-text">
+        <span class="kicker">GTA VI · Leonida</span>
+        <h1>Mapa de Colecionáveis</h1>
+        <span class="byline">por <strong>BragaTy</strong></span>
+      </div>
+      <button id="panel-close" class="icon-btn only-mobile" type="button" aria-label="Fechar painel">✕</button>
+    </header>
+
+    <div class="overall" id="overall">
+      <div class="overall-main">
+        <span class="overall-label">Cartas</span>
+        <span class="overall-count"><b id="cards-done">0</b>/<span id="cards-total">480</span></span>
+      </div>
+      <div class="meter"><i id="cards-bar"></i></div>
+      <div class="overall-sub"><span id="all-count">0 de 0 itens no total</span></div>
+    </div>
+
+    <div class="search">
+      <svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="search" type="search" placeholder="Buscar carta, coleção, bairro ou código…" autocomplete="off" aria-label="Buscar">
+      <kbd class="search-kbd">/</kbd>
+      <div id="search-results" class="search-results" role="listbox" hidden></div>
+    </div>
+
+    <nav class="tabs" role="tablist">
+      <button role="tab" id="tabbtn-mapa" aria-controls="tab-mapa" aria-selected="true" data-tab="mapa">Filtros</button>
+      <button role="tab" id="tabbtn-rota" aria-controls="tab-rota" aria-selected="false" data-tab="rota">Rota</button>
+      <button role="tab" id="tabbtn-prog" aria-controls="tab-prog" aria-selected="false" data-tab="prog">Progresso</button>
+      <button role="tab" id="tabbtn-trof" aria-controls="tab-trof" aria-selected="false" data-tab="trof">Troféus</button>
+    </nav>
+
+    <div class="panel-body">
+      <!-- FILTROS -->
+      <section id="tab-mapa" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-mapa">
+        <div class="quick">
+          <button type="button" class="chip" data-act="only-cards">Só cartas</button>
+          <button type="button" class="chip chip-plat" data-act="platinum" title="Só as categorias ligadas aos troféus">🏆 Platina</button>
+          <button type="button" class="chip" data-act="collectibles">Colecionáveis</button>
+          <button type="button" class="chip" data-act="show-all">Mostrar tudo</button>
+          <button type="button" class="chip" data-act="hide-all">Esconder tudo</button>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="hide-collected">
+          <span class="toggle-ui"></span>
+          <span>Esconder itens já coletados</span>
+        </label>
+        <div id="cat-list" class="cat-list"></div>
+        <details class="card fauna" id="fauna-box">
+          <summary><b>Animais</b> <span class="count" id="fauna-count"></span></summary>
+          <p class="muted small">Onde cada espécie aparece. Escolha uma ou mais.</p>
+          <input type="search" id="fauna-search" class="input" placeholder="Buscar animal…" autocomplete="off">
+          <div id="fauna-list" class="fauna-list"></div>
+          <button type="button" class="link" id="fauna-clear">esconder todos os animais</button>
+        </details>
+      </section>
+
+      <!-- TROFÉUS -->
+      <section id="tab-trof" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-trof" hidden>
+        <div class="card">
+          <h3>Troféus <span class="count" id="trof-count"></span></h3>
+          <div class="meter"><i id="trof-bar"></i></div>
+          <div class="actions wrap" style="margin-top:10px">
+            <button type="button" class="btn primary" data-act="platinum">🏆 Mostrar no mapa o que conta para a platina</button>
+          </div>
+          <label class="toggle"><input type="checkbox" id="trof-pending"><span class="toggle-ui"></span><span>Só os que faltam</span></label>
+          <label class="toggle"><input type="checkbox" id="trof-spoilers"><span class="toggle-ui"></span><span>Mostrar troféus ocultos (spoilers)</span></label>
+          <p class="muted small" id="trof-aviso"></p>
+        </div>
+        <div id="trof-list" class="trof-list"></div>
+        <p class="muted small" id="trof-fontes"></p>
+      </section>
+
+      <!-- ROTA -->
+      <section id="tab-rota" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-rota" hidden>
+        <div class="card route-setup">
+          <span class="field-label">O que entra na rota?</span>
+          <div class="seg" id="opt-source" role="radiogroup">
+            <button type="button" data-v="filters" role="radio"><span>Itens visíveis</span><small>pelos filtros do mapa</small></button>
+            <button type="button" data-v="list" role="radio"><span>Minha lista</span><small id="picks-short">escolha no mapa</small></button>
+          </div>
+          <p class="lead" id="route-lead">A rota passa por todos os itens <b>visíveis no mapa</b> que você <b>ainda não coletou</b>, na ordem mais rápida.</p>
+          <div class="route-target">
+            <strong id="route-count">0 itens</strong>
+            <button type="button" class="link" data-tab-go="mapa" id="route-target-link">mudar filtros</button>
+          </div>
+          <div id="pick-panel" class="pick-panel" hidden>
+            <div class="pick-actions">
+              <button type="button" class="btn small primary" id="choose-toggle" aria-pressed="false">☆ Escolher no mapa</button>
+              <button type="button" class="btn small" id="picks-add-visible" title="Põe na lista todos os itens visíveis no mapa que faltam coletar">＋ Os visíveis</button>
+              <button type="button" class="btn small ghost danger-text" id="picks-clear">Limpar</button>
+            </div>
+            <ul id="pick-list" class="pick-list"></ul>
+          </div>
+
+          <span class="field-label">Como você vai se deslocar?</span>
+          <div class="seg" id="opt-mode" role="radiogroup">
+            <button type="button" data-v="road" role="radio"><span>Carro</span><small>pelas estradas</small></button>
+            <button type="button" data-v="air" role="radio"><span>Helicóptero</span><small>em linha reta</small></button>
+          </div>
+
+          <span class="field-label">Começar de onde?</span>
+          <div class="seg" id="opt-start" role="radiogroup">
+            <button type="button" data-v="player" role="radio"><span>Minha posição</span><small id="player-short">não marcada</small></button>
+            <button type="button" data-v="free" role="radio"><span>Melhor ponto</span><small>o app escolhe</small></button>
+          </div>
+          <div class="player-row">
+            <button type="button" class="btn small" data-act="pick-player">📍 Marcar minha posição no mapa</button>
+          </div>
+
+          <label class="toggle">
+            <input type="checkbox" id="opt-roundtrip">
+            <span class="toggle-ui"></span>
+            <span>Voltar ao ponto de partida no fim</span>
+          </label>
+
+          <span class="field-label">Capricho no cálculo</span>
+          <div class="seg seg-3" id="opt-quality" role="radiogroup">
+            <button type="button" data-v="fast" role="radio"><span>Rápido</span><small>~1 s</small></button>
+            <button type="button" data-v="normal" role="radio"><span>Bom</span><small>~3 s</small></button>
+            <button type="button" data-v="max" role="radio"><span>Máximo</span><small>~10 s</small></button>
+          </div>
+
+          <button type="button" class="btn primary big" id="route-calc">Calcular melhor rota</button>
+          <div id="route-progress" class="route-progress" hidden>
+            <div class="meter"><i></i></div>
+            <div class="route-progress-row"><span id="route-progress-text">Preparando…</span><button type="button" class="link" id="route-cancel">cancelar</button></div>
+          </div>
+        </div>
+
+        <div id="route-result" class="route-result" hidden>
+          <div id="route-stale" class="route-stale" role="status" hidden>
+            <p id="route-stale-text"></p>
+            <button type="button" class="btn primary small" id="route-stale-recalc">↻ Recalcular com os filtros atuais</button>
+          </div>
+          <div class="stats">
+            <div><span class="stat-label">Paradas</span><b id="stat-stops">0</b></div>
+            <div><span class="stat-label">Distância</span><b id="stat-dist">0 km</b></div>
+            <div><span class="stat-label">Tempo estimado</span><b id="stat-time">0 min</b></div>
+          </div>
+          <p class="muted small" id="route-meta"></p>
+          <div class="actions">
+            <button type="button" class="btn primary" id="route-follow">▶ Seguir rota</button>
+            <button type="button" class="btn" id="route-recalc" title="Recalcula com os filtros atuais, a partir da sua posição, sem os itens já coletados">↻ Recalcular</button>
+          </div>
+          <div class="actions small">
+            <button type="button" class="btn ghost small" id="route-fit">Ver rota inteira</button>
+            <button type="button" class="btn ghost small" id="route-csv">Baixar lista (CSV)</button>
+            <button type="button" class="btn ghost small danger-text" id="route-clear">Apagar rota</button>
+          </div>
+          <ol id="route-list" class="route-list"></ol>
+        </div>
+      </section>
+
+      <!-- PROGRESSO -->
+      <section id="tab-prog" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-prog" hidden>
+        <div class="card">
+          <h3>Seu progresso</h3>
+          <div id="group-progress" class="group-progress"></div>
+        </div>
+        <div class="card">
+          <h3>Backup</h3>
+          <p class="muted small">O progresso fica salvo só neste navegador. Exporte um backup para não perder ou para continuar em outro aparelho.</p>
+          <div class="actions wrap">
+            <button type="button" class="btn" id="export-file">Exportar arquivo</button>
+            <button type="button" class="btn" id="import-file">Importar arquivo</button>
+            <button type="button" class="btn ghost" id="copy-code">Copiar código</button>
+            <button type="button" class="btn ghost" id="paste-code">Colar código</button>
+          </div>
+          <input type="file" id="import-input" accept="application/json,.json" hidden>
+          <button type="button" class="btn ghost small danger-text" id="reset-progress">Zerar todo o progresso</button>
+        </div>
+        <div class="card">
+          <h3>Preferências</h3>
+          <span class="field-label">Tema</span>
+          <div class="seg" id="opt-theme" role="radiogroup">
+            <button type="button" data-v="dark" role="radio"><span>Escuro</span></button>
+            <button type="button" data-v="light" role="radio"><span>Claro</span></button>
+          </div>
+          <span class="field-label">Fundo do mapa</span>
+          <div class="seg" id="opt-basemap" role="radiogroup">
+            <button type="button" data-v="game" role="radio"><span>Mapa do jogo</span><small>imagem</small></button>
+            <button type="button" data-v="vector" role="radio"><span>Vetorial</span><small>leve, segue o tema</small></button>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="opt-labels">
+            <span class="toggle-ui"></span>
+            <span>Mostrar nomes dos bairros</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="opt-follow">
+            <span class="toggle-ui"></span>
+            <span>Ao coletar um item, ele vira minha posição</span>
+          </label>
+          <label class="range">
+            <span>Tamanho dos ícones</span>
+            <input type="range" id="opt-iconscale" min="0.7" max="1.6" step="0.05">
+          </label>
+        </div>
+        <div class="card shortcuts">
+          <h3>Atalhos</h3>
+          <dl>
+            <dt><kbd>/</kbd></dt><dd>buscar</dd>
+            <dt>clique direito</dt><dd>no item: marca coletado · no mapa: menu</dd>
+            <dt><kbd>Espaço</kbd></dt><dd>seguindo a rota: coletei</dd>
+            <dt><kbd>→</kbd> <kbd>←</kbd></dt><dd>pular / voltar parada</dd>
+            <dt><kbd>Esc</kbd></dt><dd>fechar</dd>
+          </dl>
+        </div>
+      </section>
+    </div>
+
+    <footer class="panel-foot">
+      <span>Feito por <strong>Matheus Braga</strong> (BragaTy)</span>
+      <button type="button" class="link" id="about-open">Sobre e créditos</button>
+    </footer>
+  </aside>
+
+  <button id="panel-open" class="fab only-mobile" type="button" aria-label="Abrir painel">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <span id="fab-count">0/480</span>
+  </button>
+
+  <div class="map-tools" role="toolbar" aria-label="Ferramentas do mapa">
+    <button type="button" class="tool" id="tool-basemap" title="Trocar fundo do mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg></button>
+    <button type="button" class="tool" id="tool-player" title="Marcar minha posição"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+    <button type="button" class="tool" id="tool-theme" title="Tema claro/escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+  </div>
+  <div id="scale" class="scalebar" aria-hidden="true"><i></i><span></span></div>
+
+  <div id="hud" class="hud" hidden aria-live="polite">
+    <div class="hud-top">
+      <span class="hud-step">Parada <b id="hud-n">1</b> de <span id="hud-total">1</span></span>
+      <span class="hud-dist" id="hud-dist"></span>
+      <button type="button" class="icon-btn" id="hud-close" aria-label="Parar de seguir a rota">✕</button>
+    </div>
+    <div class="hud-main">
+      <img class="hud-icon" id="hud-icon" alt="">
+      <div class="hud-text">
+        <div class="hud-name" id="hud-name"></div>
+        <div class="hud-sub" id="hud-sub"></div>
+      </div>
+    </div>
+    <div class="hud-code" id="hud-code" hidden></div>
+    <div class="hud-actions">
+      <button type="button" class="btn" id="hud-prev" aria-label="Parada anterior">◀</button>
+      <button type="button" class="btn primary" id="hud-done">✓ Coletei</button>
+      <button type="button" class="btn" id="hud-skip">Pular ▶</button>
+      <button type="button" class="btn" id="hud-center" aria-label="Centralizar">⌖</button>
+    </div>
+    <div class="meter thin"><i id="hud-bar"></i></div>
+    <div class="hud-foot"><span id="hud-remaining"></span><a id="hud-link" target="_blank" rel="noopener">ver no GTAVIMap ↗</a></div>
+  </div>
+
+  <div id="choose-hint" class="pick-hint" role="status" hidden>Toque nos ícones para pôr ou tirar da sua lista · <span id="choose-count">0 itens</span> <button type="button" class="link" id="choose-done">concluir</button></div>
+  <div id="pick-hint" class="pick-hint" hidden>Toque no mapa onde você está <button type="button" class="link" id="pick-cancel">cancelar</button></div>
+  <div id="ctxmenu" class="ctxmenu" role="menu" hidden></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <dialog id="about" class="dialog">
+    <form method="dialog" class="dialog-inner">
+      <header><h2>Sobre este mapa</h2><button class="icon-btn" value="close" aria-label="Fechar">✕</button></header>
+      <div class="dialog-body">
+        <p>Mapa interativo de colecionáveis de <b>Grand Theft Auto VI</b> feito por <b>Matheus Braga (BragaTy)</b>. Além de mostrar onde está cada item, ele calcula a <b>melhor ordem de coleta</b> (o “problema do caixeiro-viajante”) direto no seu navegador, pelas estradas ou em linha reta.</p>
+        <h3>Créditos</h3>
+        <ul class="credits">
+          <li><b>Itens, nomes e textos em português, fotos e animais:</b> <a href="https://jeanropke.github.io/GTAVIMap/" target="_blank" rel="noopener">GTAVIMap</a>, de jeanropke, e dos guias que ele cita em cada categoria. O site permite reutilizar os dados que coletou, respeitando os direitos da Rockstar.</li>
+          <li><b>Ícones (blips):</b> do próprio jogo, como publicados pelo GTAVIMap. © Rockstar Games.</li>
+          <li><b>Troféus:</b> lista e dicas resumidas de MeowDB, GameBrief, GTA BOOM e Playday (links na aba Troféus).</li>
+          <li><b>Mapa do jogo (tiles):</b> imagem do mapa © Rockstar Games, como publicada pelo <a href="https://jeanropke.github.io/GTAVIMap/" target="_blank" rel="noopener">GTAVIMap</a>, até o zoom 17. As versões anteriores usavam os tiles do <a href="https://map.gtadb.org" target="_blank" rel="noopener">gtadb.org</a> (CC BY 4.0), que também serviram para alinhar este mapa.</li>
+          <li><b>Mapa vetorial e estradas da rota:</b> <a href="https://github.com/phall1/leonida-atlas" target="_blank" rel="noopener">Leonida Atlas</a> (MIT). Contornos traçados a partir do gtadb.org (CC BY 4.0); estradas do road-graph do GTAVIMap. Simplificado para este app.</li>
+          <li><b>Biblioteca de mapa:</b> <a href="https://maplibre.org" target="_blank" rel="noopener">MapLibre GL JS</a> (BSD-3-Clause).</li>
+          <li><b>Fonte:</b> Barlow Condensed (SIL Open Font License).</li>
+        </ul>
+        <p class="muted small">Projeto de fã, sem ligação com a Rockstar Games ou a Take-Two Interactive. Grand Theft Auto, GTA VI, Leonida e Vice City são marcas de seus donos. O código deste app foi escrito do zero (licença MIT); ele não copia o código do GTAVIMap.</p>
+        <p class="muted small">Versão dos dados: <span id="data-version"></span></p>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="lightbox" class="lightbox" aria-label="Foto do local">
+    <form method="dialog"><button class="icon-btn lb-close" value="close" aria-label="Fechar">✕</button></form>
+    <img id="lightbox-img" alt="">
+    <div class="lb-nav"><button type="button" class="icon-btn" id="lb-prev" aria-label="Foto anterior">‹</button><span id="lb-caption"></span><button type="button" class="icon-btn" id="lb-next" aria-label="Próxima foto">›</button></div>
+  </dialog>
+
+  <dialog id="confirm" class="dialog small">
+    <form method="dialog" class="dialog-inner">
+      <header><h2 id="confirm-title">Tem certeza?</h2></header>
+      <div class="dialog-body"><p id="confirm-text"></p></div>
+      <footer class="dialog-actions" id="confirm-actions"></footer>
+    </form>
+  </dialog>
+
+  <noscript><p class="noscript">Este mapa precisa de JavaScript ativado.</p></noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

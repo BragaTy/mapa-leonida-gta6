@@ -1,0 +1,16 @@
+# clone do gtadb.org usado só para importar os tiles
+gtadb/
+
+# sistema e editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# cache dos downloads dos scripts em tools/
+tools/.cache/
