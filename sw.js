@@ -1,7 +1,7 @@
 // Service worker: deixa o mapa abrir mesmo sem internet (útil no celular ao lado do jogo).
 // - Página, scripts e dados: tenta a rede primeiro (sempre pega a versão nova) e usa o cache se estiver offline.
 // - Tiles, fotos, ícones, animais, fontes e bibliotecas: cache primeiro (guardados quando abertos).
-const VERSION = 'v5';
+const VERSION = 'v6';
 const SHELL = `shell-${VERSION}`;
 const STATIC = 'static-v2';
 const TILES = 'tiles-v2';
@@ -53,7 +53,9 @@ self.addEventListener('fetch', (e) => {
 
   e.respondWith((async () => {
     try {
-      const res = await fetch(req);
+      // 'no-cache': sempre confere com o servidor (o GitHub Pages deixa o navegador
+      // guardar os arquivos por 10 min, o que fazia a versão antiga continuar aparecendo)
+      const res = await fetch(new Request(req, { cache: 'no-cache' }));
       if (res.ok) (await caches.open(SHELL)).put(req, res.clone());
       return res;
     } catch {
