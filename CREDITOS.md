@@ -64,6 +64,10 @@ SOFTWARE.
 
 - <https://maplibre.org> · licença BSD-3-Clause. O texto completo está em `vendor/maplibre-gl/LICENSE.txt`.
 
+## QR code: qrcode-generator 1.4.4
+
+- Copyright (c) 2009 Kazuhiko Arase (<https://github.com/kazuhikoarase/qrcode-generator>). Licença MIT, com o texto completo em `vendor/qrcode-generator/LICENSE`. "QR Code" é marca registrada da DENSO WAVE INCORPORATED.
+
 ## Fonte: Barlow Condensed
 
 - Copyright 2017 The Barlow Project Authors (<https://github.com/jpt/barlow>). Licença SIL Open Font License 1.1, com o texto completo em `fonts/OFL.txt`.

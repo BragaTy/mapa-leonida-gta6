@@ -23,7 +23,9 @@ A função principal é a **rota de coleta otimizada**: o app calcula a melhor o
 - Marque cada item como coletado: botão no popup, **clique direito** no ícone (computador) ou "Coletei" no modo seguir rota.
 - Contadores por coleção e por grupo (ex.: `37/480` cartas), com barra de progresso.
 - Tudo fica salvo no navegador (localStorage).
-- **Backup:** exporte e importe um arquivo `.json`, ou copie um **código curto** (`BTY1:…`) para levar o progresso do PC para o celular. Ao importar, você escolhe juntar ou substituir.
+- **Lista do 100%** (troféu *A Long Road*): as 34 metas do 100%, por grupo (crimes, receptação, coleções, atividades, descobertas). As que estão no mapa (cartas completas, WAiNK, subaquáticas, flamingos, acrobacias, basquete…) contam sozinhas pelo que você marca; o resto tem um contador **+ / −**. Fica na aba Progresso e entra no backup.
+- **Passar para o celular (QR code):** na aba Progresso, o botão mostra um QR code. Aponte a câmera do celular e o mapa abre lá com tudo: itens marcados, troféus, contadores do 100% e a sua lista. Sem conta e sem servidor: o progresso vai comprimido dentro do próprio link.
+- **Backup:** exporte e importe um arquivo `.json`, ou copie um **código curto** (`BTY1:…`). Ao importar, você escolhe juntar ou substituir.
 
 **Busca e filtros**
 - Busca por nome da carta, coleção, bairro ou código (de cofre ou porta), sem ligar para acentos.
@@ -43,7 +45,8 @@ A função principal é a **rota de coleta otimizada**: o app calcula a melhor o
 
 **Modo "Seguir rota"** (próximo item)
 - Mostra só a parada atual, com o nome, o bairro e a distância até você.
-- **Coletei** marca o item e passa para o próximo; o ponto azul vai junto, para a distância ficar certa. **Pular** e **◀ Voltar** também funcionam.
+- **Coletei** marca o item e passa para o próximo; o ponto azul vai junto, para a distância ficar certa. **Pular** e **◀ Voltar** também funcionam. O **Peguei** do popup da parada atual também já pula para a próxima.
+- No celular: barra compacta embaixo, vibração curta ao coletar e **tela sempre ligada** enquanto segue a rota (dá para desligar em Preferências).
 
 **Atalhos de teclado:** `/` busca · `Esc` fecha · clique direito no ícone marca o item, e no mapa abre o menu. Seguindo a rota: `Espaço` coletei · `→` `←` pular e voltar · `C` centraliza a parada.
 
@@ -65,7 +68,7 @@ Também funciona com Node: `npx serve .`
 
 ---
 
-**Progresso salvo no site:** se existir um arquivo `meu-progresso.json` na raiz (um backup exportado pela aba Progresso), quem abrir o site pela primeira vez num navegador começa com esse progresso. Quem já tem progresso salvo no navegador não é afetado. Apague o arquivo para todo mundo começar do zero.
+**Progresso salvo no site:** quem abre o site começa do zero, e o progresso de cada um fica salvo no próprio navegador. O arquivo `meu-progresso.json` na raiz (um backup exportado pela aba Progresso) só é carregado num navegador novo se você abrir o site com `?meu` no fim do endereço (ex.: `https://bragaty.github.io/mapa-leonida-gta6/?meu`). Se o navegador já tiver progresso salvo, nada muda.
 
 ## Como publicar no GitHub Pages
 
@@ -140,6 +143,7 @@ index.html            página (pt-BR)
 css/style.css         visual (temas escuro e claro, celular)
 js/app.js             interface e mapa
 js/store.js           progresso salvo, backup
+js/cem.js             metas da lista do 100% (A Long Road)
 js/data.js            leitura dos dados e busca
 js/basemap.js         mapa do jogo e mapa vetorial
 js/icons.js           marcadores (blips do jogo) e selos desenhados no canvas
@@ -154,6 +158,7 @@ fotos/                fotos dos locais (GTAVIMap)
 img/blips/            ícones do jogo
 tiles/                tiles do mapa do jogo (via GTAVIMap)
 vendor/maplibre-gl/   biblioteca de mapa MapLibre GL JS
+vendor/qrcode-generator/ gerador de QR code (MIT)
 fonts/                Barlow Condensed (OFL)
 tools/                scripts para gerar dados e tiles
 ```
@@ -171,6 +176,7 @@ Antes de usar qualquer coisa, conferi a licença de cada fonte:
 | **GTA VI Map Tiles** (gtadb.org) | CC BY 4.0. | Não é mais o fundo do mapa. Serviu de referência para alinhar o mapa novo, e o Leonida Atlas traçou a terra a partir dele. |
 | **Leonida Atlas** (phall1) | MIT. | Contorno da terra, vegetação e estradas, simplificados. As estradas também servem para a rota de carro. |
 | **MapLibre GL JS** | BSD-3-Clause. | A biblioteca de mapa, sem alterações. |
+| **qrcode-generator** (Kazuhiko Arase) | MIT. | Desenha o QR code de passar o progresso para o celular, sem alterações. |
 | **Barlow Condensed** | SIL Open Font License. | A fonte dos títulos. |
 
 Os avisos completos estão em [CREDITOS.md](CREDITOS.md).

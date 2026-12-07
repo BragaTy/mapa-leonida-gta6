@@ -13,11 +13,13 @@ const DEFAULTS = {
   iconScale: 1,
   player: null,             // {x, y}
   followCollect: true,      // ao coletar, minha posição vira o item coletado
+  keepAwake: true,          // seguindo a rota: tela não apaga (Wake Lock)
   // source: 'filters' (itens visíveis pelos filtros) | 'list' (só os itens da minha lista)
   routeOpts: { mode: 'road', start: 'player', roundTrip: false, quality: 'normal', source: 'filters' },
   trophies: {},             // id do troféu -> data (ms) em que foi marcado
   fauna: [],                // espécies de animais mostradas no mapa
   picks: [],                // minha lista: chaves dos itens escolhidos à mão para a rota
+  counters: {},             // lista do 100%: id da meta -> número marcado à mão
   route: null,
 };
 
@@ -65,11 +67,12 @@ export function exportProgress() {
     collected: state.collected,
     picks: state.picks,
     trophies: state.trophies,
+    counters: state.counters,
     player: state.player,
     settings: {
       visibleCats: state.visibleCats, hideCollected: state.hideCollected, theme: state.theme,
       basemap: state.basemap, labels: state.labels, iconScale: state.iconScale,
-      followCollect: state.followCollect, routeOpts: state.routeOpts,
+      followCollect: state.followCollect, keepAwake: state.keepAwake, routeOpts: state.routeOpts,
     },
     route: state.route,
   };
@@ -85,7 +88,8 @@ export function parseBackup(json) {
       : data.collected;
     const picks = Array.isArray(data.picks) ? data.picks.map(String) : undefined;
     const trophies = data.trophies && typeof data.trophies === 'object' ? data.trophies : undefined;
-    return { collected, picks, trophies, player: data.player, settings: data.settings, route: data.route };
+    const counters = data.counters && typeof data.counters === 'object' ? data.counters : undefined;
+    return { collected, picks, trophies, counters, player: data.player, settings: data.settings, route: data.route };
   }
   throw new Error('Arquivo não reconhecido.');
 }
@@ -94,6 +98,12 @@ export function applyBackup(b, mode) {
   const collected = mode === 'merge' ? { ...state.collected, ...b.collected } : { ...b.collected };
   const patch = { collected };
   if (b.trophies) patch.trophies = mode === 'merge' ? { ...state.trophies, ...b.trophies } : { ...b.trophies };
+  if (b.counters) {
+    // juntar: fica o maior de cada contador
+    const c = mode === 'merge' ? { ...state.counters } : {};
+    for (const [k, v] of Object.entries(b.counters)) if (Number.isFinite(+v)) c[k] = Math.max(c[k] || 0, +v);
+    patch.counters = c;
+  }
   if (b.picks) patch.picks = mode === 'merge' ? [...new Set([...(state.picks || []), ...b.picks])] : [...b.picks];
   if (mode !== 'merge') {
     if (b.settings) Object.assign(patch, b.settings);
@@ -104,5 +114,5 @@ export function applyBackup(b, mode) {
 }
 
 export function resetProgress() {
-  update({ collected: {}, trophies: {}, route: null });
+  update({ collected: {}, trophies: {}, counters: {}, route: null });
 }

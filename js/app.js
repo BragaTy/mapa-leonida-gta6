@@ -5,6 +5,7 @@ import { state, hadSaved, update, save, exportProgress, parseBackup, applyBackup
 import { db, loadData, loadLazy, loadFauna, keyOf, displayName, search, norm } from './data.js';
 import { loadBasemap, addBasemap, applyBasemap } from './basemap.js';
 import { categoryIcon, blipIcon, loadImage, checkIcon, pickIcon, numberBadge, labelImage, arrowIcon, toImageData, PR } from './icons.js';
+import { CEM } from './cem.js';
 import { planRoute, computeLegs, cancelRoute, STOP_OVERHEAD } from './route/client.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -143,8 +144,16 @@ async function init() {
     loader.innerHTML = `<p style="max-width:420px;text-align:center">Não foi possível carregar os dados do mapa.<br><small>${esc(err.message)}</small><br><br>Se abriu o arquivo direto do disco, rode um servidor local (veja o README).</p>`;
     throw err;
   }
-  // primeira visita neste navegador: começa com o progresso salvo no site (meu-progresso.json)
-  if (!hadSaved) {
+  // Quem abre o site pela primeira vez começa do zero. O progresso do BragaTy
+  // (meu-progresso.json) só entra num navegador novo abrindo o site com ?meu no fim do
+  // endereço, e só se esse navegador ainda não tiver nada salvo.
+  const params = new URLSearchParams(location.search);
+  const wantMine = params.has('meu');
+  if (wantMine) {
+    params.delete('meu');
+    history.replaceState(null, '', location.pathname + (params.size ? `?${params}` : '') + location.hash);
+  }
+  if (wantMine && !hadSaved) {
     try {
       const r = await fetch('meu-progresso.json', { cache: 'no-cache' });
       if (r.ok) {
@@ -204,6 +213,7 @@ async function init() {
   applyTheme(false);
   setupMapEvents();
   setupUI();
+  setupCem();
   updatePadding();
   renderAll();
   restorePlayer();
@@ -212,6 +222,7 @@ async function init() {
   updateScale();
   setupFauna();
   setupTrophies();
+  receiveFromHash(); // link do QR code: #p=…
   // os pontos dos veículos chegam depois, sem travar a abertura do mapa
   loadLazy('./').then((loaded) => {
     if (!loaded) return;
@@ -529,7 +540,10 @@ function updateScale() {
 function updatePadding() {
   if (!map) return;
   const mobile = isMobile();
-  const hud = following ? (mobile ? 250 : 240) : 0;
+  // altura real do HUD (fica menor no celular); os botões do mapa sobem junto
+  const h = following ? $('#hud').offsetHeight || 170 : 0;
+  document.documentElement.style.setProperty('--hud-h', `${h}px`);
+  const hud = following ? h + (mobile ? 30 : 50) : 0;
   map.setPadding({ left: mobile ? 0 : 392, right: mobile ? 0 : 56, top: 0, bottom: hud });
 }
 
@@ -549,13 +563,18 @@ function openItem(id, { fly = false } = {}) {
   }
   const ll = toLngLat(it.x, it.y);
   if (!popup) {
-    popup = new maplibregl.Popup({ closeButton: true, closeOnClick: false, maxWidth: '320px', offset: 16, focusAfterOpen: false });
-    popup.on('close', () => select(following ? currentStop()?.id ?? null : null));
+    // no celular o popup vira uma gaveta presa embaixo da tela (css: .pop-sheet)
+    popup = new maplibregl.Popup({ className: 'pop-sheet', closeButton: true, closeOnClick: false, maxWidth: '300px', offset: 16, focusAfterOpen: false });
+    popup.on('close', () => { document.body.classList.remove('pop-open'); select(following ? currentStop()?.id ?? null : null); });
   }
+  document.body.classList.add('pop-open');
   popup.setLngLat(ll).setDOMContent(popupContent(it)).addTo(map);
   select(id);
-  if (fly) map.easeTo({ center: ll, zoom: Math.max(map.getZoom(), 14.5), duration: 700 });
-  if (isMobile() && fly) document.body.classList.remove('panel-open');
+  if (isMobile()) {
+    // a gaveta cobre a parte de baixo: o item fica no terço de cima da tela
+    map.easeTo({ center: ll, offset: [0, -Math.round(window.innerHeight * 0.2)], ...(fly ? { zoom: Math.max(map.getZoom(), 14.5) } : {}), duration: fly ? 700 : 350 });
+    if (fly) document.body.classList.remove('panel-open');
+  } else if (fly) map.easeTo({ center: ll, zoom: Math.max(map.getZoom(), 14.5), duration: 700 });
 }
 
 function select(id) {
@@ -578,35 +597,50 @@ function popupContent(it) {
     : shots.length || it.h || it.d ? 'Foto e texto: GTAVIMap' : '';
   const credit = [src,
     cat.guide ? `guia: ${cat.guide.url ? `<a href="${esc(cat.guide.url)}" target="_blank" rel="noopener">${esc(cat.guide.author)}</a>` : esc(cat.guide.author)}` : ''].filter(Boolean).join(' · ');
+  const picked = picks.has(keyOf(it));
+  // a dica de onde fica vem logo; o texto do jogo (it.d) vai para "Mais informações" quando já há dica
+  const mainText = it.h || it.d;
+  const extra = [
+    it.h && it.d ? `<p class="pop-desc">${esc(it.d)}</p>` : '',
+    cat.note ? `<p class="pop-desc">${esc(cat.note).replace(/\n\n/g, '</p><p class="pop-desc">')}</p>` : '',
+    `<div class="pop-sub">x ${Math.round(it.x)}, y ${Math.round(it.y)}${it.z ? `, z ${Math.round(it.z)}` : ''}</div>`,
+    credit ? `<div class="pop-credit">${credit}</div>` : '',
+    `<div class="pop-links"><a href="${GTAVIMAP_URL}?marker=${encodeURIComponent(it.id)}" target="_blank" rel="noopener">Ver no GTAVIMap ↗</a>
+      <button type="button" class="link-plain" data-a="share">Copiar link</button></div>`,
+  ].join('');
   el.innerHTML = `
-    ${shots.length ? `<button type="button" class="pop-photo" data-a="photo" aria-label="Ampliar a foto"><img src="fotos/${esc(shots[0])}" alt="Foto do local" loading="lazy">${shots.length > 1 ? `<span class="pop-photo-n">1/${shots.length}</span>` : ''}</button>` : ''}
-    <div class="pop-cat"><img src="${iconURL(cat.id)}" alt="">${esc(cat.name)}</div>
-    <h3>${esc(it.n)}${it.v ? ` <span class="variant">${esc(it.v)}</span>` : ''}</h3>
-    <div class="pop-sub">${it.near ? `perto de <b>${esc(it.near)}</b> · ` : ''}x ${Math.round(it.x)}, y ${Math.round(it.y)}${alt}</div>
-    ${it.code ? `<div class="pop-code">Código<b>${esc(it.code)}</b></div>` : ''}
-    ${it.h ? `<p class="pop-hint">${esc(it.h)}</p>` : ''}
-    ${it.d ? `<p class="pop-desc">${esc(it.d)}</p>` : ''}
-    ${it.ck ? `<details class="pop-more"><summary>${it.ck.length} provas neste local</summary><ul>${it.ck.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details>` : ''}
-    ${cat.note ? `<details class="pop-more"><summary>Sobre esta categoria</summary><p>${esc(cat.note).replace(/\n\n/g, '</p><p>')}</p></details>` : ''}
-    ${alts > 1 ? `<p class="pop-alt">Esta carta pode aparecer em ${alts} lugares. Pegando em qualquer um deles, ela conta como coletada.</p>` : ''}
-    ${ri >= 0 ? `<p class="pop-route">Parada <b>${ri + 1}</b> de ${state.route.ids.length} da sua rota</p>` : ''}
-    <div class="pop-actions">
-      <button type="button" class="btn wide ${done ? 'is-done' : 'primary'}" data-a="toggle">${done ? `✓ ${k.on[0].toUpperCase()}${k.on.slice(1)} · desmarcar` : k.off}</button>
-      <button type="button" class="btn wide ${picks.has(keyOf(it)) ? 'is-picked' : ''}" data-a="pick">${picks.has(keyOf(it)) ? '★ Na minha lista · tirar' : '☆ Pôr na minha lista'}</button>
-      <button type="button" class="btn" data-a="here">📍 Estou aqui</button>
-      <button type="button" class="btn" data-a="route">🧭 Rota daqui</button>
+    <div class="pop-scroll">
+      <div class="pop-top">
+        ${shots.length ? `<button type="button" class="pop-photo" data-a="photo" aria-label="Ampliar a foto"><img src="fotos/${esc(shots[0])}" alt="Foto do local" loading="lazy">${shots.length > 1 ? `<span class="pop-photo-n">${shots.length}</span>` : ''}</button>` : ''}
+        <div class="pop-title">
+          <div class="pop-cat"><img src="${iconURL(cat.id)}" alt="">${esc(cat.name)}</div>
+          <h3>${esc(it.n)}${it.v ? ` <span class="variant">${esc(it.v)}</span>` : ''}</h3>
+          <div class="pop-sub">${[it.near ? `perto de <b>${esc(it.near)}</b>` : '', alt.replace(/^ · /, '')].filter(Boolean).join(' · ')}</div>
+        </div>
+      </div>
+      ${it.code ? `<div class="pop-code">Código<b>${esc(it.code)}</b></div>` : ''}
+      ${mainText ? `<p class="${it.h ? 'pop-hint' : 'pop-desc'}">${esc(mainText)}</p>` : ''}
+      ${alts > 1 ? `<p class="pop-alt">Pode aparecer em ${alts} lugares; pegando em qualquer um, conta.</p>` : ''}
+      ${ri >= 0 ? `<p class="pop-route">Parada <b>${ri + 1}</b> de ${state.route.ids.length} da sua rota</p>` : ''}
+      ${it.ck ? `<details class="pop-more"><summary>${it.ck.length} provas neste local</summary><ul>${it.ck.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details>` : ''}
+      <details class="pop-more"><summary>Mais informações</summary>${extra}</details>
     </div>
-    ${credit ? `<div class="pop-credit">${credit}</div>` : ''}
-    <div class="pop-links">
-      <a href="${GTAVIMAP_URL}?marker=${encodeURIComponent(it.id)}" target="_blank" rel="noopener">Ver no GTAVIMap ↗</a>
-      <button type="button" class="link-plain" data-a="share" style="border:0;background:none;padding:0">Copiar link</button>
+    <div class="pop-actions">
+      <button type="button" class="btn ${done ? 'is-done' : 'primary'}" data-a="toggle" title="${done ? 'Desmarcar' : esc(k.off)}">${done ? `✓ ${k.on[0].toUpperCase()}${k.on.slice(1)}` : `✓ ${k === KIND.col ? 'Peguei' : k === KIND.seen ? 'Visitei' : 'Feito'}`}</button>
+      <button type="button" class="btn icon ${picked ? 'is-picked' : ''}" data-a="pick" title="${picked ? 'Tirar da minha lista' : 'Pôr na minha lista'}" aria-label="${picked ? 'Tirar da minha lista' : 'Pôr na minha lista'}">${picked ? '★' : '☆'}</button>
+      <button type="button" class="btn icon" data-a="here" title="Estou aqui" aria-label="Estou aqui">📍</button>
+      <button type="button" class="btn icon" data-a="route" title="Rota daqui" aria-label="Rota daqui">🧭</button>
     </div>`;
   el.querySelector('.pop-photo img')?.addEventListener('error', (ev) => ev.target.closest('.pop-photo').remove());
   el.addEventListener('click', (ev) => {
     const a = ev.target.closest('[data-a]')?.dataset.a;
     if (!a) return;
     if (a === 'photo') openLightbox(shots, 0, displayName(it));
-    if (a === 'toggle') { toggleCollected(it); popup.setDOMContent(popupContent(it)); }
+    if (a === 'toggle') {
+      // seguindo a rota e é a parada atual: marca e já vai para a próxima
+      if (following && currentStop() && keyOf(currentStop()) === keyOf(it) && !isCollected(it)) { popup.remove(); hudDone(); return; }
+      toggleCollected(it); popup.setDOMContent(popupContent(it));
+    }
     if (a === 'pick') togglePick(it);
     if (a === 'here') { setPlayer({ x: it.x, y: it.y }); toast('Sua posição agora é este item.'); }
     if (a === 'route') { setPlayer({ x: it.x, y: it.y }); setOpt('start', 'player'); showTab('rota'); openPanel(); calculateRoute(); }
@@ -823,6 +857,82 @@ function renderCounts() {
     const pct = Math.round((100 * v.done) / (v.total || 1));
     return `<div class="gp-row"><div class="gp-head"><span class="gp-name">${esc(g.name)}</span><span class="count${v.done === v.total ? ' full' : ''}">${nf(v.done)}/${nf(v.total)} · ${pct}%</span></div><div class="meter"><i style="width:${pct}%"></i></div></div>`;
   }).join('');
+  renderCem(byCat);
+}
+
+// ---------------------------------------------------------------------------
+// lista do 100% (A Long Road)
+// ---------------------------------------------------------------------------
+const cemOpen = new Set();
+function cemCats(m) {
+  const a = m.auto;
+  if (!a) return [];
+  if (a.special === 'cardsets') return groupCats('collectible_cards');
+  return [...(a.cats || []), ...(a.grupo ? groupCats(a.grupo) : [])];
+}
+function cemValue(m, byCat) {
+  const a = m.auto;
+  if (!a) return Math.max(0, +(state.counters?.[m.id]) || 0);
+  if (a.special === 'cardsets') return groupCats('collectible_cards').filter((c) => { const v = byCat.get(c); return v && v.total && v.done >= v.total; }).length;
+  return cemCats(m).reduce((n, c) => n + (byCat.get(c)?.done || 0), 0);
+}
+function renderCem(byCat = counts().byCat) {
+  const box = $('#cem-list');
+  if (!box) return;
+  let met = 0, all = 0, sum = 0;
+  const html = CEM.map((sec) => {
+    let secMet = 0;
+    const rows = sec.metas.map((m) => {
+      const v = cemValue(m, byCat);
+      const ok = v >= m.meta;
+      all++; if (ok) { met++; secMet++; }
+      sum += Math.min(1, v / m.meta);
+      const of = m.total ? ` <small>de ${nf(m.total)}</small>` : '';
+      const ctrl = m.auto
+        ? `<span class="cem-auto"><b>${nf(v)}</b>/${nf(m.meta)}${m.un ? ' ' + m.un : ''}</span><button type="button" class="btn icon ghost cem-map" title="Ver no mapa" aria-label="Ver ${esc(m.nome)} no mapa">🗺</button>`
+        : `<span class="cem-ctl"><button type="button" class="cem-step" data-d="-1" aria-label="Menos">−</button><input type="number" inputmode="numeric" min="0" value="${v}" aria-label="${esc(m.nome)}"><button type="button" class="cem-step" data-d="1" aria-label="Mais">+</button></span><span class="cem-meta">/${nf(m.meta)}${m.un ? ' ' + m.un : ''}</span>`;
+      return `<div class="cem-row${ok ? ' ok' : ''}${m.auto ? ' is-auto' : ''}" data-m="${m.id}"><span class="cem-name">${ok ? '✓ ' : ''}${esc(m.nome)}${of}</span>${ctrl}</div>`;
+    }).join('');
+    return `<details class="cem-sec" data-sec="${sec.id}"${cemOpen.has(sec.id) ? ' open' : ''}><summary><span>${esc(sec.nome)}</span><span class="count${secMet === sec.metas.length ? ' full' : ''}">${secMet}/${sec.metas.length}</span></summary>${sec.nota ? `<p class="muted small">${esc(sec.nota)}</p>` : ''}${rows}</details>`;
+  }).join('');
+  // não redesenha enquanto a pessoa digita num contador
+  if (!box.contains(document.activeElement) || document.activeElement.tagName !== 'INPUT') box.innerHTML = html;
+  const pct = Math.round((100 * sum) / (all || 1));
+  $('#cem-count').textContent = `${met}/${all} metas · ${pct}%`;
+  $('#cem-count').classList.toggle('full', met === all);
+  $('#cem-bar').style.width = `${pct}%`;
+}
+const cemById = new Map(CEM.flatMap((s) => s.metas.map((m) => [m.id, m])));
+function setCounter(id, v) {
+  const m = cemById.get(id);
+  v = Math.max(0, Math.round(+v || 0));
+  const before = +(state.counters?.[id]) || 0;
+  update({ counters: { ...state.counters, [id]: v } });
+  renderCem();
+  if (m && before < m.meta && v >= m.meta) toast(`✓ <b>${esc(m.nome)}</b>: meta do 100% batida!`);
+}
+function setupCem() {
+  const box = $('#cem-list');
+  box.addEventListener('toggle', (ev) => {
+    const d = ev.target.closest?.('.cem-sec');
+    if (d) d.open ? cemOpen.add(d.dataset.sec) : cemOpen.delete(d.dataset.sec);
+  }, true);
+  box.addEventListener('click', (ev) => {
+    const row = ev.target.closest('.cem-row');
+    if (!row) return;
+    const m = cemById.get(row.dataset.m);
+    if (ev.target.closest('.cem-step')) {
+      const d = +ev.target.closest('.cem-step').dataset.d * (m.passo || 1);
+      setCounter(m.id, (+(state.counters?.[m.id]) || 0) + d);
+    } else if (ev.target.closest('.cem-map')) {
+      showTrophyOnMap({ nome: m.nome, cats: cemCats(m) });
+    }
+  });
+  box.addEventListener('change', (ev) => {
+    const row = ev.target.closest('.cem-row');
+    if (row && ev.target.matches('input')) { ev.target.blur(); setCounter(row.dataset.m, ev.target.value); }
+  });
+  box.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && ev.target.matches('input')) ev.target.blur(); });
 }
 
 // ---------------------------------------------------------------------------
@@ -1273,7 +1383,21 @@ function startFollow(focus = true) {
   renderRouteOnMap(); renderRouteList(); renderRouteStats();
   if (focus) focusCurrent();
   if (isMobile()) document.body.classList.remove('panel-open');
+  keepAwake(true);
 }
+
+// tela ligada enquanto segue a rota (Wake Lock; o celular não apaga no meio do jogo)
+let wakeLock = null;
+async function keepAwake(on) {
+  try {
+    if (on && following && state.keepAwake !== false && 'wakeLock' in navigator && document.visibilityState === 'visible') {
+      if (!wakeLock || wakeLock.released) wakeLock = await navigator.wakeLock.request('screen');
+    } else if (!on && wakeLock) {
+      await wakeLock.release(); wakeLock = null;
+    }
+  } catch { wakeLock = null; }
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && following) keepAwake(true); });
 
 function stopFollow() {
   if (!following) return;
@@ -1281,6 +1405,7 @@ function stopFollow() {
   if (state.route) { state.route.following = false; save(); }
   document.body.classList.remove('following');
   $('#hud').hidden = true;
+  keepAwake(false);
   updatePadding();
   select(null);
   if (state.route) { renderRouteOnMap(); renderRouteList(); renderRouteStats(); }
@@ -1322,6 +1447,7 @@ function renderHud() {
   $('#hud-remaining').textContent = rem.stops ? `Faltam ${nf(rem.stops)} · ~${formatDuration(rem.seconds)}` : 'Rota concluída!';
   $('#hud-link').href = `${GTAVIMAP_URL}?marker=${encodeURIComponent(it.id)}`;
   select(it.id);
+  updatePadding();
 }
 
 function focusCurrent() {
@@ -1343,6 +1469,7 @@ function hudDone() {
   if (!it) return;
   if (isCollected(it)) { setCollected(it, false); return; }
   setCollected(it, true, { undo: false });
+  navigator.vibrate?.(25);
   if (state.followCollect) setPlayer({ x: it.x, y: it.y });
   advance();
   toast(`✓ <b>${esc(displayName(it))}</b> coletado`, {
@@ -1564,6 +1691,9 @@ function setupUI() {
   const fc = $('#opt-follow');
   fc.checked = state.followCollect;
   fc.addEventListener('change', () => update({ followCollect: fc.checked }));
+  const ka = $('#opt-awake');
+  ka.checked = state.keepAwake !== false;
+  ka.addEventListener('change', () => { update({ keepAwake: ka.checked }); keepAwake(ka.checked); });
   const isz = $('#opt-iconscale');
   isz.value = state.iconScale;
   isz.addEventListener('input', () => { update({ iconScale: Number(isz.value) }); map.setLayoutProperty('items', 'icon-size', iconSizeExpr()); });
@@ -1579,6 +1709,12 @@ function setupUI() {
     ev.target.value = '';
     if (!file) return;
     try { await importBackup(parseBackup(await file.text())); } catch (e) { toast('Arquivo inválido: ' + esc(e.message)); }
+  });
+  $('#qr-open').addEventListener('click', openQr);
+  $('#qr-copy').addEventListener('click', async () => {
+    if (!qrUrl) return;
+    try { await navigator.clipboard.writeText(qrUrl); toast('Link copiado. Abra no celular (por exemplo, mande para você mesmo no WhatsApp).', { timeout: 5000 }); }
+    catch { prompt('Copie o link:', qrUrl); }
   });
   $('#copy-code').addEventListener('click', async () => {
     const code = await encodeCode(Object.keys(state.collected));
@@ -1685,6 +1821,115 @@ async function decodeCode(code) {
   let bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
   if (m[1] === '1') bytes = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
   return new TextDecoder().decode(bytes);
+}
+
+// ---------------------------------------------------------------------------
+// passar o progresso para o celular por QR code (tudo vai no próprio link)
+// ---------------------------------------------------------------------------
+const b64url = (bytes) => { let bin = ''; for (const b of bytes) bin += String.fromCharCode(b); return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const unb64url = (str) => { const b = str.replace(/-/g, '+').replace(/_/g, '/'); return Uint8Array.from(atob(b + '='.repeat((4 - (b.length % 4)) % 4)), (c) => c.charCodeAt(0)); };
+const pipeBytes = async (bytes, stream) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer());
+// só os pontos do arquivo principal: os veículos chegam depois e podem não estar carregados no outro aparelho
+function baseKeys() {
+  const keys = [];
+  for (const [k, list] of db.itemsByKey) if (!db.catById.get(list[0].c)?.lazy) keys.push(k);
+  return keys.sort();
+}
+function keysHash(keys) {
+  let h = 0x811c9dc5;
+  for (const k of keys) for (let i = 0; i <= k.length; i++) { h ^= i < k.length ? k.charCodeAt(i) : 10; h = Math.imul(h, 0x01000193); }
+  return (h >>> 0).toString(36);
+}
+function toBits(n, has) {
+  const u = new Uint8Array(Math.ceil(n / 8));
+  for (let i = 0; i < n; i++) if (has(i)) u[i >> 3] |= 1 << (i & 7);
+  return b64url(u);
+}
+function fromBits(str, n) {
+  const u = unb64url(str || '');
+  const out = [];
+  for (let i = 0; i < n; i++) if (u[i >> 3] & (1 << (i & 7))) out.push(i);
+  return out;
+}
+async function encodeTransfer() {
+  const keys = baseKeys();
+  const idx = new Map(keys.map((k, i) => [k, i]));
+  const col = Object.keys(state.collected);
+  const pk = [...(state.picks || [])];
+  const T = db.trophies?.lista || [];
+  const p = { a: 'g6', v: 1, n: keys.length, h: keysHash(keys), c: toBits(keys.length, (i) => !!state.collected[keys[i]]) };
+  const xc = col.filter((k) => !idx.has(k));
+  if (xc.length) p.x = xc;
+  if (pk.length) { p.p = toBits(keys.length, (i) => picks.has(keys[i])); const xp = pk.filter((k) => !idx.has(k)); if (xp.length) p.px = xp; }
+  const got = state.trophies || {};
+  if (T.some((t) => got[t.id])) { p.tn = T.length; p.t = toBits(T.length, (i) => !!got[T[i].id]); }
+  const k = Object.fromEntries(Object.entries(state.counters || {}).filter(([, v]) => v > 0));
+  if (Object.keys(k).length) p.k = k;
+  let bytes = new TextEncoder().encode(JSON.stringify(p));
+  if (typeof CompressionStream === 'undefined') return '0' + b64url(bytes);
+  return '1' + b64url(await pipeBytes(bytes, new CompressionStream('deflate-raw')));
+}
+async function decodeTransfer(code) {
+  let bytes = unb64url(code.slice(1));
+  if (code[0] === '1') bytes = await pipeBytes(bytes, new DecompressionStream('deflate-raw'));
+  const p = JSON.parse(new TextDecoder().decode(bytes));
+  if (p.a !== 'g6') throw new Error('não é um código deste mapa');
+  const keys = baseKeys();
+  if (p.n !== keys.length || p.h !== keysHash(keys)) throw new Error('o mapa foi atualizado: recarregue a página no computador e gere o QR de novo');
+  const now = Date.now();
+  const collected = {};
+  for (const i of fromBits(p.c, keys.length)) collected[keys[i]] = now;
+  for (const k of p.x || []) collected[k] = now;
+  const b = { collected };
+  if (p.p) b.picks = [...fromBits(p.p, keys.length).map((i) => keys[i]), ...(p.px || [])];
+  const T = db.trophies?.lista || [];
+  if (p.t && p.tn === T.length) b.trophies = Object.fromEntries(fromBits(p.t, T.length).map((i) => [T[i].id, now]));
+  if (p.k) b.counters = p.k;
+  return b;
+}
+let qrLib = null;
+function loadQrLib() {
+  qrLib ||= new Promise((ok, fail) => {
+    const s = document.createElement('script');
+    s.src = 'vendor/qrcode-generator/qrcode.js';
+    s.onload = () => (window.qrcode ? ok(window.qrcode) : fail(new Error('QR')));
+    s.onerror = () => { qrLib = null; fail(new Error('sem conexão')); };
+    document.head.append(s);
+  });
+  return qrLib;
+}
+function qrSvg(qr) {
+  const n = qr.getModuleCount(), m = 4, size = n + m * 2;
+  let d = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) d += `M${c + m} ${r + m}h1v1h-1z`;
+  return `<svg viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges" role="img" aria-label="QR code com o seu progresso"><rect width="${size}" height="${size}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+}
+let qrUrl = '';
+async function openQr() {
+  const dlg = $('#qr');
+  $('#qr-box').innerHTML = '<div class="qr-wait">Gerando…</div>';
+  dlg.showModal();
+  try {
+    const [lib, code] = await Promise.all([loadQrLib(), encodeTransfer()]);
+    qrUrl = `${location.origin}${location.pathname}#p=${code}`;
+    const qr = lib(0, 'L');
+    qr.addData(qrUrl, 'Byte');
+    qr.make();
+    $('#qr-box').innerHTML = qrSvg(qr);
+    const nC = Object.keys(state.collected).length, nT = Object.keys(state.trophies || {}).length, nK = Object.values(state.counters || {}).filter((v) => v > 0).length;
+    $('#qr-what').textContent = `Vai junto: ${nItens(nC)} ${nC === 1 ? 'marcado' : 'marcados'}${nT ? `, ${nT} ${nT === 1 ? 'troféu' : 'troféus'}` : ''}${nK ? `, ${nK} ${nK === 1 ? 'contador' : 'contadores'} do 100%` : ''}${picks.size ? ` e a sua lista (${picks.size})` : ''}. No celular dá para juntar com o que já tem lá ou substituir.`;
+    if (/^(localhost|127\.|\[::1\])/.test(location.hostname)) $('#qr-what').textContent += ' (Aviso: este link é do seu computador; no celular use o site publicado.)';
+  } catch (e) {
+    qrUrl = '';
+    $('#qr-box').innerHTML = `<div class="qr-wait">Não deu para gerar o QR (${esc(e.message || 'erro')}). Use “Copiar código” e cole no celular.</div>`;
+  }
+}
+async function receiveFromHash() {
+  const m = /^#p=([01][\w-]+)$/.exec(location.hash);
+  if (!m) return;
+  history.replaceState(null, '', location.pathname + location.search);
+  try { await importBackup(await decodeTransfer(m[1])); }
+  catch (e) { toast(`Não deu para ler o progresso do QR: ${esc(e.message)}.`, { timeout: 7000 }); }
 }
 
 function renderAll() {
@@ -1814,6 +2059,7 @@ function setupTrophies() {
       update({ trophies: got });
       renderTrophies();
     } else if (ev.target.closest('.t-map')) showTrophyOnMap(t);
+    else if (ev.target.closest('.t-cem')) { showTab('prog'); $('#cem-card').scrollIntoView({ block: 'start' }); }
     else if (ev.target.closest('.t-reveal')) card.classList.remove('spoiler');
     else if (ev.target.closest('.t-more')) {
       const closed = card.classList.toggle('closed');
@@ -1843,6 +2089,7 @@ function trophyCard(t, got) {
       ${passos.length ? `<ol class="t-passos">${passos.map((p) => `<li>${esc(p)}</li>`).join('')}</ol>` : ''}
       ${t.obs ? `<p class="t-obs"><b>Atenção:</b> ${esc(t.obs)}</p>` : ''}
       ${passos.length ? `<button type="button" class="link t-more">${closed ? 'Ver o passo a passo' : 'Esconder o passo a passo'}</button>` : ''}
+      ${t.id === 'a-long-road' ? '<button type="button" class="link t-cem">Abrir a lista do 100%</button>' : ''}
       ${onMap ? '<button type="button" class="link t-map">Ver no mapa</button>' : ''}</div>
     </div></article>`;
 }

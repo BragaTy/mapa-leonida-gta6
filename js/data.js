@@ -85,7 +85,7 @@ export async function loadLazy(base = './') {
   const v = await getJSON(base + 'data/veiculos.json');
   for (const [id, list] of Object.entries(v.items)) {
     const cat = db.catById.get(id);
-    if (cat) addItems(cat, list);
+    if (cat) { cat.lazy = true; addItems(cat, list); }
   }
   db.lazyLoaded = true;
   return true;

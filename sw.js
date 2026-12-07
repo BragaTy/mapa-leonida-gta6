@@ -1,7 +1,7 @@
 // Service worker: deixa o mapa abrir mesmo sem internet (útil no celular ao lado do jogo).
 // - Página, scripts e dados: tenta a rede primeiro (sempre pega a versão nova) e usa o cache se estiver offline.
 // - Tiles, fotos, ícones, animais, fontes e bibliotecas: cache primeiro (guardados quando abertos).
-const VERSION = 'v6';
+const VERSION = 'v8';
 const SHELL = `shell-${VERSION}`;
 const STATIC = 'static-v2';
 const TILES = 'tiles-v2';
@@ -9,7 +9,7 @@ const MAX_TILES = 3000;
 
 const PRECACHE = [
   './', 'index.html', 'css/style.css', 'manifest.webmanifest', 'icons/icon.svg',
-  'js/app.js', 'js/geo.js', 'js/store.js', 'js/data.js', 'js/basemap.js', 'js/icons.js',
+  'js/app.js', 'js/cem.js', 'js/geo.js', 'js/store.js', 'js/data.js', 'js/basemap.js', 'js/icons.js',
   'js/route/client.js', 'js/route/worker.js', 'js/route/tsp.js', 'js/route/roadgraph.js',
   'data/collectibles.json', 'data/veiculos.json', 'data/trofeus.json', 'data/descricoes.json', 'data/districts.json', 'data/basemap.json', 'tiles/tiles.json',
 ];
