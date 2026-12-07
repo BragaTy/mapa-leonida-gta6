@@ -104,7 +104,9 @@ export function addBasemap(map, basemap) {
     paint: { 'line-color': t.major, 'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 9, 0.5, 12, 1.6, 17, 10] },
   });
   if (tiles) {
-    map.addLayer({ id: 'game-tiles', type: 'raster', source: 'game-tiles', layout: { visibility: 'none' }, paint: { 'raster-fade-duration': 150 } }, 'bm-land');
+    // fica entre o solo e as ruas: no modo vetorial aparece apagado, só para mostrar
+    // as casas e prédios (o Leonida Atlas não tem o contorno das construções)
+    map.addLayer({ id: 'game-tiles', type: 'raster', source: 'game-tiles', layout: { visibility: 'none' }, paint: { 'raster-fade-duration': 150 } }, 'bm-paths');
   }
 }
 
@@ -115,9 +117,22 @@ export function applyBasemap(map, kind, theme, hasTiles) {
   const t = THEMES[theme === 'light' ? 'light' : 'dark'];
   for (const id of VECTOR_LAYERS) map.setLayoutProperty(id, 'visibility', useGame ? 'none' : 'visible');
   if (hasTiles) {
-    map.setLayoutProperty('game-tiles', 'visibility', useGame ? 'visible' : 'none');
-    map.setPaintProperty('game-tiles', 'raster-brightness-max', theme === 'light' ? 1 : 0.86);
-    map.setPaintProperty('game-tiles', 'raster-saturation', theme === 'light' ? 0 : -0.08);
+    const light = theme === 'light';
+    map.setLayoutProperty('game-tiles', 'visibility', 'visible');
+    if (useGame) {
+      map.setPaintProperty('game-tiles', 'raster-opacity', 1);
+      map.setPaintProperty('game-tiles', 'raster-brightness-min', 0);
+      map.setPaintProperty('game-tiles', 'raster-brightness-max', light ? 1 : 0.86);
+      map.setPaintProperty('game-tiles', 'raster-saturation', light ? 0 : -0.08);
+      map.setPaintProperty('game-tiles', 'raster-contrast', 0);
+    } else {
+      // vetorial: imagem do jogo em cinza e suave, por baixo das ruas, para as casas aparecerem
+      map.setPaintProperty('game-tiles', 'raster-opacity', light ? 0.6 : 0.8);
+      map.setPaintProperty('game-tiles', 'raster-brightness-min', light ? 0.35 : 0.02);
+      map.setPaintProperty('game-tiles', 'raster-brightness-max', light ? 1 : 0.62);
+      map.setPaintProperty('game-tiles', 'raster-saturation', -1);
+      map.setPaintProperty('game-tiles', 'raster-contrast', 0.3);
+    }
   }
   map.setPaintProperty('background', 'background-color', useGame ? (theme === 'light' ? GAME_WATER : GAME_WATER_DARK) : t.water);
   map.setPaintProperty('bm-land', 'fill-color', t.land);
