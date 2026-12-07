@@ -11,6 +11,7 @@ O projeto usa dados e materiais de outras pessoas, cada um com a sua licença:
 - Autor: **jeanropke**. Site: <https://jeanropke.github.io/GTAVIMap/>
 - O site permite reutilizar os dados que ele coletou, respeitando os direitos dos donos do jogo. Reutilizar ou redistribuir o código-fonte do site exige permissão do autor.
 - **Usado aqui:** os dados que o site coletou: itens, nomes, descrições e dicas em português, coordenadas, códigos, fotos dos locais (`fotos/`, reduzidas para 1280 px), posições dos animais e nomes dos bairros. Gerados por `tools/baixar-midia.mjs` e `tools/build-data.mjs`.
+- **Escrito pelo BragaTy:** `data/descricoes.json`, onde fica cada um dos 253 itens que vieram sem dica (flamingos, revistas, grafites, meteoritos, pontos WAiNK), descrito a partir das fotos.
 - Guias citados pelo GTAVIMap aparecem no popup de cada categoria (ex.: Portal de Vice City, por Memeio).
 - **Não usado:** o código do site.
 
@@ -20,6 +21,7 @@ O projeto usa dados e materiais de outras pessoas, cada um com a sua licença:
 
 ## Troféus
 
+- Passo a passo e rota da platina resumidos a partir de [PowerPyx](https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/), [KeenGamer](https://www.keengamer.com/articles/guides/gta-6-trophy-guide-platinum-roadmap-all-55-trophies/) e [gta6.house](https://gta6.house/guides/gta-6-bad-luck-i-guess-trophy-payday-loans).
 - Lista e condições de [MeowDB](https://meowdb.com/gta6/trophies), [GameBrief](https://www.gamebrief.net/gta-6/gta-6-trophies-achievements-list), [GTA BOOM](https://www.gtaboom.com/every-gta-6-trophy-and-achievement-at-launch-and-how-to-unlock-them-fc5f) e [Playday](https://playday.one/2026/11/18/gta-6-trophy-achievement-list/). Dicas resumidas em português em `data/trofeus.json`. Nomes dos troféus © Rockstar Games.
 
 ## Mapa do jogo (tiles)

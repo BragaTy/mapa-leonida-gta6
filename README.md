@@ -13,10 +13,10 @@ A função principal é a **rota de coleta otimizada**: o app calcula a melhor o
 **Mapa**
 - Mapa do jogo em alta resolução (até o zoom 17, cerca de 19 cm por pixel) ou mapa vetorial leve, nos temas escuro e claro.
 - Ícones do próprio jogo (blips), num círculo com a cor da categoria, e nomes dos bairros.
-- Popup de cada item com **foto do local** (toque para ampliar), dica em português de onde ele está, código de cofre ou porta, e o crédito do guia quando houver.
+- Popup de cada item com **foto do local** (toque para ampliar), dica em português de onde ele está (até em cima de qual móvel), profundidade dos itens debaixo d'água, código de cofre ou porta, e o crédito do guia quando houver.
 - **Platina:** um botão mostra só as categorias ligadas aos troféus. **Colecionáveis** mostra tudo o que conta no progresso.
 - **Animais:** escolha uma ou mais espécies para ver onde aparecem.
-- **Troféus:** os 55, com descrição e dica em português, marcação de conquistado, filtro "só os que faltam", troféus ocultos escondidos até você pedir e "Ver no mapa" para cada um.
+- **Troféus:** os 55, com passo a passo em português, quando liberam e quanto tempo levam. Três ordens: **Rota** da platina por etapas, **Mais rápidos primeiro** e a lista do jogo. Também tem marcação de conquistado, filtro "só os que faltam", troféus ocultos escondidos até você pedir e "Ver no mapa" para cada um.
 - Funciona no celular: painel em gaveta, toque longo abre o menu e o mapa é instalável como app (PWA). Tiles já vistos ficam salvos para uso offline.
 
 **Progresso**
@@ -108,7 +108,7 @@ O primeiro baixa os ícones do jogo para `img/blips/` e as fotos para `fotos/` (
 - `data/fauna/<espécie>.json`: pontos de cada animal;
 - `data/districts.json`: nomes dos bairros.
 
-Os downloads ficam em `tools/.cache/` (apague para pegar dados novos). Para refazer também o mapa vetorial (`data/basemap.json`), rode `node tools/build-data.mjs --basemap`. Nomes, cores e grupos ficam no começo de `tools/build-data.mjs`. A lista de troféus é escrita à mão em `data/trofeus.json`.
+Os downloads ficam em `tools/.cache/` (apague para pegar dados novos). Para refazer também o mapa vetorial (`data/basemap.json`), rode `node tools/build-data.mjs --basemap`. Nomes, cores e grupos ficam no começo de `tools/build-data.mjs`. A lista de troféus e a rota são escritas à mão em `data/trofeus.json`; as dicas dos itens que vieram sem dica ficam em `data/descricoes.json` (por ID do item).
 
 **Tiles do mapa do jogo:** vêm do arquivo PMTiles que o GTAVIMap publica (imagem de dia, zoom 8 a 17). Para baixar de novo:
 
@@ -167,7 +167,7 @@ Antes de usar qualquer coisa, conferi a licença de cada fonte:
 | Fonte | O que diz a licença | O que este projeto usa |
 |---|---|---|
 | **GTAVIMap** (jeanropke) | O repositório é privado. O site diz que os **dados** podem ser reutilizados, respeitando os direitos da Rockstar, mas que reutilizar o **código** exige permissão do autor. | **Os dados, com crédito:** itens, nomes e dicas em português, fotos dos locais, animais e bairros. Os ícones são os blips do próprio jogo (© Rockstar), como o GTAVIMap os publica. Cada categoria mostra o guia que o GTAVIMap cita. **O código foi escrito do zero.** |
-| **Guias de troféus** (MeowDB, GameBrief, GTA BOOM, Playday) | Sites com direitos reservados. | Só fatos: nome, tipo e condição de cada troféu. As dicas foram resumidas em português com as próprias palavras, com link para as fontes. |
+| **Guias de troféus** (PowerPyx, KeenGamer, gta6.house, MeowDB, GameBrief, GTA BOOM, Playday) | Sites com direitos reservados. | Só fatos: nome, tipo e condição de cada troféu. As dicas foram resumidas em português com as próprias palavras, com link para as fontes. |
 | **GTA VI Map Tiles** (gtadb.org) | CC BY 4.0. | Não é mais o fundo do mapa. Serviu de referência para alinhar o mapa novo, e o Leonida Atlas traçou a terra a partir dele. |
 | **Leonida Atlas** (phall1) | MIT. | Contorno da terra, vegetação e estradas, simplificados. As estradas também servem para a rota de carro. |
 | **MapLibre GL JS** | BSD-3-Clause. | A biblioteca de mapa, sem alterações. |

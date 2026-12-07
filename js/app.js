@@ -572,8 +572,11 @@ function popupContent(it) {
   const shots = [].concat(it.f || []);
   const el = document.createElement('div');
   el.className = 'pop';
-  const alt = it.z > 25 ? ` · altitude ${Math.round(it.z)} m` : '';
-  const credit = [shots.length || it.h || it.d ? 'Foto e texto: GTAVIMap' : '',
+  const alt = it.z > 25 ? ` · altitude ${Math.round(it.z)} m` : it.z < -3 ? ` · <b>debaixo d'água</b>, a ~${Math.round(-it.z)} m de profundidade` : '';
+  const src = it.hb
+    ? [shots.length ? 'Foto: GTAVIMap' : '', 'descrição: BragaTy'].filter(Boolean).join(' · ')
+    : shots.length || it.h || it.d ? 'Foto e texto: GTAVIMap' : '';
+  const credit = [src,
     cat.guide ? `guia: ${cat.guide.url ? `<a href="${esc(cat.guide.url)}" target="_blank" rel="noopener">${esc(cat.guide.author)}</a>` : esc(cat.guide.author)}` : ''].filter(Boolean).join(' · ');
   el.innerHTML = `
     ${shots.length ? `<button type="button" class="pop-photo" data-a="photo" aria-label="Ampliar a foto"><img src="fotos/${esc(shots[0])}" alt="Foto do local" loading="lazy">${shots.length > 1 ? `<span class="pop-photo-n">1/${shots.length}</span>` : ''}</button>` : ''}
@@ -1778,12 +1781,24 @@ async function updateFauna() {
 // troféus
 // ---------------------------------------------------------------------------
 const TIPO = { platina: 'Platina', ouro: 'Ouro', prata: 'Prata', bronze: 'Bronze' };
+const trofOpen = new Set(); // troféus conquistados com o passo a passo aberto
+const trofClosed = new Set(); // pendentes que o usuário fechou
 function setupTrophies() {
   const T = db.trophies;
   if (!T) { $('#tabbtn-trof').hidden = true; return; }
   $('#trof-aviso').textContent = T.aviso;
   $('#trof-fontes').innerHTML = 'Fontes: ' + T.fontes.map((f) => `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.nome)}</a>`).join(', ') +
-    '. Os nomes ficam em inglês, como no jogo; descrições e dicas foram resumidas em português.';
+    '. Os nomes ficam em inglês, como no jogo; o passo a passo foi resumido em português a partir desses guias.';
+  if (T.geral?.length) $('#trof-geral ul').innerHTML = T.geral.map((g) => `<li>${esc(g)}</li>`).join('');
+  else $('#trof-geral').hidden = true;
+  setSeg('#opt-trofview', state.trofView || 'rota');
+  $('#opt-trofview').addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-v]');
+    if (!b) return;
+    update({ trofView: b.dataset.v });
+    setSeg('#opt-trofview', b.dataset.v);
+    renderTrophies();
+  });
   for (const [id, key] of [['#trof-pending', 'trofPending'], ['#trof-spoilers', 'trofSpoilers']]) {
     const el = $(id);
     el.checked = !!state[key];
@@ -1800,8 +1815,36 @@ function setupTrophies() {
       renderTrophies();
     } else if (ev.target.closest('.t-map')) showTrophyOnMap(t);
     else if (ev.target.closest('.t-reveal')) card.classList.remove('spoiler');
+    else if (ev.target.closest('.t-more')) {
+      const closed = card.classList.toggle('closed');
+      const done = !!(state.trophies || {})[t.id];
+      if (done) closed ? trofOpen.delete(t.id) : trofOpen.add(t.id);
+      else closed ? trofClosed.add(t.id) : trofClosed.delete(t.id);
+      ev.target.closest('.t-more').textContent = closed ? 'Ver o passo a passo' : 'Esconder o passo a passo';
+    }
   });
   renderTrophies();
+}
+function trophyCard(t, got) {
+  const done = !!got[t.id];
+  const hide = t.oculto && !state.trofSpoilers && !done;
+  const closed = done ? !trofOpen.has(t.id) : trofClosed.has(t.id);
+  const onMap = t.cats?.length || t.grupos?.length || t.busca;
+  const passos = t.passos || (t.dica ? [t.dica] : []);
+  const meta = [t.quando && `📍 ${esc(t.quando)}`, t.tempo && `⏱ ${esc(t.tempo)}`].filter(Boolean).join('</span><span>');
+  return `<article class="trof t-${t.tipo}${done ? ' done' : ''}${hide ? ' spoiler' : ''}${closed ? ' closed' : ''}" data-t="${esc(t.id)}">
+    <button type="button" class="t-check" aria-pressed="${done}" aria-label="${done ? 'Desmarcar' : 'Marcar como conquistado'}">${done ? '✓' : ''}</button>
+    <div class="t-body">
+      <div class="t-head"><span class="t-name">${esc(t.nome)}</span><span class="t-tipo">${TIPO[t.tipo] || ''}</span></div>
+      ${t.historia || t.oculto || t.perdivel ? `<div class="t-tags">${t.historia ? '<span>História</span>' : ''}${t.oculto ? '<span>Oculto</span>' : ''}${t.perdivel ? '<span class="warn">Pode ser perdível</span>' : ''}</div>` : ''}
+      ${hide ? '<button type="button" class="link t-reveal">mostrar a descrição (spoiler)</button>' : ''}
+      <div class="t-text"><p class="t-desc">${esc(t.desc)}</p>
+      ${meta ? `<div class="t-meta"><span>${meta}</span></div>` : ''}
+      ${passos.length ? `<ol class="t-passos">${passos.map((p) => `<li>${esc(p)}</li>`).join('')}</ol>` : ''}
+      ${t.obs ? `<p class="t-obs"><b>Atenção:</b> ${esc(t.obs)}</p>` : ''}
+      ${passos.length ? `<button type="button" class="link t-more">${closed ? 'Ver o passo a passo' : 'Esconder o passo a passo'}</button>` : ''}
+      ${onMap ? '<button type="button" class="link t-map">Ver no mapa</button>' : ''}</div>
+    </div></article>`;
 }
 function renderTrophies() {
   const T = db.trophies;
@@ -1810,21 +1853,25 @@ function renderTrophies() {
   const n = T.lista.filter((t) => got[t.id]).length;
   $('#trof-count').textContent = `${n}/${T.lista.length}`;
   $('#trof-bar').style.width = `${(100 * n) / T.lista.length}%`;
-  const list = T.lista.filter((t) => !state.trofPending || !got[t.id]);
-  $('#trof-list').innerHTML = list.map((t) => {
-    const hide = t.oculto && !state.trofSpoilers && !got[t.id];
-    const onMap = t.cats?.length || t.grupos?.length || t.busca;
-    return `<article class="trof t-${t.tipo}${got[t.id] ? ' done' : ''}${hide ? ' spoiler' : ''}" data-t="${esc(t.id)}">
-      <button type="button" class="t-check" aria-pressed="${!!got[t.id]}" aria-label="${got[t.id] ? 'Desmarcar' : 'Marcar como conquistado'}">${got[t.id] ? '✓' : ''}</button>
-      <div class="t-body">
-        <div class="t-head"><span class="t-name">${esc(t.nome)}</span><span class="t-tipo">${TIPO[t.tipo] || ''}</span></div>
-        ${t.historia || t.oculto || t.perdivel ? `<div class="t-tags">${t.historia ? '<span>História</span>' : ''}${t.oculto ? '<span>Oculto</span>' : ''}${t.perdivel ? '<span class="warn">Pode ser perdível</span>' : ''}</div>` : ''}
-        ${hide ? '<button type="button" class="link t-reveal">mostrar a descrição (spoiler)</button>' : ''}
-        <div class="t-text"><p class="t-desc">${esc(t.desc)}</p>
-        ${t.dica ? `<p class="t-dica"><b>Como fazer:</b> ${esc(t.dica)}</p>` : ''}
-        ${onMap ? '<button type="button" class="link t-map">Ver no mapa</button>' : ''}</div>
-      </div></article>`;
-  }).join('') || '<p class="muted small">Você já marcou todos. 🏆</p>';
+  const show = (t) => !state.trofPending || !got[t.id];
+  const byId = new Map(T.lista.map((t) => [t.id, t]));
+  const view = state.trofView || 'rota';
+  let html = '';
+  if (view === 'rota' && T.rota?.length) {
+    html = T.rota.map((etapa, i) => {
+      const all = etapa.trofeus.map((id) => byId.get(id)).filter(Boolean);
+      const feitos = all.filter((t) => got[t.id]).length;
+      const cards = all.filter(show).map((t) => trophyCard(t, got)).join('');
+      return `<section class="trof-etapa"><h4><span class="num">${i + 1}</span>${esc(etapa.nome)}<small>${feitos}/${all.length} · ${esc(etapa.horas)}</small></h4>
+        <p>${esc(etapa.texto)}</p><div class="meter thin"><i style="width:${(100 * feitos) / (all.length || 1)}%"></i></div></section>${cards}`;
+    }).join('');
+  } else {
+    let list = T.lista.filter(show);
+    if (view === 'rapidos') list = [...list].sort((a, b) => (a.min ?? 9999) - (b.min ?? 9999));
+    html = list.map((t) => trophyCard(t, got)).join('');
+  }
+  $('#trof-list').innerHTML = html || '<p class="muted small">Você já marcou todos. 🏆</p>';
+  if (state.trofPending && n === T.lista.length) $('#trof-list').innerHTML = '<p class="muted small">Você já marcou todos. 🏆</p>';
 }
 function showTrophyOnMap(t) {
   if (t.busca) {

@@ -570,3 +570,21 @@ body.picking .maplibregl-canvas-container.maplibregl-interactive { cursor: cross
 .lb-nav { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 8px; color: #fff; font-size: 13px; }
 
 .maplibregl-popup-content { max-height: min(72vh, 640px); overflow-y: auto; overscroll-behavior: contain; }
+
+/* troféus: rota e passo a passo */
+.trof-geral { margin-top: 8px; font-size: 13px; }
+.trof-geral summary { cursor: pointer; font-weight: 600; }
+.trof-geral ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); line-height: 1.45; }
+.trof-etapa { margin: 14px 2px 2px; }
+.trof-etapa h4 { margin: 0; font-size: 15px; display: flex; gap: 8px; align-items: baseline; }
+.trof-etapa h4 .num { flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent, #ff4fa3); color: #fff; font-size: 12px; }
+.trof-etapa h4 small { margin-left: auto; font-weight: 500; color: var(--muted); font-size: 12px; white-space: nowrap; }
+.trof-etapa p { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+.trof-etapa .meter { margin-top: 6px; height: 4px; }
+.t-meta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; font-size: 11.5px; color: var(--muted); }
+.t-passos { margin: 6px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.45; }
+.t-passos li + li { margin-top: 3px; }
+.t-obs { margin: 6px 0 0; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+.t-obs b { color: var(--text); }
+.trof .t-more { margin-top: 4px; }
+.trof.closed .t-passos, .trof.closed .t-obs { display: none; }

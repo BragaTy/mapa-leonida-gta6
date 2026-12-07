@@ -2,10 +2,10 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "mapa",
+      "name": "mapa-github",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "8738", "--bind", "127.0.0.1"],
-      "port": 8738
+      "runtimeArgs": ["-m", "http.server", "8740", "--bind", "127.0.0.1"],
+      "port": 8740
     }
   ]
 }

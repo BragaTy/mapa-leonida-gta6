@@ -1,66 +1,618 @@
 {
-  "fontes": [
-    {"nome": "MeowDB", "url": "https://meowdb.com/gta6/trophies"},
-    {"nome": "GameBrief", "url": "https://www.gamebrief.net/gta-6/gta-6-trophies-achievements-list"},
-    {"nome": "GTA BOOM", "url": "https://www.gtaboom.com/every-gta-6-trophy-and-achievement-at-launch-and-how-to-unlock-them-fc5f"},
-    {"nome": "Playday", "url": "https://playday.one/2026/11/18/gta-6-trophy-achievement-list/"}
-  ],
-  "aviso": "A lista oficial do 100% só aparece no jogo depois dos créditos, e nenhum guia publicou ela inteira ainda. O filtro Platina mostra as categorias ligadas aos troféus; outros colecionáveis (flamingos, Scoop, meteoritos…) podem contar para o 100%, mas ainda sem confirmação.",
-  "lista": [
-    {"id": "vice-got-a-price", "nome": "Vice Got a Price!", "tipo": "platina", "desc": "Parabéns! Você é uma lenda de Leonida.", "dica": "Ganhe todos os outros 54 troféus, inclusive A Long Road (100%)."},
-    {"id": "just-like-paradise", "nome": "Just Like Paradise", "tipo": "bronze", "oculto": true, "historia": true, "desc": "Conclua Gone Fishing.", "dica": "Sai sozinho ao terminar a segunda missão da história, a primeira jogada com o Jason."},
-    {"id": "paradise-lost", "nome": "Paradise Lost", "tipo": "bronze", "oculto": true, "historia": true, "desc": "Conclua o Capítulo 1."},
-    {"id": "drug-money", "nome": "T**s Ass Drug Money", "tipo": "bronze", "oculto": true, "historia": true, "desc": "Conclua o Capítulo 2."},
-    {"id": "vice-city-baby", "nome": "Vice City, Baby!", "tipo": "bronze", "oculto": true, "historia": true, "desc": "Conclua o Capítulo 3."},
-    {"id": "top-of-the-world", "nome": "Top Of The World, Ma", "tipo": "bronze", "oculto": true, "historia": true, "desc": "Conclua o Capítulo 4."},
-    {"id": "know-when-to-get-off", "nome": "You Gotta Know When to Get Off", "tipo": "ouro", "oculto": true, "historia": true, "desc": "Conclua a missão final."},
-    {"id": "trust", "nome": "Trust", "tipo": "bronze", "oculto": true, "historia": true, "desc": "Conclua Breakfast Run.", "dica": "Missão do Capítulo 2."},
-    {"id": "break-the-bank", "nome": "Break the Bank", "tipo": "bronze", "oculto": true, "historia": true, "desc": "Conclua The Cartel Heist.", "dica": "Missão que fecha o Capítulo 3."},
-    {"id": "family-matters", "nome": "Family Matters", "tipo": "bronze", "oculto": true, "historia": true, "desc": "Conclua Child's Play.", "dica": "Missão do Capítulo 4."},
-    {"id": "dwnfall", "nome": "DWNFALL", "tipo": "bronze", "oculto": true, "historia": true, "desc": "Conclua Headliners.", "dica": "Missão do Capítulo 4."},
-    {"id": "hi-jacked", "nome": "Hi-Jacked", "tipo": "bronze", "oculto": true, "historia": true, "desc": "Conclua VCIA Takedown.", "dica": "Missão do Capítulo 4."},
-    {"id": "snow-storm", "nome": "Snow Storm", "tipo": "bronze", "oculto": true, "historia": true, "desc": "Conclua Operation Savage Glory.", "dica": "Missão do Capítulo 5."},
-    {"id": "a-long-road", "nome": "A Long Road", "tipo": "ouro", "desc": "Alcance 100% de conclusão.", "dica": "A lista do 100% aparece depois dos créditos. Segundo o MeowDB, ela pede, entre outras coisas: 70 desafios, 42 ouros nos estandes de tiro, 300 acrobacias, 100 escaneamentos WAiNK, 200 modelos de veículo, 42 provas de drone, 39 operações ilegais, 30 corridas diferentes vencidas, 5 conjuntos do Kenton e US$ 250 mil em notas marcadas.", "grupos": ["stunts", "waink_locations", "illegal_operations", "racing"], "cats": ["native_region_shooting_ranges", "native_kentons_treasures", "native_doubloons", "contacts"]},
-    {"id": "cunning-stunts", "nome": "Cunning Stunts", "tipo": "prata", "desc": "Faça 250 acrobacias.", "dica": "Saltos, base jumps, voos de lado e voos sob pontes. O 100% pede 300.", "grupos": ["stunts"]},
-    {"id": "master-of-none", "nome": "Master of None", "tipo": "bronze", "desc": "Experimente cada tipo de atividade uma vez.", "dica": "Segundo a GGRecon, são nove tipos.", "grupos": ["activities", "sports"]},
-    {"id": "the-shootist", "nome": "The Shootist", "tipo": "prata", "desc": "Ganhe ouro em todos os desafios dos estandes de tiro.", "dica": "São 42 desafios.", "cats": ["native_region_shooting_ranges"]},
-    {"id": "top-fun", "nome": "Top Fun", "tipo": "bronze", "desc": "Vença uma corrida de drone da Top Fun em todos os locais.", "cats": ["top_fun_drones"]},
-    {"id": "earn-cash-not-kudos", "nome": "Earn Cash, Not Kudos", "tipo": "bronze", "desc": "Vença 20 corridas diferentes.", "dica": "O 100% pede 30, então as 20 vêm no caminho.", "grupos": ["racing"]},
-    {"id": "baited-my-tackle", "nome": "Baited My Tackle", "tipo": "bronze", "desc": "Vença o Cal num desafio de pesca.", "cats": ["native_fishing_hotspots"]},
-    {"id": "stick-fiddler", "nome": "Stick Fiddler", "tipo": "bronze", "desc": "Termine um jogo de fliperama.", "dica": "O console do esconderijo do Jason, usado na missão Feng Shui, também serve.", "cats": ["native_world_arcade_machines"]},
-    {"id": "road-to-rehabilitation", "nome": "Road to Rehabilitation", "tipo": "bronze", "oculto": true, "desc": "Conclua a última missão do Andy."},
-    {"id": "no-boat-accident", "nome": "This Was No Boat Accident", "tipo": "bronze", "oculto": true, "desc": "Conclua a última missão do Kenton.", "dica": "Kenton é o contato de mergulho em Key Lento. O 100% conta 5 conjuntos dele.", "cats": ["native_kentons_treasures", "native_doubloons"]},
-    {"id": "the-lone-rider", "nome": "The Lone Rider", "tipo": "bronze", "oculto": true, "desc": "Conclua a última missão do Billy."},
-    {"id": "strangers-freaks", "nome": "Strangers & Freaks", "tipo": "prata", "desc": "Conclua 8 histórias de estranhos pelo estado de Leonida.", "dica": "Os guias divergem sobre a corrida Race Against Yago (Capítulo 3): um diz que conta, outro que não. Na dúvida, faça quando ela aparecer."},
-    {"id": "supply-demand", "nome": "Supply & Demand", "tipo": "bronze", "oculto": true, "desc": "Conclua a última missão do Randy.", "dica": "O Randy compra carros chamativos a partir do Capítulo 3."},
-    {"id": "spin-on-this", "nome": "Spin On This!", "tipo": "bronze", "oculto": true, "desc": "Conclua a última missão do Tyrone."},
-    {"id": "positive-mental-attitude", "nome": "Positive Mental Attitude", "tipo": "bronze", "perdivel": true, "desc": "Medite em todos os pontos de Leonida.", "dica": "Os guias falam em 18 pontos; meditar com o Jason e com a Lucia pode contar duas vezes. Talvez perdível: a meditação da Lucia na varanda, no Capítulo 1, na manhã depois de Down to Earth.", "cats": ["native_meditations"]},
-    {"id": "fair-game", "nome": "Fair Game", "tipo": "bronze", "oculto": true, "desc": "Cace um animal único para o Bret.", "dica": "Encontre o Bret no condado de Lummox com o Jason para liberar as caçadas."},
-    {"id": "dont-touch-my-deck", "nome": "Don't Touch My Deck", "tipo": "prata", "desc": "Complete 3 coleções de cartas.", "dica": "A lista de cartas de uma casa de penhores mostra as coleções e o que falta.", "grupos": ["collectible_cards"]},
-    {"id": "you-wainker", "nome": "You WAiNKer!", "tipo": "prata", "desc": "Faça o WAiNK It em 100 locais.", "dica": "Perto de um ponto aparece o aviso para escanear com o app WAiNK. O 100% também pede 100.", "grupos": ["waink_locations"]},
-    {"id": "one-last-thing", "nome": "One Last Thing", "tipo": "bronze", "desc": "Conclua 50 desafios.", "dica": "O 100% pede 70."},
-    {"id": "hot-together", "nome": "Hot Together", "tipo": "bronze", "desc": "Perca um nível de procurado de 4 estrelas junto com seu parceiro e fuja."},
-    {"id": "retail-therapy", "nome": "Retail Therapy", "tipo": "bronze", "desc": "Roube 3 lojas seguidas com seu parceiro sem perder o nível de procurado.", "cats": ["native_region_convenience_stores", "native_region_liquor_stores"]},
-    {"id": "whip-it-good", "nome": "Whip It Good", "tipo": "bronze", "desc": "Descubra 100 veículos.", "dica": "O 100% pede 200 modelos. Veja o grupo Veículos por tipo no mapa.", "grupos": ["vehicle_types"]},
-    {"id": "gunslinger", "nome": "Gunslinger", "tipo": "bronze", "desc": "Derrube 5 inimigos num único uso do Combat Focus."},
-    {"id": "catch-me-if-you-can", "nome": "Catch Me If You Can", "tipo": "bronze", "oculto": true, "desc": "Faça uma partida não programada no VCIA.", "dica": "No aeroporto de Vice City, roube um jato de passageiros parado numa ponte de embarque, decole e voe cerca de 1 km. Aviões em outros pontos da pista não contam."},
-    {"id": "challenging-tank", "nome": "Challenging Tank", "tipo": "bronze", "oculto": true, "desc": "Esquentou dentro desses Rhinos.", "dica": "Os tanques ficam no lado sul da Mile Zero Air Station (os guias divergem: Goose Key ou a ilha sudoeste do condado de Mariana).", "busca": "Rhino"},
-    {"id": "sneakthief", "nome": "Sneakthief", "tipo": "bronze", "desc": "Roube uma joalheria sem ser detectado.", "dica": "Os trabalhos do Yasmani no Capítulo 3 dão a Snap Gun. Abra a porta dos fundos, ache o bilhete com o código do cofre e saia sem ser visto.", "cats": ["native_low_end_jewelry_stores", "native_high_end_jewelry_stores", "native_jewelry_stores_unclassified"]},
-    {"id": "maximum-withdrawal", "nome": "Maximum Withdrawal", "tipo": "prata", "desc": "Roube 5 cofres de banco e fuja.", "dica": "Esses roubos só liberam perto do fim da história e dão muita polícia.", "cats": ["big_banks", "native_region_banks"]},
-    {"id": "classic-blitz-play", "nome": "A Classic Blitz Play", "tipo": "bronze", "desc": "Roube um carro-forte e fuja."},
-    {"id": "goodtime-state", "nome": "The Goodtime State", "tipo": "bronze", "desc": "Explore toda Leonida."},
-    {"id": "pest-control", "nome": "Pest Control", "tipo": "bronze", "desc": "Roube uma operação ilegal de cada gangue.", "dica": "São os esconderijos com ícone amarelo. O 100% pede as 39.", "grupos": ["illegal_operations"]},
-    {"id": "in-the-beginning", "nome": "In The Beginning...", "tipo": "bronze", "oculto": true, "desc": "Tome um coquetel com vista em Ocean Beach.", "dica": "Ainda sem método confirmado pelos guias."},
-    {"id": "capital-offense", "nome": "Capital Offense", "tipo": "bronze", "oculto": true, "desc": "Saia quebrando uma concessionária de veículos, em estilo clássico.", "dica": "Ainda sem método confirmado pelos guias."},
-    {"id": "lets-go-bowling", "nome": "Let's Go Bowling", "tipo": "bronze", "oculto": true, "desc": "Vá até o fim no boliche da Kolt & Associates.", "dica": "Roube o Kingpin Bowling (Port Gellhorn): pegue o relógio, a espingarda e o cofre do escritório e fuja da polícia.", "cats": ["native_operation_kolt_associates"]},
-    {"id": "personal-best", "nome": "Personal Best", "tipo": "bronze", "oculto": true, "desc": "Uma parceria com apelo de massa."},
-    {"id": "actions-speak-louder", "nome": "Actions Speak Louder", "tipo": "bronze", "oculto": true, "desc": "Escolhas feitas (para o bem ou para o mal).", "dica": "Um guia liga a uma escolha na ponte; os outros ainda não confirmam."},
-    {"id": "bad-luck", "nome": "Bad Luck, I Guess", "tipo": "bronze", "oculto": true, "desc": "A segunda vez é a que vale.", "dica": "Ainda sem método confirmado pelos guias."},
-    {"id": "truth-is-out-there", "nome": "The Truth Is Out There", "tipo": "bronze", "oculto": true, "desc": "Que diabos acabou de acontecer?", "dica": "Segundo o gta.guide: depois das 2h, sozinho, na estrada perto de Port Gellhorn, procure um carro com luzes piscando. Parece ser o easter egg Abdução por OVNI do mapa.", "cats": ["native_ufo_abduction"]},
-    {"id": "ten-pin", "nome": "Ten Pin", "tipo": "bronze", "oculto": true, "desc": "Derrube os pinos com um golpe corpo a corpo de dentro do carro.", "dica": "Ainda sem método confirmado pelos guias."},
-    {"id": "dime-on-the-dollar", "nome": "Dime on the Dollar", "tipo": "bronze", "desc": "Ganhe US$ 250.000 lavando notas marcadas com seus contatos.", "dica": "O 100% tem a mesma meta.", "cats": ["contacts"]},
-    {"id": "treat-yo-self", "nome": "Treat Yo Self", "tipo": "bronze", "desc": "Gaste US$ 100.000 somando todas as lojas."},
-    {"id": "little-boxes", "nome": "Little Boxes", "tipo": "bronze", "desc": "Compre todas as garagens.", "dica": "Pelo app de imóveis do celular; são 8 à venda.", "cats": ["purchasable_garages"]},
-    {"id": "on-the-spot", "nome": "On the Spot", "tipo": "bronze", "desc": "Registre 10 veículos no app Scooter Bros.", "dica": "Registrar um carro roubado num Pay 'n' Spray o torna seu; escanear com o WAiNK mostra o custo antes.", "cats": ["native_pay_n_spray"]}
-  ]
+ "fontes": [
+  {"nome": "PowerPyx", "url": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"},
+  {"nome": "PowerPyx (100%)", "url": "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"},
+  {"nome": "KeenGamer", "url": "https://www.keengamer.com/articles/guides/gta-6-trophy-guide-platinum-roadmap-all-55-trophies/"},
+  {"nome": "gta6.house", "url": "https://gta6.house/guides/gta-6-bad-luck-i-guess-trophy-payday-loans"},
+  {"nome": "MeowDB", "url": "https://meowdb.com/gta6/trophies"},
+  {"nome": "GameBrief", "url": "https://www.gamebrief.net/gta-6/gta-6-trophies-achievements-list"},
+  {"nome": "GTA BOOM", "url": "https://www.gtaboom.com/every-gta-6-trophy-and-achievement-at-launch-and-how-to-unlock-them-fc5f"}
+ ],
+ "aviso": "São 55 troféus, todos offline (nenhum online). Dá para fazer tudo num só jogo, sem dificuldade mínima, em cerca de 200 horas. Não há repetir missão: guarde saves manuais no começo e no fim de cada capítulo. Códigos de trapaça desligam os troféus naquele save. Onde os guias discordam, isso aparece em \"Atenção\".",
+ "geral": [
+  "Ative as notificações do HUD e do Perfil Criminal nas opções.",
+  "Nunca use códigos de trapaça no save da platina.",
+  "Faça um save manual no começo e no fim de cada capítulo (são 15 espaços + 1 automático).",
+  "Desde o início, escaneie carros novos com o WAiNK e estude animais com o binóculo: os dois contam para o 100%."
+ ],
+ "rota": [
+  {
+   "id": "cap1-2",
+   "nome": "Capítulos 1 e 2",
+   "horas": "15–25 h",
+   "texto": "Siga a história e faça os rápidos que já aparecem. O único cuidado com algo perdível é a meditação da Lucia no Capítulo 1.",
+   "trofeus": ["just-like-paradise", "positive-mental-attitude", "stick-fiddler", "baited-my-tackle", "paradise-lost", "trust", "ten-pin", "hot-together", "lets-go-bowling", "fair-game", "little-boxes", "personal-best", "drug-money"]
+  },
+  {
+   "id": "cap3",
+   "nome": "Capítulo 3",
+   "horas": "20–25 h",
+   "texto": "Libera a Snap Gun, o Clonador de Chaves e o Bloqueador de Tinta. Hora dos roubos e das missões dos contatos.",
+   "trofeus": ["capital-offense", "sneakthief", "bad-luck", "retail-therapy", "on-the-spot", "break-the-bank", "spin-on-this", "road-to-rehabilitation", "supply-demand", "the-lone-rider", "no-boat-accident", "vice-city-baby"]
+  },
+  {
+   "id": "cap4-5",
+   "nome": "Capítulos 4 e 5 (fim da história)",
+   "horas": "20–30 h",
+   "texto": "A missão opcional \"That's Where The Money Is…\" libera os cofres dos bancos grandes e os carros-fortes.",
+   "trofeus": ["family-matters", "classic-blitz-play", "dwnfall", "hi-jacked", "top-of-the-world", "maximum-withdrawal", "snow-storm", "know-when-to-get-off"]
+  },
+  {
+   "id": "rapidos",
+   "nome": "Rápidos que sobraram (minutos cada)",
+   "horas": "1–3 h",
+   "texto": "Troféus avulsos de poucos minutos. Faça logo depois da história, se ainda faltarem.",
+   "trofeus": ["in-the-beginning", "challenging-tank", "catch-me-if-you-can", "master-of-none", "gunslinger", "whip-it-good", "treat-yo-self", "the-truth-is-out-there"]
+  },
+  {
+   "id": "medios",
+   "nome": "Médios (algumas horas cada)",
+   "horas": "30–40 h",
+   "texto": "Atividades e coleções. Muitos já estarão adiantados nessa altura.",
+   "trofeus": ["dime-on-the-dollar", "pest-control", "top-fun", "the-goodtime-state", "dont-touch-my-deck", "earn-cash-not-kudos", "you-wainker", "the-shootist", "strangers-freaks", "actions-speak-louder"]
+  },
+  {
+   "id": "longos",
+   "nome": "Longos e a platina",
+   "horas": "60–100 h",
+   "texto": "O grosso do tempo: acrobacias, desafios e a lista do 100%. A platina sai sozinha no último.",
+   "trofeus": ["cunning-stunts", "one-last-thing", "a-long-road", "vice-got-a-price"]
+  }
+ ],
+ "lista": [
+  {
+   "id": "vice-got-a-price", "nome": "Vice Got a Price!", "tipo": "platina",
+   "desc": "Parabéns! Você é uma lenda de Leonida.",
+   "quando": "No fim", "tempo": "~200 h no total", "min": 99999,
+   "passos": ["Ganhe todos os outros 54 troféus. A platina aparece sozinha logo depois do último."],
+   "obs": "Não precisa de nada online nem de DLC."
+  },
+  {
+   "id": "just-like-paradise", "nome": "Just Like Paradise", "tipo": "bronze", "oculto": true, "historia": true,
+   "desc": "Conclua Gone Fishing.",
+   "quando": "Capítulo 1", "tempo": "vem com a história", "min": 30,
+   "passos": ["Conclua Gone Fishing, a primeira missão do Capítulo 1 jogada com a Lucia e o Jason. Sai sozinho."]
+  },
+  {
+   "id": "paradise-lost", "nome": "Paradise Lost", "tipo": "bronze", "oculto": true, "historia": true,
+   "desc": "Conclua o Capítulo 1.",
+   "quando": "Começo do Capítulo 2", "tempo": "vem com a história", "min": 600,
+   "passos": ["Sai ao concluir a primeira missão do Capítulo 2, What's in the Bag?.", "Antes, faça um save manual no fim do Capítulo 1 e confira a meditação da Lucia (Positive Mental Attitude)."]
+  },
+  {
+   "id": "drug-money", "nome": "T**s Ass Drug Money", "tipo": "bronze", "oculto": true, "historia": true,
+   "desc": "Conclua o Capítulo 2.",
+   "quando": "Começo do Capítulo 3", "tempo": "vem com a história", "min": 1500,
+   "passos": ["Sai ao concluir a primeira missão do Capítulo 3, Welcome to Vice City."]
+  },
+  {
+   "id": "vice-city-baby", "nome": "Vice City, Baby!", "tipo": "bronze", "oculto": true, "historia": true,
+   "desc": "Conclua o Capítulo 3.",
+   "quando": "Começo do Capítulo 4", "tempo": "vem com a história", "min": 2700,
+   "passos": ["Sai depois das duas primeiras missões do Capítulo 4, Ocean Beach e Another Life."]
+  },
+  {
+   "id": "top-of-the-world", "nome": "Top Of The World, Ma", "tipo": "bronze", "oculto": true, "historia": true,
+   "desc": "Conclua o Capítulo 4.",
+   "quando": "Fim do Capítulo 4", "tempo": "vem com a história", "min": 3900,
+   "passos": ["Sai ao concluir Starting From Zero, a última missão do Capítulo 4."]
+  },
+  {
+   "id": "know-when-to-get-off", "nome": "You Gotta Know When to Get Off", "tipo": "ouro", "oculto": true, "historia": true,
+   "desc": "Conclua a missão final.",
+   "quando": "Fim do Capítulo 5", "tempo": "vem com a história", "min": 4800,
+   "passos": ["Conclua a última missão da história. Depois dos créditos, a lista do 100% fica disponível em Progresso > Estatísticas."],
+   "obs": "Os guias dão nomes diferentes para a missão final (The End of the Road ou Bird in the Hand)."
+  },
+  {
+   "id": "trust", "nome": "Trust", "tipo": "bronze", "oculto": true, "historia": true,
+   "desc": "Conclua Breakfast Run.",
+   "quando": "Capítulo 2", "tempo": "vem com a história", "min": 900,
+   "passos": ["Conclua a missão principal Breakfast Run, no Capítulo 2."]
+  },
+  {
+   "id": "break-the-bank", "nome": "Break the Bank", "tipo": "bronze", "oculto": true, "historia": true,
+   "desc": "Conclua The Cartel Heist.",
+   "quando": "Fim do Capítulo 3", "tempo": "vem com a história", "min": 2600,
+   "passos": ["Conclua The Cartel Heist, a missão que fecha o Capítulo 3."]
+  },
+  {
+   "id": "family-matters", "nome": "Family Matters", "tipo": "bronze", "oculto": true, "historia": true,
+   "desc": "Conclua Child's Play.",
+   "quando": "Capítulo 4", "tempo": "vem com a história", "min": 3000,
+   "passos": ["Conclua a missão principal Child's Play, no Capítulo 4."]
+  },
+  {
+   "id": "dwnfall", "nome": "DWNFALL", "tipo": "bronze", "oculto": true, "historia": true,
+   "desc": "Conclua Headliners.",
+   "quando": "Capítulo 4", "tempo": "vem com a história", "min": 3300,
+   "passos": ["Conclua a missão principal Headliners, no Capítulo 4."]
+  },
+  {
+   "id": "hi-jacked", "nome": "Hi-Jacked", "tipo": "bronze", "oculto": true, "historia": true,
+   "desc": "Conclua VCIA Takedown.",
+   "quando": "Capítulo 4", "tempo": "vem com a história", "min": 3600,
+   "passos": ["Conclua a missão principal VCIA Takedown, no Capítulo 4."]
+  },
+  {
+   "id": "snow-storm", "nome": "Snow Storm", "tipo": "bronze", "oculto": true, "historia": true,
+   "desc": "Conclua Operation Savage Glory.",
+   "quando": "Capítulo 5", "tempo": "vem com a história", "min": 4400,
+   "passos": ["Conclua a missão principal Operation Savage Glory, no Capítulo 5."]
+  },
+  {
+   "id": "a-long-road", "nome": "A Long Road", "tipo": "ouro",
+   "desc": "Alcance 100% de conclusão.",
+   "quando": "Depois da história", "tempo": "~100 h", "min": 6000,
+   "passos": [
+    "A lista aparece em Progresso > Estatísticas > 100% depois dos créditos. Terminar a história já conta.",
+    "Crimes: 39 operações de gangue, 22 roubos a banco, 7 Payday Loans, 34 de 35 Smash 'n' Grab, 50 de 91 assaltos, os 8 cofres de bancos grandes.",
+    "Receptação: US$ 100 mil em drogas, US$ 100 mil em joias, US$ 250 mil em notas marcadas e US$ 200 mil em veículos.",
+    "Coleções: 15 de 18 coleções de cartas, 100 escaneamentos WAiNK, 33 descobertas subaquáticas, 30 de 34 revistas/livros/gibis, 15 de 18 meditações, 100 de 125 flamingos de cocaína, as 2 playlists, 70 de 79 estilos, 5 de 7 conjuntos do Kenton.",
+    "Atividades: vencer 30 de 40 corridas, ouro em 10 de 13 desafios de corrida, ouro nos 42 desafios de tiro, os 42 testes de drone, jogar os 4 videogames, vencer 5 de 7 adversários de sinuca, 2 de 3 minigolfes, 90 de 100 cestas de basquete, 300 de 397 acrobacias, 70 de 80 desafios e os 15 alvos do Bret.",
+    "Descobertas: 200 de 277 modelos de veículo escaneados, 50 de 66 armas e 100 de 255 animais estudados.",
+    "Mais 100 tarefas opcionais, que vão saindo ao jogar (cada meditação e cada entrega do Moses e do Randy contam)."
+   ],
+   "obs": "As histórias de estranhos não entram no 100% segundo o PowerPyx. Um guia diz 250 acrobacias, mas o PowerPyx e a KeenGamer dizem 300.",
+   "grupos": ["stunts", "waink_locations", "illegal_operations", "racing"],
+   "cats": ["native_region_shooting_ranges", "native_kentons_treasures", "native_doubloons", "native_cocaine_flamingos", "native_meditations", "native_underwater_discoveries", "native_reading_collectibles", "native_world_basketball_hoops", "native_world_pool_tables", "native_minigolf_venues", "big_banks", "native_region_banks", "native_region_payday_loans", "contacts"]
+  },
+  {
+   "id": "cunning-stunts", "nome": "Cunning Stunts", "tipo": "prata",
+   "desc": "Faça 250 acrobacias.",
+   "quando": "Qualquer momento", "tempo": "15–25 h", "min": 1200,
+   "passos": [
+    "Existem 397: 130 saltos acrobáticos, 202 voos sob pontes, 40 voos de lado (knife flight) e 25 base jumps. Vale qualquer mistura.",
+    "Os voos sob pontes são os mais rápidos: pegue um helicóptero ou avião pequeno e vá seguindo as pontes de uma região.",
+    "Cada acrobacia conta uma vez só, ao ser feita; os desafios extras de cada uma não são necessários.",
+    "Acompanhe por região em Progresso > Atividades > Acrobacias."
+   ],
+   "obs": "O 100% pede 300, então já faça 300 de uma vez.",
+   "grupos": ["stunts"]
+  },
+  {
+   "id": "master-of-none", "nome": "Master of None", "tipo": "bronze",
+   "desc": "Experimente cada tipo de atividade uma vez.",
+   "quando": "Capítulo 2 em diante", "tempo": "~1 h", "min": 60,
+   "passos": [
+    "São 9 tipos: pescar, caçar, golfe, estande de tiro, sinuca, basquete (acertar uma cesta), jogar um videogame, vencer uma corrida (de carro, desafio de corrida ou drone Top Fun) e fazer uma acrobacia.",
+    "Quase tudo sai naturalmente. Confira o que falta em Progresso > Atividades."
+   ],
+   "cats": ["native_fishing_hotspots", "native_golf_courses", "native_region_shooting_ranges", "native_world_pool_tables", "native_world_basketball_hoops", "native_world_arcade_machines", "top_fun_drones"]
+  },
+  {
+   "id": "the-shootist", "nome": "The Shootist", "tipo": "prata",
+   "desc": "Ganhe ouro em todos os desafios dos estandes de tiro.",
+   "quando": "Qualquer momento", "tempo": "3–6 h", "min": 300,
+   "passos": [
+    "São 42 medalhas de ouro, nos estandes Griffin e Rodgers Ranch.",
+    "Compre o passe de US$ 5 com o atendente; os desafios aparecem no mapa do estande.",
+    "Melhore as armas antes dos desafios mais difíceis e repita até pegar o ouro."
+   ],
+   "cats": ["native_region_shooting_ranges"]
+  },
+  {
+   "id": "top-fun", "nome": "Top Fun", "tipo": "bronze",
+   "desc": "Vença uma corrida de drone da Top Fun em todos os locais.",
+   "quando": "Qualquer momento", "tempo": "3–5 h", "min": 240,
+   "passos": [
+    "São 14 locais com 3 testes de tempo cada (42 no total). Bata o tempo dos dois primeiros para abrir o terceiro.",
+    "Os marcadores azuis aparecem no mapa quando você chega a uns 100 m.",
+    "Segure o analógico para frente o tempo todo para ir na velocidade máxima."
+   ],
+   "obs": "O 100% pede os 42 testes.",
+   "cats": ["top_fun_drones"]
+  },
+  {
+   "id": "earn-cash-not-kudos", "nome": "Earn Cash, Not Kudos", "tipo": "bronze",
+   "desc": "Vença 20 corridas diferentes.",
+   "quando": "Capítulo 2 em diante", "tempo": "4–6 h", "min": 330,
+   "passos": [
+    "Há 40 corridas. Elas ficam em Mapa > Atividades > Corridas.",
+    "Use o carro mais rápido que tiver na categoria e melhore-o numa oficina antes."
+   ],
+   "obs": "O 100% pede 30 vitórias, então as 20 vêm no caminho.",
+   "grupos": ["racing"]
+  },
+  {
+   "id": "baited-my-tackle", "nome": "Baited My Tackle", "tipo": "bronze",
+   "desc": "Vença o Cal num desafio de pesca.",
+   "quando": "Capítulo 1 (depois de Feng Shui)", "tempo": "15–30 min", "min": 20,
+   "passos": [
+    "Depois da missão Feng Shui, o Cal manda mensagem e marca um ponto de pesca roxo a oeste de Key Lento.",
+    "Vá até lá e pesque mais (ou maior) que ele no tempo do desafio."
+   ],
+   "cats": ["native_fishing_hotspots"]
+  },
+  {
+   "id": "stick-fiddler", "nome": "Stick Fiddler", "tipo": "bronze",
+   "desc": "Termine um jogo de fliperama.",
+   "quando": "Capítulo 1", "tempo": "15–30 min", "min": 15,
+   "passos": [
+    "Três jogos estão na TV de casa: Tenebrae Lux, Street Trash III e Time Jackers Rewind. Bang For Your Buck fica nas máquinas de fliperama.",
+    "Jogue um deles até o fim."
+   ],
+   "obs": "O 100% pede jogar os 4: basta abrir cada um e sair.",
+   "cats": ["native_world_arcade_machines"]
+  },
+  {
+   "id": "road-to-rehabilitation", "nome": "Road to Rehabilitation", "tipo": "bronze", "oculto": true,
+   "desc": "Conclua a última missão do Andy.",
+   "quando": "Capítulo 3 (só com a Lucia)", "tempo": "2–3 h", "min": 150,
+   "passos": [
+    "O Andy aparece em Belville no Capítulo 3, e só com a Lucia.",
+    "Faça as 5 missões em ordem: Climbing the Cellerichain (partes 1 a 3), Pay the Cellerica Fee, Peach!, Read the Label e Puff Puff Pass (a última)."
+   ]
+  },
+  {
+   "id": "no-boat-accident", "nome": "This Was No Boat Accident", "tipo": "bronze", "oculto": true,
+   "desc": "Conclua a última missão do Kenton.",
+   "quando": "Capítulo 1 a 3", "tempo": "3–4 h", "min": 210,
+   "passos": [
+    "O Kenton, contato de mergulho em Key Lento, começa no Capítulo 1 (Island Dreams). Depois some por um tempo e volta no Capítulo 2 ou 3. Com o Jason, ligar para o Brian adianta a volta.",
+    "Faça os conjuntos de tesouros dos pontos de mergulho, depois Check in with Kenton.",
+    "A última missão, Maritime Dispute, aparece depois do Capítulo 3."
+   ],
+   "obs": "O 100% conta 5 dos 7 conjuntos de tesouros.",
+   "cats": ["native_kentons_treasures", "native_doubloons"]
+  },
+  {
+   "id": "the-lone-rider", "nome": "The Lone Rider", "tipo": "bronze", "oculto": true,
+   "desc": "Conclua a última missão do Billy.",
+   "quando": "Capítulo 2 (depois de Coffee Break)", "tempo": "2–3 h", "min": 150,
+   "passos": [
+    "O Billy fica no clube de lama Thrillbillies, no condado de Kelly, depois de Coffee Break.",
+    "Faça as 5 missões: Thrillbillies, Twist Wrist Smash Grab, Mall Rats, The Impaler e Hometown Heroes (a última)."
+   ],
+   "cats": ["native_racing_venue_thrillbilly_mud_club"]
+  },
+  {
+   "id": "strangers-freaks", "nome": "Strangers & Freaks", "tipo": "prata",
+   "desc": "Conclua 8 histórias de estranhos pelo estado de Leonida.",
+   "quando": "Capítulo 2 em diante", "tempo": "8–12 h", "min": 600,
+   "passos": [
+    "Contam 8 histórias; termine a última missão de cada uma:",
+    "Kirk (Skunk Ape, efígies nas árvores, Mr. Mangrove); Kyle (fazenda McKittrick, produtos químicos, ver como o Kyle está); Alvan (turistas sumidos de Gellhorn, pessoa desaparecida); Yago (corrida de rua, Bumper to Bumper, corrida contra o Yago, Brother to Brother).",
+    "Pilot Pete (Passing the Torch, Backseat Pilot, entregas em Southpoint e Avery Allen, entrega de pacote); Dr. Merle (The Final Flush); Freddie (Retest Freddie's Defenses); Papa Audacity (6 missões, de The Unknown Stuntman até a festa de lançamento The Audacity).",
+    "Não contam: Moses, Tyrone, Yasmani, Andy, Billy e Eddie."
+   ],
+   "obs": "Os guias não detalham se vale só a última missão de cada história; termine todas.",
+   "cats": ["kirk_effigy", "native_skunk_ape_mystery"]
+  },
+  {
+   "id": "supply-demand", "nome": "Supply & Demand", "tipo": "bronze", "oculto": true,
+   "desc": "Conclua a última missão do Randy.",
+   "quando": "Capítulo 3 (depois de Clonin' Keys, Makin' GS)", "tempo": "2–3 h", "min": 180,
+   "passos": [
+    "O Randy aparece depois de Clonin' Keys, Makin' GS, que dá o Clonador de Chaves.",
+    "Ele tem uma lista de 16 carros. Escaneie com o WAiNK para saber se o carro está na lista; carro inteiro paga mais.",
+    "Missões: Randy's Wish List, Steal the Coquette D10, Dale Mamba (Declasse Mamba GT), Mansion Thrax (Truffade Thrax) e Delivery Day (a última)."
+   ],
+   "cats": ["standout_vehicles"]
+  },
+  {
+   "id": "spin-on-this", "nome": "Spin On This!", "tipo": "bronze", "oculto": true,
+   "desc": "Conclua a última missão do Tyrone.",
+   "quando": "Capítulo 3 (só com o Jason)", "tempo": "2–3 h", "min": 150,
+   "passos": [
+    "O Tyrone libera depois de Here, Kitty Kitty, no Capítulo 3, e só com o Jason.",
+    "Destrua os laboratórios de bala-gato (Kitty Litter) marcados em roxo em Vice City e conclua Spin On This (Shut Down the Labs)."
+   ],
+   "obs": "Os guias não dizem quantos laboratórios a missão pede; cada um conta para o 100%.",
+   "cats": ["kitty_litter_labs"]
+  },
+  {
+   "id": "positive-mental-attitude", "nome": "Positive Mental Attitude", "tipo": "bronze", "perdivel": true,
+   "desc": "Medite em todos os pontos de Leonida.",
+   "quando": "Capítulo 1 em diante", "tempo": "2–3 h", "min": 150,
+   "passos": [
+    "São 18 pontos de meditação em 10 lugares; só os de ícone roxo contam.",
+    "No Capítulo 1, depois de Down to Earth, aceite a meditação da Lucia na varanda da casa do Jason. Pode ser perdível: não pule.",
+    "Acompanhe em Progresso > Coleções > Exploração > Meditações."
+   ],
+   "obs": "Meditar com o Jason e com a Lucia no mesmo ponto conta duas vezes para o 100% (15 de 18). Não está claro se o troféu exige os dois em cada ponto: na dúvida, medite com os dois.",
+   "cats": ["native_meditations"]
+  },
+  {
+   "id": "fair-game", "nome": "Fair Game", "tipo": "bronze", "oculto": true,
+   "desc": "Cace um animal único para o Bret.",
+   "quando": "Capítulo 2 (Jason)", "tempo": "1–2 h", "min": 90,
+   "passos": [
+    "Depois de Veteran Hunted, no condado de Lummox, o Bret manda mensagem ao Jason e passa a marcar as caçadas (target decks).",
+    "Atalho: ache um dos 9 animais únicos do Snapmatic, mate, fotografe a carcaça, mande ao Bret e ligue para ele.",
+    "Se não, os 3 últimos dos 15 alvos (pantera, coiote e raposa branca) são únicos; qualquer um serve.",
+    "O rifle Killtelligence SM-69, nos armários da Ammu-Nation, dá tiros limpos na cabeça."
+   ],
+   "obs": "O 100% pede os 15 alvos do Bret.",
+   "cats": ["native_gun_stores"]
+  },
+  {
+   "id": "dont-touch-my-deck", "nome": "Don't Touch My Deck", "tipo": "prata",
+   "desc": "Complete 3 coleções de cartas.",
+   "quando": "Qualquer momento", "tempo": "4–8 h", "min": 420,
+   "passos": [
+    "São 480 cartas em 18 coleções (de 12 a 37 cartas cada). Termine 3 coleções quaisquer.",
+    "Escolha as coleções menores ou mais concentradas numa região: use o filtro de cartas e a rota deste mapa.",
+    "A lista de cartas numa casa de penhores e Progresso > Coleções > Cartas mostram o que falta."
+   ],
+   "obs": "O 100% pede 15 coleções.",
+   "grupos": ["collectible_cards"]
+  },
+  {
+   "id": "you-wainker", "nome": "You WAiNKer!", "tipo": "prata",
+   "desc": "Faça o WAiNK It em 100 locais.",
+   "quando": "Qualquer momento", "tempo": "4–6 h", "min": 360,
+   "passos": [
+    "Há 108 pontos: 31 pontos de interesse, 35 curiosidades, 23 esculturas, 4 outdoors do Peewees e 15 marcas Sem Descarga. Bastam 100.",
+    "A pé, perto do ponto, abra o app (para cima no direcional) e escaneie com R1.",
+    "Acompanhe em Progresso > Coleções > WAiNK."
+   ],
+   "grupos": ["waink_locations"]
+  },
+  {
+   "id": "one-last-thing", "nome": "One Last Thing", "tipo": "bronze",
+   "desc": "Conclua 50 desafios.",
+   "quando": "Deixe para o fim", "tempo": "10–15 h", "min": 900,
+   "passos": [
+    "São 80 desafios em 8 categorias de 10. Muitos saem sozinhos ao jogar.",
+    "Veja em Progresso > Desafios o que falta e faça os mais simples primeiro."
+   ],
+   "obs": "O 100% pede 70."
+  },
+  {
+   "id": "hot-together", "nome": "Hot Together", "tipo": "bronze",
+   "desc": "Perca um nível de procurado de 4 estrelas junto com seu parceiro e fuja.",
+   "quando": "Capítulo 2 (depois de Coffee Break)", "tempo": "15–30 min", "min": 25,
+   "passos": [
+    "Com os dois personagens juntos, consiga 4 estrelas (atacar policiais resolve).",
+    "Fuja até sair da zona vermelha de busca. O túnel de trem ao norte de Ambrosia, no condado de Kelly, é o esconderijo mais fácil.",
+    "O troféu sai quando você sai da zona vermelha."
+   ],
+   "obs": "Também costuma sair sozinho num roubo de cofre de banco."
+  },
+  {
+   "id": "retail-therapy", "nome": "Retail Therapy", "tipo": "bronze",
+   "desc": "Roube 3 lojas seguidas com seu parceiro sem perder o nível de procurado.",
+   "quando": "Capítulo 3 (depois dos trabalhos do Yasmani)", "tempo": "30–45 min", "min": 40,
+   "passos": [
+    "O melhor lugar são as 3 joalherias do norte de Vice City, liberadas pelos trabalhos de joalheria do Yasmani.",
+    "Leve colete, bombas adesivas e cura. Roube as três sem deixar a polícia perder você (luz vermelha e azul piscando).",
+    "O troféu sai uns 30 s depois de sair da terceira loja. Se não sair, roube uma quarta."
+   ],
+   "cats": ["native_low_end_jewelry_stores", "native_high_end_jewelry_stores", "native_region_convenience_stores", "native_region_liquor_stores"]
+  },
+  {
+   "id": "whip-it-good", "nome": "Whip It Good", "tipo": "bronze",
+   "desc": "Descubra 100 veículos.",
+   "quando": "Qualquer momento", "tempo": "~1 h (sai jogando)", "min": 70,
+   "passos": [
+    "Escaneie veículos com o WAiNK; não precisa dirigir.",
+    "Pare numa avenida movimentada ou estacionamento e vá escaneando os modelos que passam. Barcos, aviões e motos também contam.",
+    "Confira em Progresso > Veículos."
+   ],
+   "obs": "O 100% pede 200 modelos. No mapa, o grupo Veículos por tipo mostra onde cada um aparece.",
+   "grupos": ["vehicle_types"]
+  },
+  {
+   "id": "gunslinger", "nome": "Gunslinger", "tipo": "bronze",
+   "desc": "Derrube 5 inimigos num único uso do Combat Focus.",
+   "quando": "Qualquer momento", "tempo": "15–30 min", "min": 30,
+   "passos": [
+    "Encha a barra de foco (comer e tomar banho ajudam; Adrenalina dura mais).",
+    "Mirando, aperte L3+R3 e derrube 5 inimigos antes de acabar. Espingarda de perto funciona bem.",
+    "Bom lugar: o telhado da Irons Building Supply, operação de gangue em Ambrosia, com o grupo de motoqueiros.",
+    "Soldados, policiais e civis não contam. Faça um save antes."
+   ],
+   "grupos": ["illegal_operations"]
+  },
+  {
+   "id": "catch-me-if-you-can", "nome": "Catch Me If You Can", "tipo": "bronze", "oculto": true,
+   "desc": "Faça uma partida não programada no VCIA.",
+   "quando": "Qualquer momento", "tempo": "10–20 min", "min": 15,
+   "passos": [
+    "No aeroporto de Vice City (VCIA), roube um jato de passageiros ligado a uma ponte de embarque. Aviões soltos na pista não contam.",
+    "O mais fácil é o dos portões E3/E4: suba pela escada ao lado da ponte.",
+    "Decole e voe pelo menos 1 km para longe do aeroporto; o troféu demora alguns segundos."
+   ],
+   "cats": ["native_vehicle_planes"]
+  },
+  {
+   "id": "challenging-tank", "nome": "Challenging Tank", "tipo": "bronze", "oculto": true,
+   "desc": "Esquentou dentro desses Rhinos.",
+   "quando": "Qualquer momento", "tempo": "10–15 min", "min": 12,
+   "passos": [
+    "Vá até a base Mile Zero Air Station, na ilha sudoeste do condado de Mariana.",
+    "Entre pelo portão ou pule a rampa de acrobacia perto da entrada sudeste e entre num tanque Rhino.",
+    "Atire nos inimigos com o tanque até o troféu sair."
+   ],
+   "busca": "Rhino"
+  },
+  {
+   "id": "sneakthief", "nome": "Sneakthief", "tipo": "bronze",
+   "desc": "Roube uma joalheria sem ser detectado.",
+   "quando": "Capítulo 3 (com a Snap Gun)", "tempo": "20–30 min", "min": 25,
+   "passos": [
+    "Os trabalhos do Yasmani no Capítulo 3 dão a Snap Gun.",
+    "Entre pela porta dos fundos com a Snap Gun, pegue o código do cofre no cômodo dos fundos, desligue o alarme e destrua as gravações.",
+    "Saia sem ninguém ver você. Ex.: Richardson Jewelry & Diamonds, em Vice City."
+   ],
+   "cats": ["native_low_end_jewelry_stores", "native_high_end_jewelry_stores", "native_jewelry_stores_unclassified"]
+  },
+  {
+   "id": "maximum-withdrawal", "nome": "Maximum Withdrawal", "tipo": "prata",
+   "desc": "Roube 5 cofres de banco e fuja.",
+   "quando": "Capítulo 4 (That's Where The Money Is…)", "tempo": "3–5 h", "min": 270,
+   "passos": [
+    "A missão opcional That's Where The Money Is…, no Capítulo 4, libera os cofres dos bancos grandes.",
+    "Siga um carro-forte até um banco grande e entre no cofre enquanto ele está aberto. O parceiro carrega bolsas também.",
+    "São 4 estrelas na saída: fuja de moto rápida e troque de veículo longe dali.",
+    "Repita em 5 dos 8 bancos grandes."
+   ],
+   "obs": "O 100% pede os 8. Um guia liga este troféu a The Cartel Heist, mas o PowerPyx e a KeenGamer apontam a missão do Capítulo 4.",
+   "cats": ["big_banks"]
+  },
+  {
+   "id": "classic-blitz-play", "nome": "A Classic Blitz Play", "tipo": "bronze",
+   "desc": "Roube um carro-forte e fuja.",
+   "quando": "Capítulo 2 em diante", "tempo": "15–20 min", "min": 18,
+   "passos": [
+    "Cole uma bomba adesiva na porta de trás de um carro-forte, pegue o dinheiro e fuja até sair da zona vermelha.",
+    "Também sai sozinho no primeiro roubo de cofre de banco grande (Capítulo 4)."
+   ]
+  },
+  {
+   "id": "the-goodtime-state", "nome": "The Goodtime State", "tipo": "bronze",
+   "desc": "Explore toda Leonida.",
+   "quando": "Depois de ter um avião", "tempo": "1–2 h", "min": 100,
+   "passos": [
+    "Tire toda a névoa do mapa.",
+    "De avião é muito mais rápido: voe em faixas por cima das áreas ainda escuras, incluindo as ilhas e os cantos do pântano."
+   ]
+  },
+  {
+   "id": "pest-control", "nome": "Pest Control", "tipo": "bronze",
+   "desc": "Roube uma operação ilegal de cada gangue.",
+   "quando": "Capítulo 2 em diante", "tempo": "3–5 h", "min": 260,
+   "passos": [
+    "São 9 gangues e 39 operações. Roube pelo menos uma de cada gangue.",
+    "Acompanhe em Progresso > Gangues."
+   ],
+   "obs": "O 100% pede as 39.",
+   "grupos": ["illegal_operations"]
+  },
+  {
+   "id": "in-the-beginning", "nome": "In The Beginning...", "tipo": "bronze", "oculto": true,
+   "desc": "Tome um coquetel com vista em Ocean Beach.",
+   "quando": "Qualquer momento em Vice City", "tempo": "5 min", "min": 5,
+   "passos": [
+    "Vá ao Ocean View Rooftop Bar, em Ocean Beach.",
+    "Compre um Apple Martini e beba em pé, ao lado do balcão."
+   ],
+   "obs": "Método só do PowerPyx; a KeenGamer ainda não confirma.",
+   "cats": ["native_region_bars"]
+  },
+  {
+   "id": "capital-offense", "nome": "Capital Offense", "tipo": "bronze", "oculto": true,
+   "desc": "Saia quebrando uma concessionária de veículos, em estilo clássico.",
+   "quando": "Capítulo 3 (com o Clonador de Chaves)", "tempo": "10 min", "min": 10,
+   "passos": [
+    "Na concessionária do sul de Vice City, roube o Banshee azul do showroom (precisa do Clonador de Chaves).",
+    "Saia com ele atravessando a vitrine. Só esse carro vale.",
+    "O troféu sai depois de você se afastar um pouco."
+   ],
+   "obs": "Método só do PowerPyx; a KeenGamer ainda não confirma."
+  },
+  {
+   "id": "lets-go-bowling", "nome": "Let's Go Bowling", "tipo": "bronze", "oculto": true,
+   "desc": "Vá até o fim no boliche da Kolt & Associates.",
+   "quando": "Capítulo 2 (Hit Kingpin Bowling)", "tempo": "20–30 min", "min": 25,
+   "passos": [
+    "Roube o Kingpin Bowling, em Port Gellhorn (missão opcional Hit Kingpin Bowling).",
+    "Pegue os 3 itens: o relógio de luxo no escritório sudeste, a espingarda Gutterball Moreland 850 na mesa nordeste e o cofre no corredor nordeste (código 0300, ou bomba adesiva).",
+    "Fuja da polícia. Não precisa matar ninguém."
+   ],
+   "obs": "Não é perdível: os itens voltam.",
+   "cats": ["native_operation_kolt_associates"]
+  },
+  {
+   "id": "personal-best", "nome": "Personal Best", "tipo": "bronze", "oculto": true,
+   "desc": "Uma parceria com apelo de massa.",
+   "quando": "Capítulo 2 em diante", "tempo": "1–2 h", "min": 90,
+   "passos": [
+    "Leve a Força do Jason e da Lucia ao máximo.",
+    "Entre numa academia, chame o parceiro (segure direita no direcional e aperte triângulo) e treinem juntos: cada um treinando conta em dobro.",
+    "Veja em Jason & Lucia > Força."
+   ],
+   "cats": ["native_region_gyms"]
+  },
+  {
+   "id": "actions-speak-louder", "nome": "Actions Speak Louder", "tipo": "bronze", "oculto": true,
+   "desc": "Escolhas feitas (para o bem ou para o mal).",
+   "quando": "Sai jogando", "tempo": "sai jogando", "min": 400,
+   "passos": [
+    "Faça 500 ações que mexem no Perfil Criminal; o contador aparece na lista de troféus.",
+    "Roubos e confrontos contam, então costuma sair sozinho.",
+    "Se faltar, atropele pedestres e policiais. Com o perfil Psycho ou Irredeemable, a polícia atira sem aviso."
+   ],
+   "obs": "Um guia diz que depende de escolhas da história; o PowerPyx e a KeenGamer falam do Perfil Criminal."
+  },
+  {
+   "id": "bad-luck", "nome": "Bad Luck, I Guess", "tipo": "bronze", "oculto": true,
+   "desc": "A segunda vez é a que vale.",
+   "quando": "Capítulo 3 (depois de Credit Check)", "tempo": "20–40 min", "min": 30,
+   "passos": [
+    "Com a Lucia, sozinha, vá à Payday Loans de Little Cuba, a loja que ela roubou no prólogo.",
+    "Derrube os seguranças, arrombe a porta \"Staff Only\" e esvazie os 3 caixas.",
+    "Fuja a pé (veículo não conta) até a polícia perder você. O troféu demora um pouco."
+   ],
+   "obs": "Um disfarce (boné, máscara, óculos) ajuda a perder a polícia. O PowerPyx e a gta6.house concordam no método.",
+   "cats": ["native_region_payday_loans"]
+  },
+  {
+   "id": "the-truth-is-out-there", "nome": "The Truth Is Out There", "tipo": "bronze", "oculto": true,
+   "desc": "Que diabos acabou de acontecer?",
+   "quando": "Qualquer momento (à noite)", "tempo": "30 min a horas (sorte)", "min": 120,
+   "passos": [
+    "Sozinho, depois das 2h da manhã, vá à estrada a noroeste do Starlet Motel, no condado de Kelly.",
+    "Às vezes aparece um carro parado com luzes piscando. Se não aparecer, saia e volte.",
+    "Siga a trilha na mata até o OVNI, chegue perto e ajude a mulher que ele solta. Depois leve-a até o carro dela na estrada."
+   ],
+   "obs": "Aparece por sorte. Método só do PowerPyx; a KeenGamer ainda não confirma.",
+   "cats": ["native_ufo_abduction"]
+  },
+  {
+   "id": "ten-pin", "nome": "Ten Pin", "tipo": "bronze", "oculto": true,
+   "desc": "Derrube os pinos com um golpe corpo a corpo de dentro do veículo.",
+   "quando": "Qualquer momento", "tempo": "10–20 min", "min": 15,
+   "passos": [
+    "Numa bicicleta ou moto, chute 10 pedestres em até 60 segundos (quadrado no PS5, X no Xbox).",
+    "Escolha um lugar cheio de gente, como o calçadão de Vice Beach."
+   ],
+   "obs": "O PowerPyx e a gta6.house concordam no método."
+  },
+  {
+   "id": "dime-on-the-dollar", "nome": "Dime on the Dollar", "tipo": "bronze",
+   "desc": "Ganhe US$ 250.000 lavando notas marcadas com seus contatos.",
+   "quando": "Capítulo 3 (depois de Credit Check)", "tempo": "sai com os roubos", "min": 200,
+   "passos": [
+    "Credit Check dá o Bloqueador de Tinta; a partir daí, roubos a bancos e Payday Loans rendem notas marcadas.",
+    "Venda a um receptador; o Yasmani paga mais. O valor soma entre vários roubos.",
+    "Um cofre de banco grande rende até US$ 205 mil, então dois cofres resolvem."
+   ],
+   "obs": "O 100% tem a mesma meta.",
+   "cats": ["contacts", "native_region_banks", "native_region_payday_loans"]
+  },
+  {
+   "id": "treat-yo-self", "nome": "Treat Yo Self", "tipo": "bronze",
+   "desc": "Gaste US$ 100.000 somando todas as lojas.",
+   "quando": "Quando tiver dinheiro", "tempo": "30 min", "min": 30,
+   "passos": [
+    "Vale a soma de armas (Ammu-Nation), oficinas de modificação, estúdios de tatuagem, Pay 'n' Spray, roupas, salões e eletrônicos.",
+    "O mais rápido é gastar em armas e em peças de carro numa oficina."
+   ],
+   "cats": ["native_gun_stores", "native_mod_shops", "native_tattoos"]
+  },
+  {
+   "id": "little-boxes", "nome": "Little Boxes", "tipo": "bronze",
+   "desc": "Compre todas as garagens.",
+   "quando": "Capítulo 2 (depois de Daily Driver)", "tempo": "30 min (cerca de US$ 160 mil)", "min": 35,
+   "passos": [
+    "Depois de Daily Driver, o app Vice City Real Estate aparece no celular.",
+    "Compre as 8 garagens à venda (cerca de US$ 160 mil no total). Garagens da história e a garagem de colecionador não contam."
+   ],
+   "cats": ["purchasable_garages"]
+  },
+  {
+   "id": "on-the-spot", "nome": "On the Spot", "tipo": "bronze",
+   "desc": "Registre 10 veículos no app Scooter Bros.",
+   "quando": "Capítulo 2 (depois de Take a Vehicle to Moses)", "tempo": "1–2 h", "min": 80,
+   "passos": [
+    "O app Scooter Bros aparece depois de Take a Vehicle to Moses.",
+    "No começo, registre na garagem do Moses, em Port Gellhorn, só carros sem rastreador.",
+    "A partir do Capítulo 3, carros com rastreador comum podem ser registrados num Pay 'n' Spray. Escaneie com o WAiNK para ver o custo antes.",
+    "Use carros e motos baratos e tenha vagas de garagem livres."
+   ],
+   "cats": ["native_pay_n_spray"]
+  }
+ ]
 }

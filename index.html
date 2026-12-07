@@ -89,9 +89,16 @@
           <div class="actions wrap" style="margin-top:10px">
             <button type="button" class="btn primary" data-act="platinum">🏆 Mostrar no mapa o que conta para a platina</button>
           </div>
+          <span class="field-label">Ordem</span>
+          <div class="seg seg-3" id="opt-trofview" role="radiogroup" aria-label="Ordem dos troféus">
+            <button type="button" data-v="rota" role="radio"><span>Rota</span><small>por etapa</small></button>
+            <button type="button" data-v="rapidos" role="radio"><span>Mais rápidos</span><small>primeiro</small></button>
+            <button type="button" data-v="lista" role="radio"><span>Lista</span><small>do jogo</small></button>
+          </div>
           <label class="toggle"><input type="checkbox" id="trof-pending"><span class="toggle-ui"></span><span>Só os que faltam</span></label>
           <label class="toggle"><input type="checkbox" id="trof-spoilers"><span class="toggle-ui"></span><span>Mostrar troféus ocultos (spoilers)</span></label>
           <p class="muted small" id="trof-aviso"></p>
+          <details class="trof-geral" id="trof-geral"><summary>Antes de começar</summary><ul></ul></details>
         </div>
         <div id="trof-list" class="trof-list"></div>
         <p class="muted small" id="trof-fontes"></p>

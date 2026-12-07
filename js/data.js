@@ -34,10 +34,14 @@ function nearestDistrict(x, y) {
   return best;
 }
 
+// descrições escritas para itens que vieram sem dica (data/descricoes.json)
+let extraDesc = {};
+
 function addItems(cat, list) {
   const arr = db.itemsByCat.get(cat.id);
   for (const it of list) {
     it.c = cat.id;
+    if (!it.h && extraDesc[it.id]) { it.h = extraDesc[it.id]; it.hb = 1; }
     it.near = nearestDistrict(it.x, it.y);
     db.items.push(it);
     arr.push(it);
@@ -50,11 +54,13 @@ function addItems(cat, list) {
 }
 
 export async function loadData(base = './') {
-  const [col, districts, trophies] = await Promise.all([
+  const [col, districts, trophies, desc] = await Promise.all([
     getJSON(base + 'data/collectibles.json'),
     getJSON(base + 'data/districts.json').catch(() => []),
     getJSON(base + 'data/trofeus.json').catch(() => null),
+    getJSON(base + 'data/descricoes.json').catch(() => null),
   ]);
+  extraDesc = desc?.itens || {};
   db.version = col.version;
   db.groups = col.groups;
   db.categories = col.categories;
