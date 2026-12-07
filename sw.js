@@ -1,7 +1,7 @@
 // Service worker: deixa o mapa abrir mesmo sem internet (útil no celular ao lado do jogo).
 // - Página, scripts e dados: tenta a rede primeiro (sempre pega a versão nova) e usa o cache se estiver offline.
 // - Tiles, fotos, ícones, animais, fontes e bibliotecas: cache primeiro (guardados quando abertos).
-const VERSION = 'v3';
+const VERSION = 'v4';
 const SHELL = `shell-${VERSION}`;
 const STATIC = 'static-v2';
 const TILES = 'tiles-v2';

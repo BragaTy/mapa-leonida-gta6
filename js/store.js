@@ -26,6 +26,9 @@ function load() {
     const raw = localStorage.getItem(KEY);
     if (!raw) return structuredClone(DEFAULTS);
     const s = JSON.parse(raw);
+    // Versões antigas gravaram o fundo "vetorial" (sem as casas) a partir do backup.
+    // Uma vez só, volta para o mapa do jogo; depois disso a escolha do usuário vale.
+    if (!s.basemapFix) { s.basemap = 'game'; s.basemapFix = true; }
     return { ...structuredClone(DEFAULTS), ...s, routeOpts: { ...DEFAULTS.routeOpts, ...(s.routeOpts || {}) } };
   } catch {
     return structuredClone(DEFAULTS);
