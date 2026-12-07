@@ -89,7 +89,7 @@
   ],
   "hideCollected": false,
   "theme": "dark",
-  "basemap": "vector",
+  "basemap":"game",
   "labels": true,
   "iconScale": 0.7,
   "followCollect": true,

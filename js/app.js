@@ -147,7 +147,13 @@ async function init() {
   if (!hadSaved) {
     try {
       const r = await fetch('meu-progresso.json', { cache: 'no-cache' });
-      if (r.ok) { applyBackup(parseBackup(await r.text()), 'replace'); picks = new Set(state.picks || []); }
+      if (r.ok) {
+        const b = parseBackup(await r.text());
+        // o fundo do mapa fica o padrão (mapa do jogo, com prédios), não o do backup
+        if (b.settings) delete b.settings.basemap;
+        applyBackup(b, 'replace');
+        picks = new Set(state.picks || []);
+      }
     } catch { /* sem arquivo: começa do zero */ }
   }
   await Promise.all(db.icons.map(async (n) => {
